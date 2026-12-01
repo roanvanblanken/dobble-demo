@@ -1,0 +1,18 @@
+.demo-toolbar{position:relative;z-index:5;display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:12px 24px;background:#082441;color:#fff;font-size:14px}
+.demo-toolbar a{color:#e0f2ff;font-weight:650;text-underline-offset:4px}
+.demo-toolbar label{margin-left:auto}
+.demo-toolbar select{max-width:100%;min-height:44px;padding:8px 12px;border:1px solid #90b8d7;border-radius:8px;background:#fff;color:#18324e;font:inherit}
+.demo-toolbar button{margin:0;padding:10px 16px;min-height:44px;font-size:14px;box-shadow:none}
+.demo-toolbar :focus-visible{outline:3px solid #f8c75e;outline-offset:3px}
+#lesson .demo-note{margin:0;color:#e3f0ff;font-size:14px;line-height:1.5}
+body.learning #lesson{min-height:calc(100svh - 70px);justify-content:flex-start}
+#lesson .topbar{flex-wrap:wrap}
+#demo-reset-dialog{max-width:500px}
+@media(max-width:640px){.demo-toolbar{padding:10px 16px;gap:10px}.demo-toolbar label{margin-left:0}.demo-toolbar select{flex:1;min-width:170px}.demo-note{font-size:13px}}
+@media(max-width:900px){
+  #lesson .panel:has(#research-sidebar:not([hidden])){display:flex;flex-direction:column;height:auto;max-height:none;overflow:visible}
+  #lesson .panel:has(#research-sidebar:not([hidden])) #work-area{flex:none;min-height:0}
+  #lesson #research-sidebar{border-left:0;border-top:1px solid #dce5ed;max-height:360px;flex:none}
+  #lesson .research-compact{max-height:none;overflow:visible}
+  #lesson #agent:not([hidden]){height:740px;min-height:740px;flex:none}
+}

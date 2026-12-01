@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#102e51" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Dobble-demo · Leerlingroute</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="stylesheet" href="./reference.css" />
+    <link rel="stylesheet" href="./workshop.css" />
+    <link rel="stylesheet" href="./math.css" />
+    <link rel="stylesheet" href="./demo.css" />
+    <script defer src="../demo-data.js"></script>
+    <script defer src="./config.js"></script>
+    <script defer src="./intro.js"></script>
+    <script defer src="./protocol.js"></script>
+    <script defer src="./analytics.js"></script>
+    <script defer src="./math.js"></script>
+    <script defer src="./storage.js"></script>
+    <script defer src="./team.js"></script>
+    <script defer src="./evidence.js"></script>
+    <script defer src="./research.js"></script>
+    <script defer src="./workshop.js"></script>
+    <script defer src="./demo.js"></script>
+  </head>
+  <body>
+    <dialog id="demo-reset-dialog" aria-labelledby="demo-reset-title">
+      <h2 id="demo-reset-title">Demo herstellen?</h2>
+      <p>Je lokale demo-antwoorden en eigen trainingen worden gewist. De voorbeeldtrainingen blijven beschikbaar.</p>
+      <div class="dialog-actions"><button type="button" data-close>Annuleren</button><button type="button" id="demo-reset-confirm">Demo herstellen</button></div>
+    </dialog>
+    <section class="screen" id="screen">
+      <canvas id="symbols" aria-hidden="true"></canvas>
+      <main id="intro">
+        <h1>De wiskunde, patronen en AI achter Dobble</h1>
+        <button id="start" type="button">
+          Start
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M5 12h14m-6-6 6 6-6 6" />
+          </svg>
+        </button>
+      </main>
+    </section>
+    <section id="lesson" hidden aria-label="Dobble Workshop">
+      <header class="topbar">
+        <strong id="section-name">Dobble · Workshop</strong>
+        <div class="progress" id="progress" aria-hidden="true"></div>
+        <span id="work-mode"></span
+        ><span id="workshop-clock" role="timer" aria-live="off" hidden></span
+        ><span id="counter"></span
+        ><button
+          id="exit-workshop"
+          type="button"
+          aria-label="Workshop verlaten"
+          aria-haspopup="dialog"
+        >
+          Afsluiten <span aria-hidden="true">×</span>
+        </button>
+      </header>
+      <div class="panel">
+        <div id="identity-status" role="status" hidden></div>
+        <div id="phase-status" role="status" hidden></div>
+        <div id="work-area">
+          <div id="slide" class="slide"></div>
+          <iframe
+            id="agent"
+            hidden
+            title="Werkruimte voor jullie Dobble-agent"
+          ></iframe>
+        </div>
+        <aside
+          id="research-sidebar"
+          aria-label="Onderzoeksresultaten"
+          hidden
+        ></aside>
+        <div id="notice" role="alert" hidden></div>
+        <footer class="nav">
+          <button id="back" type="button">← Vorige</button>
+          <button
+            id="storage-info"
+            type="button"
+            class="quiet"
+            aria-haspopup="dialog"
+          >
+            <span id="save-status">Op dit apparaat</span>
+          </button>
+          <div class="navright">
+            <button id="identity-open" type="button" class="quiet">
+              Leerling wisselen / herstellen</button
+            ><button id="next" type="button" class="primary">Volgende →</button>
+          </div>
+        </footer>
+      </div>
+    </section>
+    <dialog id="storage-dialog" aria-labelledby="storage-title">
+      <h2 id="storage-title">Jullie voortgang</h2>
+      <p id="storage-detail"></p>
+      <div class="dialog-actions">
+        <button id="export" type="button">Download antwoorden (.json)</button
+        ><button id="retry" type="button" hidden>Opnieuw opslaan</button
+        ><button type="button" data-close>Sluiten</button>
+      </div>
+    </dialog>
+    <dialog id="identity-dialog" aria-labelledby="identity-title">
+      <h2 id="identity-title">Jouw leerlingprofiel</h2>
+      <p id="identity-name"></p>
+      <details>
+        <summary>Persoonlijke herstelcode</summary>
+        <p>
+          Bewaar deze code voor verder werken op een ander apparaat. Wie de code
+          heeft, kan jouw werk openen.
+        </p>
+        <code id="recovery-code"></code
+        ><button id="copy-recovery" type="button">Kopieer code</button>
+      </details>
+      <label class="field"
+        >Op dit apparaat opgeslagen leerlingen<select id="profile-list"></select
+      ></label>
+      <div class="dialog-actions">
+        <button id="switch-profile">Open deze leerling</button
+        ><button id="new-profile">Andere leerling laten beginnen</button>
+      </div>
+      <label class="field"
+        >Herstelcode van een andere leerling<input
+          id="recover-input"
+          autocomplete="off"
+          spellcheck="false"
+      /></label>
+      <div class="dialog-actions">
+        <button id="recover-profile">Herstel opgeslagen werk</button
+        ><button id="take-profile">Hier verder bewerken</button
+        ><button data-close>Sluiten</button>
+      </div>
+      <p id="identity-error" role="alert"></p>
+    </dialog>
+    <dialog id="submit-dialog" aria-labelledby="submit-title">
+      <h2 id="submit-title">Zijn jullie klaar om in te leveren?</h2>
+      <p>
+        Controleer jullie antwoorden en experimenten. Na het inleveren wordt dit
+        werk afgesloten.
+      </p>
+      <div class="dialog-actions">
+        <button type="button" data-close>Nog even terug</button
+        ><button id="confirm-submit" type="button" class="primary">
+          Definitief inleveren
+        </button>
+      </div>
+    </dialog>
+    <dialog
+      id="exit-dialog"
+      aria-labelledby="exit-title"
+      aria-describedby="exit-description"
+    >
+      <h2 id="exit-title">Voortgang bewaren?</h2>
+      <p id="exit-description">
+        Bewaar jullie werk om later verder te gaan, of wis deze poging voor een
+        nieuwe start.
+      </p>
+      <p id="exit-error" role="alert" hidden></p>
+      <div class="dialog-actions exit-options">
+        <button id="exit-save" type="button" class="primary">
+          Bewaren en afsluiten
+        </button>
+        <button id="exit-leave" type="button" hidden>Groepje verlaten</button>
+        <button id="exit-discard" type="button" class="danger">
+          Wissen en afsluiten
+        </button>
+        <button type="button" data-close>Terug naar de workshop</button>
+      </div>
+    </dialog>
+    <dialog id="leave-dialog" aria-labelledby="leave-title">
+      <h2 id="leave-title">Uit dit groepje stappen?</h2>
+      <p>
+        Je eerdere antwoorden, hints en trainingen blijven bewaard bij dit
+        groepje. Openstaande varianten worden aan de overgebleven leerlingen
+        toegewezen. Daarna kun je een nieuwe poging beginnen en een ander
+        groepje kiezen.
+      </p>
+      <p id="leave-error" role="alert" hidden></p>
+      <div class="dialog-actions">
+        <button data-close>Bij dit groepje blijven</button
+        ><button id="confirm-leave" class="primary">Groepje verlaten</button>
+      </div>
+    </dialog>
+    <dialog
+      id="time-dialog"
+      aria-labelledby="time-title"
+      aria-describedby="time-description"
+    >
+      <h2 id="time-title">Probeer dit onderdeel af te ronden</h2>
+      <p id="time-description"></p>
+      <div class="dialog-actions">
+        <button type="button" class="primary" data-close>Verder werken</button>
+      </div>
+    </dialog>
+    <dialog
+      id="phase-dialog"
+      aria-labelledby="phase-title"
+      aria-describedby="phase-description"
+    >
+      <h2 id="phase-title"></h2>
+      <p id="phase-description"></p>
+      <div class="dialog-actions">
+        <button type="button" class="primary" data-close>Begrepen</button>
+      </div>
+    </dialog>
+  </body>
+</html>

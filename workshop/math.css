@@ -1,0 +1,135 @@
+﻿#lesson .math-rules {
+  margin: 0.4rem 0 0;
+  padding-left: 1.4rem;
+}
+#lesson .math-intro-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px}
+#lesson .math-intro-grid .visual{margin-top:0}
+#lesson .workshop-plan{padding:16px;background:#eef5fc;border:1px solid #d6e6f3;border-radius:12px}
+#lesson .workshop-plan>div{display:flex;gap:18px;justify-content:space-between;margin-top:12px}
+#lesson .workshop-plan span{display:grid;font-size:14px;color:#47627d}
+#lesson .workshop-plan strong{font-size:20px;color:#174c7b}
+#lesson .math-tactic{margin-top:20px}
+#lesson .math-tactic ol{padding-left:22px;line-height:1.7;color:#47627d}
+#lesson .math-rule-reference{margin:12px 0;color:#47627d;font-size:14px}
+#lesson .math-rule-reference summary{cursor:pointer;color:#245681;font-weight:650}
+#lesson .math-multiple{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+#lesson .math-multiple [aria-pressed="true"]{background:#dceefc;border-color:#397dc0}
+#lesson .math-sort .pickcard{cursor:grab}
+#lesson .math-sort .pool{min-height:85px}
+#lesson .math-sort .pickcard svg{width:64px}
+#lesson .trial-explanation{margin:14px 0;padding:14px;background:#f2f7fc;border-radius:12px}
+#lesson .trial-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0}
+#lesson .trial-fields label{font-size:14px;line-height:1.4}
+#lesson .guided-proof{margin-top:18px}
+#lesson .guided-proof p{line-height:2.7}
+#lesson .guided-proof input{display:inline-block;width:58px;padding:6px;vertical-align:middle;text-align:center;margin:0 3px}
+#lesson .proof-parts textarea{min-height:70px}
+#lesson .proof-parts>.hints{margin-top:-8px;margin-bottom:18px}
+@media(max-width:760px){
+  #lesson .math-intro-grid,#lesson .trial-fields{grid-template-columns:1fr}
+}
+#lesson .math-step-count {
+  color: #41678a;
+  font-weight: 700;
+  font-size: 0.9rem;
+  margin-bottom: 0.55rem;
+}
+#lesson .math-context {
+  opacity: 0.6;
+}
+#lesson .math-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+#lesson .diagram .math-active-label {
+  fill: #153c5f;
+  font-weight: 780;
+}
+#lesson .math-sort {
+  margin-top: 0;
+}
+#lesson .math-start {
+  display: grid;
+  justify-items: center;
+  font-size: 0.9rem;
+  color: #3b5b77;
+}
+#lesson .math-start svg {
+  width: 96px;
+  height: auto;
+}
+#lesson .math-bucket {
+  cursor: default;
+}
+#lesson .math-bucket > button {
+  width: 100%;
+  min-height: 52px;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 4px;
+  border: 1px solid transparent;
+  padding: 5px 3px;
+  color: #244461;
+  background: transparent;
+  font-size: 0.85rem;
+}
+#lesson .math-bucket > button:disabled {
+  opacity: 1;
+}
+#lesson .math-bucket > button:enabled {
+  background: #e6f0fa;
+  border-color: #96b6d4;
+}
+#lesson .math-bucket > button svg {
+  height: 26px;
+  width: 26px;
+}
+#lesson .pair-symbols:empty {
+  display: none;
+}
+#lesson [data-answer][aria-invalid="true"] {
+  border-color: #b74352;
+  outline: 1px solid #b74352;
+}
+#lesson .slide:has(.proof-workspace){display:flex;overflow:hidden}
+#lesson .slide:has(.proof-workspace)>[data-math-slide]{flex:1;min-height:0;min-width:0}
+#lesson .proof-workspace{height:100%;display:flex;flex-direction:column;gap:12px}
+#lesson .proof-workspace>header{flex:none}
+#lesson .proof-workspace h2{font-size:clamp(24px,2.5vw,32px);margin:0}
+#lesson .proof-workspace-body{display:grid;grid-template-columns:230px minmax(0,1fr);gap:20px;flex:1;min-height:0}
+#lesson .math-step-list{position:relative;overflow-y:auto;min-height:0;scrollbar-gutter:stable;border-right:1px solid #d7e5f1;padding-right:12px}
+#lesson .math-step-list ol{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+#lesson .math-step-list button{width:100%;text-align:left;justify-content:flex-start;align-items:start;font-size:14px;line-height:1.3;padding:9px 8px;min-height:44px;border-color:transparent;background:transparent;transform:none}
+#lesson .math-step-list button>span{flex:none;width:22px;font-variant-numeric:tabular-nums;color:#56738d}
+#lesson .math-step-list button[aria-current]{background:#e3f0fc;border-color:#abcce9;color:#174c7b}
+#lesson .math-step-list button:disabled{opacity:1;color:#71859a}
+#lesson .proof-stage{min-height:0;display:flex;flex-direction:column}
+#lesson .proof-explanation{flex:none;min-height:92px}
+#lesson .proof-explanation h3{margin:0 0 6px}
+#lesson .proof-explanation p{margin:0}
+#lesson .proof-explanation .math-step-count{margin-bottom:5px;font-size:13px}
+#lesson .proof-visual{flex:1;min-height:0;display:flex;flex-direction:column;align-items:stretch;background:#f0f6fc;border:1px solid #d6e5f2;border-radius:14px;padding:10px}
+#lesson .proof-visual .proof-diagram{flex:1;width:100%;height:0;min-height:0;max-height:none;object-fit:contain}
+#lesson .proof-pair{flex:none;min-height:54px;display:grid;align-items:center}
+#lesson .proof-pair .pair-label{margin:0;padding:8px;font-size:14px}
+#lesson .proof-pair>p{text-align:center;font-size:14px;margin:0}
+#lesson .proof-stage .step-navigation{flex:none;margin:10px 0 0;gap:10px}
+#lesson .proof-stage .step-navigation button{min-height:42px;font-size:13px}
+@media(max-width:850px), (max-height:550px){
+  #lesson .slide:has(.proof-workspace){overflow:auto;display:block}
+  #lesson .proof-workspace{height:auto;min-height:100%}
+  #lesson .proof-workspace-body{display:flex;flex-direction:column;min-height:0;gap:12px}
+  #lesson .math-step-list{flex:none;border:0;padding:0;overflow-x:auto;overflow-y:hidden;max-height:none}
+  #lesson .math-step-list ol{display:flex;gap:6px}
+  #lesson .math-step-list button{width:42px;height:42px;padding:9px;overflow:hidden;white-space:nowrap;gap:16px}
+  #lesson .math-step-list button>span{width:22px;text-align:center}
+  #lesson .proof-explanation{min-height:120px}
+  #lesson .proof-visual .proof-diagram{flex:none;height:auto;max-height:340px}
+  #lesson .proof-stage .step-navigation{display:flex;flex-wrap:wrap}
+  #lesson .proof-stage .step-track{flex-basis:100%;order:-1}
+}

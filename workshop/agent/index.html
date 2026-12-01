@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Dobble · Informatica</title>
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <svg
+      class="svg-library"
+      aria-hidden="true"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <defs>
+        <symbol id="icon-mark" viewBox="0 0 32 32">
+          <circle cx="12" cy="17" r="10" />
+          <circle cx="21" cy="15" r="10" />
+          <path d="m21 9 1.5 4 4 .5-3 2.5 1 4-3.5-2-3.5 2 1-4-3-2.5 4-.5z" />
+        </symbol>
+        <symbol id="icon-settings" viewBox="0 0 24 24">
+          <path d="m9 3-1 3-3 1-2 5 2 5 3 1 1 3h6l1-3 3-1 2-5-2-5-3-1-1-3z" />
+          <circle cx="12" cy="12" r="3" />
+        </symbol>
+        <symbol id="icon-play" viewBox="0 0 24 24">
+          <path d="m8 4 12 8-12 8z" />
+        </symbol>
+        <symbol id="icon-pause" viewBox="0 0 24 24">
+          <path d="M7 4h3v16H7zM14 4h3v16h-3z" />
+        </symbol>
+        <symbol id="icon-stack" viewBox="0 0 24 24">
+          <path d="m12 3 9 5-9 5-9-5zM3 12l9 5 9-5M3 16l9 5 9-5" />
+        </symbol>
+        <symbol id="icon-bot" viewBox="0 0 24 24">
+          <path d="M12 2v4M7 6h10l3 3v11H4V9zM1 11h3m16 0h3M8 16h8" />
+          <path d="M8 10v2m8-2v2" />
+        </symbol>
+        <symbol id="icon-add" viewBox="0 0 24 24">
+          <path d="M12 5v14M5 12h14" />
+        </symbol>
+        <symbol id="icon-close" viewBox="0 0 24 24">
+          <path d="m6 6 12 12M18 6 6 18" />
+        </symbol>
+      </defs>
+    </svg>
+    <main id="main" tabindex="-1">
+      <section class="page" id="design" aria-labelledby="designTitle">
+        <div class="page-heading">
+          <div>
+            <h1 id="designTitle" tabindex="-1">Maak je eigen agent</h1>
+            <p class="lead">
+              Je agent leert van punten. Kies wat je wilt belonen en voorspel
+              hoe de agent gaat zoeken.
+            </p>
+          </div>
+          <button class="quiet" id="repeatTour">Rondleiding</button>
+        </div>
+        <div class="workspace">
+          <div class="stack">
+            <section id="settingsPanel" class="panel">
+              <h2>Spelinstellingen</h2>
+              <div id="deckFields">
+                <label class="setting"
+                  >Aantal kaarten<select id="cardsValue"></select
+                ></label>
+                <label class="setting"
+                  >Symbolen per kaart<select id="symbolsValue"></select
+                ></label>
+                <label class="setting"
+                  >Overlap per paar<select id="overlapValue"></select
+                ></label>
+              </div>
+              <p class="hint" id="deckPreview"></p>
+            </section>
+            <section class="panel" id="strategyPanel">
+              <details>
+                <summary>Meer weten: hoe zoekt de agent?</summary>
+                <div id="strategies" class="strategy-list"></div>
+              </details>
+            </section>
+          </div>
+          <section id="rewardPanel" class="panel">
+            <div class="panel-heading">
+              <h2>Beloningsfunctie</h2>
+              <div
+                class="segmented"
+                role="group"
+                aria-label="Programmeeromgeving"
+              >
+                <button id="blocksMode">Blokken</button
+                ><button id="codeMode">Python-stijl</button>
+              </div>
+            </div>
+            <span id="ruleCount" class="sr-only"></span>
+            <div id="rulesView">
+              <div id="blockEditor" class="block-canvas"></div>
+              <div class="block-toolbar">
+                <label class="sr-only" for="addCondition"
+                  >Voorwaarde voor nieuw blok</label
+                ><select id="addCondition"></select
+                ><button id="addRule" class="secondary">
+                  <svg aria-hidden="true"><use href="#icon-add" /></svg>Beloning
+                  toevoegen
+                </button>
+              </div>
+              <p class="editor-hint">
+                Positieve punten belonen dit gedrag. Negatieve punten trekken
+                punten af.
+              </p>
+            </div>
+            <div id="codeEditor" hidden>
+              <div class="code-surface">
+                <div
+                  class="code-gutter"
+                  id="codeLineNumbers"
+                  aria-hidden="true"
+                >
+                  1
+                </div>
+                <textarea
+                  id="rulesCode"
+                  rows="9"
+                  placeholder="if win:&#10;    punten += 3"
+                  spellcheck="false"
+                  aria-label="Beloningscode"
+                  maxlength="30000"
+                  autocapitalize="off"
+                  autocomplete="off"
+                  aria-describedby="codeKeys"
+                ></textarea>
+              </div>
+              <p id="codeKeys" class="editor-hint">
+                Tab voegt vier spaties toe. Shift+Tab springt terug. Met Esc en
+                daarna Tab ga je uit het codeveld.
+              </p>
+              <div class="code-toolbar">
+                <details class="code-help">
+                  <summary>Codehulp</summary>
+                  <div>
+                    <p>
+                      Dit is een beperkte Python-stijl taal voor
+                      beloningsregels. Gebruik een voorwaarde met een
+                      ingesprongen beloning. Elke voorwaarde begint met
+                      <code>if</code> en eindigt met een dubbele punt. Een
+                      beloning past <code>punten</code> aan met
+                      <code>+=</code> of <code>-=</code>.
+                    </p>
+                    <pre>
+if win:
+    punten += 3
+if lose:
+    punten -= 3</pre
+                    >
+                    <div id="conditionReference"></div>
+                  </div>
+                </details>
+                <button id="applyCode" class="secondary">
+                  Controleer code
+                </button>
+              </div>
+              <p id="codeStatus" class="status" role="status"></p>
+            </div>
+            <p id="rulesStatus" class="status" role="status"></p>
+          </section>
+        </div>
+      </section>
+      <section id="train" class="page" aria-labelledby="trainTitle" hidden>
+        <div class="page-heading">
+          <div>
+            <h1 id="trainTitle" tabindex="-1">Train je agent</h1>
+            <p class="lead">
+              Doe twee experimenten. Train je agent, verander één beloningsregel
+              en train opnieuw. Vergelijk de winkans en zoekstappen.
+            </p>
+          </div>
+          <span id="trainingSource" class="source-label">Blokken</span>
+        </div>
+        <div class="training-layout">
+          <div class="panel training-controls">
+            <h2>Instellingen</h2>
+            <label class="field" for="games">Oefenpotjes</label
+            ><input
+              id="games"
+              type="number"
+              value="3000"
+              min="100"
+              max="100000"
+              step="100"
+            />
+            <details class="compact-details">
+              <summary>Geavanceerd</summary>
+              <label class="field"
+                >Exploratie<input
+                  id="epsilon"
+                  type="number"
+                  min="0"
+                  max="1"
+                  step="0.05"
+                  value="0.20" /></label
+              ><label class="field"
+                >Leersnelheid<input
+                  id="alpha"
+                  type="number"
+                  min="0.01"
+                  max="1"
+                  step="0.01"
+                  value="0.12" /></label
+              ><label class="field"
+                >Startwaarde<input
+                  id="seed"
+                  type="number"
+                  value="42"
+                  min="1"
+                  max="4294967295"
+              /></label>
+            </details>
+            <details class="compact-details prediction-note">
+              <summary>Verwachting noteren</summary>
+              <label class="field" for="prediction">Wat verwacht je?</label
+              ><textarea id="prediction" rows="3" maxlength="1200"></textarea>
+            </details>
+            <div class="training-buttons" id="trainActions">
+              <button class="primary" id="trainBtn">Start training</button
+              ><button id="stopBtn" class="secondary" disabled>Stop</button>
+            </div>
+            <span id="progressCaption" class="muted"></span>
+            <progress
+              id="trainingProgress"
+              max="100"
+              value="0"
+              aria-label="Voortgang training"
+            ></progress>
+            <p id="trainStatus" class="status" role="status"></p>
+          </div>
+          <div class="panel training-output" id="outputPanel">
+            <div class="panel-heading">
+              <h2>Resultaat</h2>
+              <button
+                type="button"
+                id="technicalStats"
+                class="text-link"
+                hidden
+              >
+                Alle statistieken
+              </button>
+            </div>
+            <div id="trainingEmpty" class="empty-state">
+              <svg aria-hidden="true"><use href="#icon-bot" /></svg>
+              <p>Start een training om de resultaten te zien.</p>
+            </div>
+            <div id="trainingResults" hidden>
+              <div class="stat-strip">
+                <div>
+                  <span>Winstpercentage</span><strong id="agentRate">0%</strong>
+                </div>
+                <div>
+                  <span>Willekeurige bot</span
+                  ><strong id="randomRate">0%</strong>
+                </div>
+                <div>
+                  <span>Gemiddelde zoekstappen</span
+                  ><strong id="averageSteps">0</strong>
+                </div>
+              </div>
+              <div class="chart-frame">
+                <canvas
+                  id="trainingChart"
+                  width="900"
+                  height="300"
+                  role="img"
+                  aria-label="Winstpercentage tijdens training"
+                  aria-describedby="trainingChartSummary"
+                ></canvas>
+                <p id="trainingChartSummary" class="sr-only"></p>
+              </div>
+              <p id="trainScope" class="status"></p>
+              <p id="resultReflection" class="reflection" hidden></p>
+              <section
+                id="directStatistics"
+                hidden
+                aria-label="Statistieken van de afgeronde training"
+              >
+                <dl class="training-numbers">
+                  <div>
+                    <dt>Trainingspotjes</dt>
+                    <dd id="completedGames">—</dd>
+                  </div>
+                  <div>
+                    <dt>Evaluatiepotjes</dt>
+                    <dd id="evaluationGames">—</dd>
+                  </div>
+                  <div>
+                    <dt>Gewonnen bij evaluatie</dt>
+                    <dd id="evaluationWins">—</dd>
+                  </div>
+                  <div>
+                    <dt>Zoekstappen baseline</dt>
+                    <dd id="baselineSteps">—</dd>
+                  </div>
+                </dl>
+              </section>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section
+        id="play"
+        class="page play-page"
+        aria-labelledby="playTitle"
+        hidden
+      >
+        <div class="page-heading play-heading">
+          <h1 id="playTitle" tabindex="-1">Speel tegen je agent</h1>
+          <div class="game-controls">
+            <label class="sr-only" for="playMode">Spelvorm</label
+            ><select id="playMode">
+              <option value="race">Tegen de bot</option>
+              <option value="practice">Oefenen</option></select
+            ><label class="control-label" for="animationSpeed">Agenttempo</label
+            ><select id="animationSpeed">
+              <option value="5000" data-reading="12000">Rustig</option>
+              <option value="2600" data-reading="7000" selected>Normaal</option>
+              <option value="1400" data-reading="3000">Snel</option></select
+            ><button id="pauseGame" class="secondary" disabled>Pauzeer</button
+            ><button id="startGame" class="primary">Nieuw spel</button>
+          </div>
+        </div>
+        <label class="run-picker"
+          >Tegen welke getrainde agent wil je spelen?<select id="playRun">
+            <option value="">Kies een training</option>
+          </select></label
+        >
+        <p id="playRunStatus" class="status" role="status"></p>
+        <div class="match-status">
+          <span id="playBotInfo">Nog geen getrainde agent</span>
+          <p id="roundStatus" role="status">Start een nieuw spel.</p>
+          <span>Ronde <strong id="roundNumber">0</strong></span>
+        </div>
+        <div class="gameboard">
+          <div class="card-zone bot-zone">
+            <div class="player-heading">
+              <svg aria-hidden="true"><use href="#icon-bot" /></svg>
+              <h2>Bot</h2>
+              <span class="pile-count" id="botCount">0</span>
+            </div>
+            <div id="botCard" class="dobble-card game-card"></div>
+            <div class="bot-readout">
+              <span id="botStrategy"></span><span id="botStep"></span>
+            </div>
+            <p id="botThought" class="bot-thought"></p>
+          </div>
+          <div class="card-zone center-zone">
+            <div class="player-heading">
+              <svg aria-hidden="true"><use href="#icon-stack" /></svg>
+              <h2>Pot</h2>
+              <span class="pile-count" id="potCount">0</span>
+            </div>
+            <div class="card-pile">
+              <div id="centerCard" class="dobble-card game-card"></div>
+            </div>
+            <div class="pot-result" id="potResult"></div>
+          </div>
+          <div class="card-zone human-zone">
+            <div class="player-heading">
+              <h2>Jij</h2>
+              <span class="pile-count" id="humanCount">0</span>
+            </div>
+            <div id="humanCard" class="dobble-card game-card human"></div>
+            <p id="humanFeedback" class="human-feedback" role="status"></p>
+          </div>
+        </div>
+        <div class="game-bottom">
+          <div class="match-stats">
+            <div>
+              <span>Jij gewonnen (rondes)</span
+              ><strong id="humanWins">0</strong>
+            </div>
+            <div>
+              <span>Bot gewonnen (rondes)</span><strong id="botWins">0</strong>
+            </div>
+            <div>
+              <span>Foute keuzes</span><strong id="humanMistakes">0</strong>
+            </div>
+          </div>
+          <button id="nextRound" class="primary" hidden>Volgende kaart</button>
+        </div>
+      </section>
+      <section
+        id="research"
+        class="page"
+        aria-labelledby="researchTitle"
+        hidden
+      >
+        <div class="page-heading">
+          <button type="button" id="returnTrain" class="quiet">
+            Terug naar training
+          </button>
+          <h1 id="researchTitle" tabindex="-1">Statistieken</h1>
+          <div class="data-actions">
+            <button id="exportBtn" class="secondary">Exporteer</button
+            ><label class="secondary button file-label" for="importFile"
+              >Importeer</label
+            ><input
+              class="sr-only"
+              type="file"
+              id="importFile"
+              accept="application/json,.json"
+              aria-label="Experiment importeren"
+            />
+          </div>
+        </div>
+        <p id="statsModelStatus" class="status" hidden></p>
+        <div id="statsEmpty" class="panel empty-state">
+          <svg aria-hidden="true"><use href="#icon-bot" /></svg>
+          <p>Start een training om de resultaten te zien.</p>
+        </div>
+        <div id="statsResults" hidden>
+          <div class="stat-strip panel research-strip">
+            <div>
+              <span>Winstpercentage</span><strong id="statsWinRate">0%</strong>
+            </div>
+            <div>
+              <span>Gemiddelde zoekstappen</span
+              ><strong id="statsSteps">0</strong>
+            </div>
+            <div>
+              <span>Oefenpotjes</span><strong id="statsGames">0</strong>
+            </div>
+            <div><span>Testpotjes</span><strong id="statsTests">0</strong></div>
+          </div>
+          <div class="stats-layout">
+            <div class="panel">
+              <h2>Leercurve</h2>
+              <canvas
+                id="learningChart"
+                width="900"
+                height="350"
+                role="img"
+                aria-label="Winstpercentage tijdens de training"
+                aria-describedby="chartSummary"
+              ></canvas>
+              <p id="chartSummary" class="sr-only"></p>
+            </div>
+            <div class="panel">
+              <h2>Gekozen strategieën</h2>
+              <div id="strategyStats" class="strategy-stats"></div>
+            </div>
+          </div>
+        </div>
+        <details class="panel compare-panel">
+          <summary>Bots vergelijken</summary>
+          <div class="compare-content">
+            <div class="compare-grid">
+              <div>
+                <h2>Bot A</h2>
+                <p id="agentAInfo">Niet bewaard</p>
+                <button id="storeA" class="secondary">Bewaar als A</button>
+              </div>
+              <div>
+                <h2>Bot B</h2>
+                <p id="agentBInfo">Niet bewaard</p>
+                <button id="storeB" class="secondary">Bewaar als B</button>
+              </div>
+              <button id="compareBtn" class="primary">Vergelijk</button>
+            </div>
+            <div id="compareResults" role="status"></div>
+          </div>
+        </details>
+        <p id="dataStatus" class="status" role="status"></p>
+      </section>
+    </main>
+    <dialog
+      id="tourLayer"
+      aria-labelledby="tourTitle"
+      aria-describedby="tourCopy tourCount"
+    >
+      <div class="spotlight" aria-hidden="true"></div>
+      <div class="tourTip">
+        <div class="tourMeta">
+          <span id="tourCount"></span
+          ><button id="tourSkip" class="quiet" aria-label="Rondleiding sluiten">
+            Sluiten <span aria-hidden="true">×</span>
+          </button>
+        </div>
+        <h2 id="tourTitle" tabindex="-1"></h2>
+        <p id="tourCopy"></p>
+        <div class="tourNav">
+          <button id="tourBack">Vorige</button
+          ><button id="tourNext" class="primary">Volgende</button>
+        </div>
+      </div>
+    </dialog>
+    <script src="../protocol.js"></script>
+    <script src="core.js"></script>
+    <script src="symbols.js"></script>
+    <script src="tour.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
