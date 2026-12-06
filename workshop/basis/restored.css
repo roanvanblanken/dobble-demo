@@ -1,0 +1,199 @@
+/* Dobble-werktafel: de kaarten en de redenering krijgen de ruimte.
+   Inkt #173650, papier #ffffff, tafel #eaf3f3, teal #147d78,
+   koraal #d86668. Aptos/Segoe UI voor tekst, Trebuchet voor koppen.
+   Geen zijpaneel; instructie boven, interactie midden, actie onder. */
+:root{font-family:Aptos,'Segoe UI',sans-serif;color:#173650;color-scheme:light}
+html{height:100%;overflow:hidden}body,body.learning{background:#eaf3f3;overflow:hidden;height:100%}
+[hidden]{display:none!important}
+body.learning .screen{display:none}
+#screen{background:#123d51}
+#intro{max-width:780px;padding:24px}
+#intro h1{font-family:'Trebuchet MS',Aptos,sans-serif;font-size:clamp(2rem,4vw,4rem);line-height:1.08;letter-spacing:-.04em}
+#intro p{font-size:clamp(16px,1.5vw,20px);line-height:1.5;max-width:660px;margin:20px auto;color:#e2f1f3}
+#intro .start-note{font-size:15px;color:#bedfdf}
+#intro #start{background:#fff;color:#164c57;border-radius:14px;font-weight:750;font-size:17px;padding:16px 24px;min-height:48px}
+#lesson{width:100%;max-width:none;height:100dvh;min-height:0;margin:0;padding:0 20px 14px;gap:0;justify-content:flex-start}
+#lesson .topbar{flex:none;height:54px;color:#345a6a;gap:12px;padding:0 6px}
+#lesson .topbar strong{font-family:'Trebuchet MS',sans-serif;font-size:19px;color:#173650;margin-right:auto}
+#lesson .topbar #counter{font-size:12px;color:#52717e}
+#lesson #workshop-clock{font-size:12px}
+#lesson .lesson-tools{display:flex;gap:5px}
+#lesson .topbar button{background:transparent;border-color:transparent;color:#345a6a;padding:7px 10px;min-height:36px;font-size:13px}
+#lesson .topbar #exit-workshop{border-left:1px solid #c8dada;border-radius:0;font-size:12px;font-weight:500}
+#lesson-map{display:flex;gap:4px;padding:0 0 10px;flex:none;min-width:0}
+#lesson #lesson-map button{position:relative;background:transparent;border:0;border-bottom:3px solid transparent;border-radius:0;padding:7px 12px;color:#4b6a78;font-size:13px;font-weight:600;min-height:38px;white-space:nowrap;transform:none}
+#lesson #lesson-map button[aria-current]{color:#106b68;border-color:#147d78;font-weight:800}
+#lesson #lesson-map button:hover{background:#dcebea}
+#lesson .panel{min-width:0;min-height:0;flex:1;background:#fff;border:1px solid #d5e4e6;border-radius:19px;box-shadow:0 8px 26px #1e535308;overflow:hidden;display:flex;flex-direction:column}
+#lesson #work-area{min-height:0;flex:1;overflow:hidden}
+#lesson .slide{position:relative;padding:22px 28px 14px;min-height:0;min-width:0;overflow:auto;flex:1;animation:none;overscroll-behavior:contain;scrollbar-gutter:auto}
+#lesson .slide>div{max-width:none}
+#lesson h2{font-family:'Trebuchet MS',Aptos,sans-serif;font-size:clamp(26px,2.4vw,39px);line-height:1.12;letter-spacing:-.035em;margin:0 0 10px;color:#173650;text-wrap:pretty}
+#lesson h3{font-size:17px;color:#224e5d}
+#lesson p{font-size:16px;line-height:1.48;color:#476570;max-width:78ch;margin-bottom:12px}
+#lesson .lead{max-width:83ch}
+#lesson button{font-family:inherit;border:1px solid #bdd4d6;background:#f1f7f7;color:#235a62;border-radius:10px;padding:9px 15px;min-height:40px;font-size:14px;line-height:1.3;transition:background .12s,box-shadow .12s;transform:none}
+#lesson button:hover{background:#e0efed;transform:none}
+#lesson button.primary{background:#147d78;border-color:#147d78;color:#fff;box-shadow:0 3px 0 #0b5c59;padding:10px 20px}
+#lesson button.primary:hover{background:#116b67}
+#lesson :is(button,input,textarea,select,summary):focus-visible{outline:3px solid #db9a3e;outline-offset:3px}
+#lesson .nav{flex:none;padding:10px 22px;border-top:1px solid #e0eaeb;background:#f9fcfc;min-height:64px;gap:10px;flex-wrap:nowrap}
+#lesson #storage-info{font-size:12px;font-weight:400}
+#lesson #notice{flex:none;margin:0;padding:9px 24px;background:#fff3dc;font-size:14px}
+#lesson .welcome{margin:clamp(4px,3vh,35px) auto;width:min(760px,100%)}
+#lesson .welcome p{max-width:70ch}
+#lesson .field{margin-bottom:12px;gap:5px}
+#lesson input[type=text],#lesson input[type=number],#lesson textarea{background:#fff;border:1px solid #bfd2d7;border-radius:9px;font-size:16px;padding:9px 12px}
+#lesson textarea{min-height:76px}
+#lesson .visual{background:#f1f7fa;border-color:#dce8ed;padding:12px;margin-top:12px}
+#lesson .diagram{max-height:min(30dvh,290px)}
+#lesson .split{gap:26px;margin-top:12px;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+#lesson .note{background:#edf5f5;border-color:#65a6a1;color:#3a6268;margin-top:10px}
+#lesson .hints{margin-top:8px}
+#lesson .hinttext{padding:8px 12px}
+#lesson .math-rule-reference{margin:8px 0;font-size:13px}
+#lesson .math-intro-grid{gap:30px}
+#lesson[data-page="4"] [data-math-slide]{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:8px 26px}
+#lesson[data-page="4"] [data-math-slide]>:is(h2,p){grid-column:1/-1}
+#lesson[data-page="4"] .visual{grid-column:1;grid-row:3/7;margin:0}
+#lesson[data-page="4"] .visual .diagram{max-height:34dvh}
+#lesson[data-page="4"] :is(.math-multiple,.hints,.math-rule-reference,.feedback){grid-column:2;align-self:start}
+#lesson .math-intro-grid .diagram{max-height:20dvh}
+#lesson .math-intro-grid .workshop-plan{background:#edf6f5;border-color:#d7e8e5;padding:13px 16px}
+#lesson .math-tactic{margin-top:14px}
+#lesson .math-tactic ol{line-height:1.5}
+#lesson .math-sort .pool{padding:6px;min-height:75px}
+#lesson .math-sort .pickcard svg{width:65px}
+#lesson .math-start svg{width:75px}
+#lesson .bucket{min-height:105px;border-color:#9fc4c6;background:#f1f8f6}
+#lesson .proof-workspace{gap:10px}
+#lesson .proof-workspace-body{grid-template-columns:215px minmax(0,1fr);gap:22px}
+#lesson .proof-explanation{min-height:84px}
+#lesson .proof-explanation p{font-size:15px}
+#lesson .proof-workspace .proof-diagram{max-height:none}
+#lesson .proof-workspace .proof-visual{background:#eff6fa}
+#lesson .proof-stage .step-navigation{margin-top:6px}
+#lesson .trial-fields{margin:8px 0}
+#lesson .trial-explanation{padding:10px;margin:8px 0}
+#lesson .guided-proof{margin-top:10px}
+#lesson .guided-proof p{line-height:2.5}
+#lesson .proof-parts textarea{min-height:64px}
+#lesson .practice-desk{display:grid;grid-template-columns:1fr 1fr minmax(180px,.7fr);gap:clamp(18px,4vw,70px);align-items:center;max-width:1150px;margin:clamp(15px,4vh,45px) auto 15px}
+#lesson .practice-desk h3{text-align:center;font-size:15px;margin-bottom:16px}
+#lesson .practice-card{aspect-ratio:1;width:min(100%,29dvh);min-width:185px;border-radius:48% 52% 50% 49%;border:2px solid #d2e0e9;background:#fff;box-shadow:3px 7px 0 #e4ecf1;display:grid;grid-template-columns:1fr 1fr;align-content:center;justify-items:center;gap:18px 8px;margin:auto;padding:20px;transform:rotate(-6deg)}
+#lesson .practice-desk section:nth-child(2) .practice-card{transform:rotate(7deg)}
+#lesson .practice-card button{border:0;background:transparent;color:var(--symbol-color);font-size:calc(43px * var(--size));line-height:1;min-height:55px;padding:3px;transform:rotate(var(--turn));opacity:1;display:grid;gap:3px;justify-items:center}
+#lesson .practice-card button:last-child{grid-column:1/-1}
+#lesson .practice-card button span{font-size:12px;color:#36586a;font-weight:500}
+#lesson .practice-card button:disabled{cursor:default}
+#lesson .practice-card button:enabled:hover{background:#edf6f4;border-radius:15px}
+#lesson .practice-note{padding:10px 0 10px 22px;border-left:3px solid #72afa5}
+#lesson .practice-note strong{color:#147d78;font-size:22px}
+#lesson .practice-note p{margin:9px 0 15px}
+#lesson .practice-outcome{font-size:14px;max-width:100%;margin:16px 0 0}
+#lesson .rl-content{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:40px;margin-top:18px}
+#lesson .learning-loop{display:grid;grid-template-columns:1fr 18px 1fr 18px 1fr;align-items:center;gap:10px;margin:0 0 20px;text-align:center;padding:12px 0}
+#lesson .learning-loop>div{display:grid;justify-items:center;gap:8px}
+#lesson .learning-loop img{height:80px;width:110px;object-fit:contain}
+#lesson .learning-loop strong{font-size:14px;color:#235b66}
+#lesson .learning-loop p{font-size:14px;margin:0}
+#lesson .reward-example{padding-left:28px;border-left:1px solid #d9e7e8}
+#lesson .reward-example pre{background:#183c50;color:#edfaff;font:15px/1.6 Consolas,monospace;padding:15px 20px;border-radius:12px;margin:10px 0 14px}
+#lesson .rl-content p{font-size:15px}
+#lesson #agent-tabs{flex:none;display:flex;gap:6px;padding:8px 22px;border-bottom:1px solid #e0eaeb;background:#fafdfd}
+#lesson #agent-tabs button{font-size:13px;padding:6px 15px;min-height:32px;background:transparent;border-color:transparent}
+#lesson #agent-tabs button[aria-current]{background:#dff0ed;color:#0b6863}
+#lesson #agent{height:auto;min-height:0;flex:1;width:100%;border:0}
+#lesson .study-parts{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}
+#lesson .study-parts button{min-height:34px;padding:7px 12px;font-size:13px;background:transparent;border-color:transparent}
+#lesson .study-parts button[aria-current]{background:#e2f1ee;color:#0c6964;border-color:#c3dfda}
+#lesson .trial-workspace{margin-top:12px}
+#lesson .trial-experiment{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:10px 24px;align-items:start}
+#lesson .trial-experiment>.visual{grid-column:1;grid-row:1/4;margin:0}
+#lesson .trial-experiment .diagram{max-height:34dvh}
+#lesson .trial-experiment .trialbar{grid-column:2;display:block;margin:0}
+#lesson .trial-experiment .trialchoices{margin-top:8px}
+#lesson .trial-experiment .trial-explanation{grid-column:2;margin:0}
+#lesson .trial-experiment .trial-fields{grid-template-columns:1fr;gap:5px}
+#lesson .trial-experiment .trial-fields label{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:12px}
+#lesson .trial-experiment .trial-fields select{font-size:13px;padding:5px;max-width:60%}
+#lesson .trial-experiment>button{grid-column:2;justify-self:start}
+#lesson .trial-experiment .captionline p{font-size:13px}
+#lesson .trial-workspace .guided-proof{max-width:1040px;margin:4px auto}
+#lesson .trial-workspace .guided-proof p{font-size:16px;line-height:2.35;max-width:none}
+#lesson .guided-proof input[type=text]{height:34px;line-height:1.2;padding:5px;width:54px}
+#lesson .proof-parts .study-parts{margin-bottom:18px}
+#lesson .proof-parts textarea{min-height:110px}
+#lesson[data-page="11"] .field{margin-bottom:9px}
+#lesson[data-page="11"] .split{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+#lesson[data-page="11"] .split>div:first-child>.field{display:none}
+#lesson[data-page="11"] .split:has(.proof-parts[data-active-part="0"])>div:first-child>.field:nth-child(1),
+#lesson[data-page="11"] .split:has(.proof-parts[data-active-part="1"])>div:first-child>.field:nth-child(2),
+#lesson[data-page="11"] .split:has(.proof-parts[data-active-part="2"])>div:first-child>.field:nth-child(n+3){display:flex}
+#lesson .reflection-workspace{margin-top:14px}
+#lesson .reflection-workspace .field{max-width:950px;margin:20px auto}
+#lesson .reflection-workspace textarea{min-height:160px}
+#lesson .reflection-workspace .experiment-compare{margin:0;padding:14px 18px}
+#lesson .reflection-workspace .experiment-compare{display:grid;grid-template-columns:1fr auto;gap:6px 15px}
+#lesson .reflection-workspace .experiment-compare>h3{grid-column:1;align-self:center;margin:0}
+#lesson .reflection-workspace #compare{display:contents}
+#lesson .reflection-workspace .experiments{grid-column:2;grid-row:1;gap:12px}
+#lesson .reflection-workspace .experiments label{display:flex;align-items:center;font-size:12px;gap:7px}
+#lesson .reflection-workspace .experiments select{font-size:13px;padding:7px}
+#lesson .reflection-workspace .comparison{grid-column:1/-1}
+#lesson .reflection-workspace table{margin-top:5px}
+#lesson .reflection-workspace :is(td,th){padding:6px 8px}
+#lesson .reflection-workspace .experiment-compare>button{grid-column:1/-1;justify-self:start;min-height:32px;padding:6px 10px;font-size:13px}
+#lesson .trial-workspace{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:10px 24px}
+#lesson .trial-workspace>.study-parts{grid-column:1/-1;margin-bottom:4px}
+#lesson .trial-workspace>.visual{grid-column:1;grid-row:2;margin:0}
+#lesson .trial-workspace>.visual .diagram{max-height:28dvh}
+#lesson .trial-workspace>.visual .captionline p{font-size:13px}
+#lesson .trial-workspace>[data-study-pane]{grid-column:2;grid-row:2}
+#lesson .trial-workspace[data-active-part="2"]>.visual{display:none}
+#lesson .trial-workspace[data-active-part="2"]>[data-study-pane]{grid-column:1/-1}
+#lesson .trial-workspace .trialbar{display:block;margin:10px 0}
+#lesson .trial-workspace .trialchoices{margin-top:16px;gap:12px}
+#lesson .trial-workspace .trial-explanation{margin:0;padding:15px}
+#lesson .trial-workspace .trial-fields{grid-template-columns:1fr;gap:10px}
+#lesson .trial-workspace .trial-fields label{font-size:13px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+#lesson .trial-workspace .trial-fields select{font-size:14px;padding:7px;max-width:52%}
+#lesson .trial-workspace .trial-explanation>p{font-size:13px;line-height:1.4;margin-bottom:8px}
+#lesson[data-page="8"] [data-math-slide]>p{max-width:none}
+#lesson[data-page="5"] [data-math-slide]>p{max-width:none}
+#lesson[data-page="11"] [data-math-slide]>p{max-width:none}
+#lesson[data-page="8"] [data-math-slide]:has(.trial-workspace[data-active-part="2"])>.math-rule-reference{display:none}
+#lesson .proof-stage .step-navigation>button.primary{display:none}
+#lesson .topbar #exit-workshop{color:#486c77;border-color:#c1d9db;background:transparent}
+@media(min-width:1000px){#lesson[data-page="5"] .bucket{min-height:94px}#lesson[data-page="12"] .reward-example p{margin-bottom:8px}}
+dialog{font:16px/1.5 Aptos,'Segoe UI',sans-serif;color:#244a59;max-width:min(650px,calc(100vw - 32px));max-height:calc(100dvh - 40px);padding:28px;border:1px solid #b9d1d2;border-radius:20px;box-shadow:0 20px 100px #102f5150;overflow:auto}
+dialog::backdrop{background:#11344380;backdrop-filter:blur(4px)}
+dialog h2{font:700 27px/1.2 'Trebuchet MS',sans-serif;color:#173650;margin:0 35px 18px 0}
+dialog h3{font-size:16px;margin:20px 0 5px}
+dialog p{margin:0 0 14px}
+dialog button{font:650 15px Aptos,'Segoe UI',sans-serif;border:1px solid #bed3d5;border-radius:9px;padding:10px 15px;background:#f0f7f6;color:#245e63;cursor:pointer}
+dialog button.primary{background:#147d78;color:#fff;border-color:#147d78}
+dialog .dialog-x{position:absolute;right:16px;top:13px;font-size:22px;padding:2px 10px;background:transparent;border:0}
+.role-list{display:grid;gap:8px;margin:18px 0}.role-list p{border-left:3px solid #8fc1b6;padding:8px 14px;margin:0;background:#f0f7f5}.role-list strong,.role-list span{display:block}
+@media(min-width:1000px) and (max-height:720px){
+  #lesson{padding:0 14px 10px}#lesson .topbar{height:44px}#lesson-map{padding-bottom:6px}#lesson #lesson-map button{min-height:34px;padding:6px 10px;font-size:12px}
+  #lesson .slide{padding:16px 24px 12px}#lesson h2{font-size:28px;margin-bottom:8px}#lesson p{font-size:15px;margin-bottom:10px}#lesson .nav{min-height:57px;padding:8px 20px}
+  #lesson .welcome{margin:9px auto}#lesson .welcome p{margin-bottom:14px}#lesson .diagram{max-height:25dvh}
+  #lesson .practice-desk{margin:20px auto 15px}#lesson .practice-card{width:190px;min-width:0}#lesson .practice-desk h3{margin-bottom:12px}
+  #lesson .learning-loop{padding:5px 0;margin-bottom:12px}#lesson .learning-loop img{height:62px}#lesson .rl-content{margin-top:12px;gap:30px}
+  #lesson .reward-example pre{padding:10px 15px;margin:7px 0 10px;font-size:14px}#lesson .rl-content p{font-size:14px}
+  #lesson .trial-fields input{padding:7px}#lesson .visual{padding:8px;margin-top:8px}#lesson .trialchoices button{padding:6px 9px;min-height:36px}
+}
+@media(max-width:999px){
+  html{overflow:auto}body.learning{overflow:auto;height:auto}#lesson{height:auto;min-height:100dvh;padding:0 10px 10px}#lesson .topbar{height:auto;min-height:52px;flex-wrap:wrap;padding:6px 0}#lesson .topbar strong{font-size:16px}#lesson #counter,#lesson #workshop-clock{display:none}
+  #lesson-map{overflow-x:auto}#lesson #lesson-map button{font-size:12px;padding:6px 9px}#lesson .panel{min-height:calc(100dvh - 110px)}#lesson .slide{overflow:visible;padding:20px}#lesson .nav{flex-wrap:wrap;padding:12px}#lesson #storage-info{display:none}
+  #lesson #agent{min-height:680px}#lesson .practice-desk{grid-template-columns:1fr 1fr;gap:20px}#lesson .practice-note{grid-column:1/-1}#lesson .rl-content{grid-template-columns:1fr}#lesson .reward-example{padding:0;border:0}#lesson .split{grid-template-columns:1fr}
+  #lesson .trial-experiment{display:block}#lesson .trial-experiment>.visual{margin-bottom:15px}#lesson .trial-experiment .diagram{max-height:none}#lesson[data-page="11"] .split{grid-template-columns:1fr}
+  #lesson .trial-workspace{display:block}#lesson .trial-workspace>.visual{margin-top:15px}
+  #lesson[data-page="4"] [data-math-slide]{display:block}
+  #lesson .reflection-workspace .experiment-compare{display:block}#lesson .reflection-workspace .experiments{margin-top:12px}
+}
+@media(min-width:1000px) and (max-height:620px){#lesson .slide{padding-top:12px;padding-bottom:8px}#lesson .proof-workspace h2{font-size:27px}#lesson .proof-explanation{min-height:74px}#lesson .math-intro-grid .diagram{max-height:17dvh}}
+@media(min-width:1000px) and (max-width:1199px){#lesson .rl-content{grid-template-columns:1fr 1fr;gap:24px}#lesson .reward-example{padding-left:20px}#lesson .learning-loop img{width:80px}#lesson .learning-loop strong{font-size:13px}}
+@media(max-width:500px){#lesson .practice-card{width:145px;min-width:0;padding:12px;gap:8px}#lesson .practice-card button{font-size:35px}#lesson .practice-desk{gap:12px}#lesson .practice-desk h3{font-size:13px}#lesson .lesson-tools button{font-size:12px;padding:6px}#lesson .topbar #exit-workshop{display:none}#lesson .learning-loop{gap:4px}#lesson .learning-loop img{width:70px}#lesson .learning-loop strong{font-size:12px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

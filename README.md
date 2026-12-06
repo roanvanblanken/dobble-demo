@@ -1,14 +1,12 @@
 # Dobble-demo
 
-**Nieuwe schaalbare interface:** de korte route gebruikt de beschikbare vensterbreedte en -hoogte. Opdrachten en terugblikken worden over leesbare deelstappen verdeeld; fullscreen is niet nodig. Zie [de schermcontroles](docs/UI-RESPONSIEF.md).
+De leerlingroute gebruikt weer de oorspronkelijke opdrachten: kaarten ordenen, de buitenstaander en interactieve bewijsstappen, generaliseren en een eigen agent ontwerpen met blokken of Python-stijl. De vereenvoudigde zesstappenroute is vervangen. Navigatie is klikbaar en samenwerken staat in een popup.
 
-**Editie 2:** de kaartstructuur, het telverband en de AI-proef staan samen centraal. De losse startkaart is geen afzonderlijk hoofddoel meer. De basisopmaak is in de leerlingpagina ingebed, zodat die blijft werken als een apart CSS-bestand niet wordt geladen. Eerder ingevulde pogingen behouden hun oorspronkelijke vragen.
+Zie [de inhoudelijke herziening, differentiatie en tijdsplanning](docs/ONDERZOEK-HERSTEL.md). Browsercontrole: node ../dobble-workshop/tests/research.cjs. Voor een volledige les met bespreken is 35–45 minuten een werkvoorstel; de twintigminutenvariant vraagt begeleiding en selectie door de docent. Dit is geen gemeten leerlingtijd.
 
-**Nieuw: korte basisroute van 20 minuten.** De hoofdknop opent `workshop/basis/`: eerst gewone Dobble oefenen, dan zes kaarten indelen, het telverband verklaren en toepassen en één AI-proef met twee agents doen. De [leskaart](docent/leskaart.html) toont screenshots en het draaiboek. Via **Mijn demo-antwoorden bekijken** kan de docent ook deze korte route openen. De basisroute gebruikt eigen browseropslag onder zijn pad; de uitgebreide demo houdt zijn bestaande opslag. Er zijn geen netwerk-API's nodig. De tien persona's, testmethode en geschatte tijden staan in [het testrapport](docs/BASISROUTE-TESTS.md).
+## Eerdere routes en voorzieningen
 
-De beschrijving hieronder gaat over de uitgebreide beoordelingsroute, die als verdieping beschikbaar blijft.
-
-Zelfstandige, klikbare beoordelingsversie van de Dobble-workshop. Geen API, backend, login, API-sleutel of schoolopslag nodig. Gebaseerd op `dobble-workshop` en `dobble-scoreboard`; die repositories worden niet gewijzigd.
+Onderstaande documentatie beschrijft de eerdere uitgebreide route. Die blijft beschikbaar.
 
 ## Openen
 

@@ -8,6 +8,7 @@ window.WorkshopStorage = (() => {
   const baseKey =
       "dobble-workshop.v1." +
       location.pathname.replace(/index\.html$/, "") +
+      (globalThis.DOBBLE_SHARED_LAPTOP ? ".onderzoek" : "") +
       "." +
       round,
     activeKey = baseKey + ".active",

@@ -38,6 +38,14 @@ let settings = { k: 8, overlap: 1, cards: 57 },
   roundToken = 0,
   pageId = "design",
   keyboard = false;
+const restoredLesson = new URLSearchParams(location.search).get("lesson") === "restored";
+const starterDesign = () => ({mode:"blocks", blocks:C.defaults().filter(r=>["win","lose"].includes(r.id)), code:"if win:\n    punten += 3\n\nif lose:\n    punten -= 3"});
+if (restoredLesson) {
+  design = starterDesign();
+  semanticEditing = true;
+  $("rulesCode").value = design.code;
+  $("prediction").closest("details").open = true;
+}
 function validRules(rules) {
   return (
     Array.isArray(rules) &&
@@ -1535,18 +1543,19 @@ window.agentWorkshop = {
       setMode(mode);
     switchPage(view);
     window.scrollTo(0, 0);
-    if (view === "design" && !tourSeen && !guided && !ownWorkspace)
+    if (view === "design" && !tourSeen && !guided && !ownWorkspace &&
+        new URLSearchParams(location.search).get("lesson") !== "restored")
       tour.start();
   },
   snapshot,
   reset() {
-    semanticEditing = false;
+    semanticEditing = restoredLesson;
     freeExperiment();
     selectedPlayId = "";
     setRuns([]);
     restore({
       settings: { k: 8, overlap: 1, cards: 57 },
-      design: { mode: "blocks", blocks: [], code: "" },
+      design: restoredLesson ? starterDesign() : { mode: "blocks", blocks: [], code: "" },
       current: null,
       agents: { A: null, B: null },
       prediction: "",

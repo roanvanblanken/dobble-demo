@@ -539,7 +539,9 @@
       return (
         title(
           "Orden de kaarten · voorbeeld",
-          "Sleep elke kaart naar haar groep, of kies eerst de kaart en daarna de groep. Onderzoek vervolgens hoeveel kaarten er in één groep kunnen passen.",
+          globalThis.DOBBLE_SHARED_LAPTOP
+            ? "Klik een kaart en daarna haar groep. Slepen kan ook. Leg uit waarom je indeling klopt en druk op Controleer de groepjes en uitleg."
+            : "Sleep elke kaart naar haar groep, of kies eerst de kaart en daarna de groep. Onderzoek vervolgens hoeveel kaarten er in één groep kunnen passen.",
         ) +
         rules() +
         `<div class="split"><div class="visual math-sort"><div class="math-start">${card([0, 1, 2])}<span>Startkaart</span></div>
@@ -1143,6 +1145,8 @@
       box.hidden = false;
       box.className = `feedback ${success ? "ok" : "error"}`;
       box.textContent = value;
+      if (globalThis.DOBBLE_SHARED_LAPTOP)
+        document.dispatchEvent(new CustomEvent("dobble-math-feedback", {detail:{index:pageIndex,success}}));
       box.scrollIntoView({ block: "nearest" });
     }
 
@@ -1203,6 +1207,8 @@
             ?.focus({ preventScroll: true });
         else host.querySelector("h2")?.focus({ preventScroll: true });
       }
+      if (globalThis.DOBBLE_SHARED_LAPTOP)
+        document.dispatchEvent(new CustomEvent("dobble-math-paint", {detail:{index:pageIndex}}));
     }
 
     function announce(value) {

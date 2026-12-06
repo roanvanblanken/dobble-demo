@@ -1,3 +1,5 @@
+**Historisch verslag van de eerdere compacte route.** Zie [de herstelde oorspronkelijke opdrachten](ONDERZOEK-HERSTEL.md) voor de huidige uitvoering en controles.
+
 # Feedback toegepast op de korte Dobble-workshop
 
 Ontwerp en controle: 6 december 2026. Doelgroep: 6 vwo wiskunde A, met of zonder informatica. Groepjes van 2–4 leerlingen op één apparaat. Basisroute: 20 minuten richttijd inclusief starten en twee minuten reserve.

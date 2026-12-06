@@ -1,3 +1,5 @@
+**Historisch verslag van de eerdere compacte route.** Zie [de herstelde oorspronkelijke opdrachten](ONDERZOEK-HERSTEL.md) voor de huidige uitvoering en controles.
+
 # Dobble als schaalbare werktafel
 
 De basisroute gebruikt nu de beschikbare breedte en hoogte van het browservenster. Fullscreen is geen voorwaarde. De inhoud wordt over korte deelstappen verdeeld; tekst wordt niet met een algemene zoomfactor verkleind.

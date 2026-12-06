@@ -1,0 +1,103 @@
+{
+  "date": "2026-12-06",
+  "release": "20261206-r4",
+  "method": "Fictieve persona-scenario’s met echte browserhandelingen; geen leerlingonderzoek of leerlingtijdmeting.",
+  "personas": [
+    {
+      "id": "WA1",
+      "name": "Noor",
+      "profile": "Rekent vlot, geen programmeerervaring",
+      "scenario": "fout getal",
+      "checks": 48,
+      "twoTrainingsMs": 2530
+    },
+    {
+      "id": "WA2",
+      "name": "Sam",
+      "profile": "Langzame lezer, heeft één denkstap tegelijk nodig",
+      "scenario": "hints",
+      "checks": 41,
+      "twoTrainingsMs": 2428
+    },
+    {
+      "id": "WA3",
+      "name": "Ilyas",
+      "profile": "Begint meteen te klikken en gokt",
+      "scenario": "fout groeperen",
+      "checks": 41,
+      "twoTrainingsMs": 1299
+    },
+    {
+      "id": "WA4",
+      "name": "Eva",
+      "profile": "Onzeker, werkt op een kleine laptop",
+      "scenario": "herladen",
+      "checks": 41,
+      "twoTrainingsMs": 1377
+    },
+    {
+      "id": "WA5",
+      "name": "Mila",
+      "profile": "Stil in de groep, gebruikt toetsenbord",
+      "scenario": "toetsenbord",
+      "checks": 41,
+      "twoTrainingsMs": 2069
+    },
+    {
+      "id": "IN1",
+      "name": "Daan",
+      "profile": "Ervaren met Python en wil zelf code schrijven",
+      "scenario": "code",
+      "checks": 41,
+      "twoTrainingsMs": 2085
+    },
+    {
+      "id": "IN2",
+      "name": "Sofia",
+      "profile": "Beginnende programmeur, verwart punten en winkans",
+      "scenario": "blokken en code",
+      "checks": 40,
+      "twoTrainingsMs": 2152
+    },
+    {
+      "id": "IN3",
+      "name": "Luca",
+      "profile": "Ongeduldig, wisselt tijdens een training van scherm",
+      "scenario": "onderbreken",
+      "checks": 41,
+      "twoTrainingsMs": 2057
+    },
+    {
+      "id": "IN4",
+      "name": "Bo",
+      "profile": "Precies, wil één variabele tegelijk wijzigen",
+      "scenario": "eerlijk vergelijken",
+      "checks": 40,
+      "twoTrainingsMs": 1947
+    },
+    {
+      "id": "IN5",
+      "name": "Jay",
+      "profile": "Weinig domeinkennis, soms alleen een telefoon",
+      "scenario": "mobiel",
+      "checks": 31,
+      "twoTrainingsMs": 2136
+    }
+  ],
+  "screens": [
+    "1280x630",
+    "1366x600",
+    "1440x760",
+    "1920x940",
+    "2560x1300",
+    "1024x600",
+    "390x844"
+  ],
+  "checks": "Oorspronkelijke wiskunde, verkeerd en goed antwoorden, bewijs, editorwissel, codefout, echte trainingen en evaluatie, spelen/pauzeren, opslag, docentweergave en geen demo-API-verzoeken.",
+  "additional": [
+    "Schoolroute met echte lokale proxy en tijdelijke geheugenopslag: inlevering bevestigd.",
+    "Bestaande demo-regressietest geslaagd.",
+    "19 proxytests geslaagd."
+  ],
+  "limits": "Fictieve persona-scenario’s. Geen echte leerlingtest, geen meting van leerlingbegrip of leerlingwerktijd. Extra geopende toelichtingen en smalle schermen mogen scrollen om leesbaar te blijven."
+}

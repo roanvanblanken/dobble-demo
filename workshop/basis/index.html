@@ -1,282 +1,214 @@
 <!doctype html>
-<html lang="nl" data-release="20261206-r3">
-<head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
-  <meta name="theme-color" content="#102e51"><title>Dobble · Samen ontdekken in 20 minuten</title>
-  <link rel="icon" href="../favicon.svg"><style id="basis-styles">
-:root {
-  color-scheme: light;
-  font: clamp(16px, calc(14px + .14vw), 18px)/1.4 "Segoe UI", system-ui, sans-serif;
-  color: #172b43;
-  background: #edf1f8;
-  --ink: #172b43;
-  --muted: #52647b;
-  --primary: #4653b5;
-  --primary-dark: #303d92;
-  --line: #d3ddeb;
-  --paper: #fff;
-  --pad: clamp(14px, 1.8dvh, 24px);
-}
-* { box-sizing: border-box; }
-body { margin: 0; height: 100dvh; display: grid; grid-template-rows: 56px minmax(0, 1fr) 40px; }
-button, input, textarea, select { font: inherit; }
-button, input, select, a { touch-action: manipulation; }
-button { min-height: 44px; padding: 9px 16px; border: 1px solid #c5d1e4; border-radius: 12px; color: var(--ink); background: white; font-weight: 650; cursor: pointer; }
-button:hover { background: #e9edfb; border-color: #a4b2da; }
-button:active { background: #dfe5fb; transform: translateY(1px); }
-button:disabled { opacity: .48; cursor: default; transform: none; }
-.primary { color: white; background: var(--primary); border-color: var(--primary); box-shadow: 0 3px 0 #303b87; }
-.primary:hover { color: white; background: var(--primary-dark); border-color: var(--primary-dark); }
-:is(button, input, textarea, select, a, summary):focus-visible { outline: 3px solid #bb620e; outline-offset: 3px; }
-[hidden] { display: none !important; }
-a { color: #3649a3; }
-.skip { position: fixed; top: -100px; left: 12px; padding: 12px; background: white; z-index: 20; }
-.skip:focus { top: 8px; }
-.top { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 0 clamp(16px, 2vw, 36px); background: #1d2c49; color: #f7f9ff; }
-.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: white; }
-.brand-mark { width: 43px; height: 36px; }
-.brand strong { display: block; font: 700 1.35rem/1.05 "Trebuchet MS", sans-serif; letter-spacing: -.035em; }
-.brand small { display: block; margin-top: 3px; color: #d7def0; font-size: .8rem; }
-#clock { font-size: .9rem; font-variant-numeric: tabular-nums; color: #e1e6f4; }
-.top button { min-height: 36px; font-size: .875rem; padding: 6px 14px; background: #ffffff10; color: white; border-color: #ffffff40; border-radius: 10px; }
-.top button:hover { background: #ffffff24; }
-main { min-height: 0; min-width: 0; display: grid; grid-template-areas: "steps" "workspace" "message" "navigation"; grid-template-rows: 38px minmax(0, 1fr) auto 48px; gap: 10px; padding: 12px clamp(14px, 1.7vw, 32px) 8px; }
-#steps { grid-area: steps; }
-.workspace { grid-area: workspace; }
-#message { grid-area: message; }
-.navigation { grid-area: navigation; }
-#steps { display: flex; align-items: center; gap: 6px; min-width: 0; }
-#steps span { display: flex; align-items: center; min-height: 34px; padding: 6px 13px; font-size: .875rem; color: #57677e; border-radius: 10px; white-space: nowrap; }
-#steps span[aria-current] { background: var(--paper); color: #34439a; box-shadow: 0 1px 5px #1c315914; font-weight: 700; }
-.workspace { min-height: 0; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr) clamp(190px, 17.5vw, 270px); gap: 14px; }
-#task { min-height: 0; min-width: 0; display: grid; grid-template-areas: "heading" "tabs" "body" "tools"; grid-template-rows: auto auto minmax(0, 1fr) auto; gap: 10px; padding: var(--pad) clamp(18px, 2vw, 30px); border: 1px solid #d5deeb; border-radius: 22px; background: var(--paper); box-shadow: 0 4px 20px #26375f05; }
-.task-heading { grid-area: heading; }
-.part-tabs { grid-area: tabs; }
-.task-body { grid-area: body; }
-.task-tools { grid-area: tools; }
-#task:focus { outline: none; }
-.task-heading { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 5px 16px; }
-h1 { margin: 0; font: 700 clamp(25px, 2.2vw, 36px)/1.15 "Trebuchet MS", "Segoe UI", sans-serif; letter-spacing: -.035em; grid-row: 1; grid-column: 1; }
-h2 { font-size: 1.05rem; line-height: 1.25; margin: 0 0 12px; letter-spacing: -.015em; }
-p { margin: 0 0 10px; }
-.eyebrow { grid-row: 1; grid-column: 2; margin: 0; color: #61728a; font-size: .875rem; font-weight: 550; text-transform: none; }
-.lead { grid-column: 1 / -1; margin: 0; max-width: 86ch; }
-.task-body { min-height: 0; min-width: 0; display: flex; align-items: stretch; }
-.screen-page { width: 100%; min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 12px; }
-.pane-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(20px, 3vw, 56px); align-items: center; min-width: 0; }
-.pane-grid > *, .pane-stack { min-width: 0; }
-.pane-stack { display: flex; flex-direction: column; align-items: stretch; gap: 10px; }
-.pane-stack > label { margin: 0; }
-.pane-stack > p:last-child { margin-bottom: 0; }
-.part-tabs { display: flex; gap: 6px; align-items: center; }
-.part-tab { min-height: 32px; border: 0; padding: 5px 12px; font-size: .875rem; color: #5a6780; border-radius: 8px; background: #f0f3f9; }
-.part-tab[aria-current] { color: #34439a; background: #e7ebfc; font-weight: 750; }
-.task-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
-.task-tools:empty { display: none; }
-.task-tools .actions { margin: 0; }
-.task-tools .feedback { padding: 8px 12px; }
-.task-tools .check { flex: 1; }
-.task-tools #training-progress { margin: 0; padding: 6px 12px; font-size: .875rem; }
-.goal, .reference-box { padding: 15px 18px; border-radius: 14px; background: #f0f3fc; }
-.goal p:last-child, .reference-box p:last-child { margin-bottom: 0; }
-.goal { border-left: 3px solid #8190d5; }
-.note, .muted { color: var(--muted); font-size: .875rem; }
-.reference-box { border: 1px solid #dfe5f5; }
-.reference-box .hint-button { margin-top: 8px; }
-#task[data-stage="3"] .reference-box h2 { display: none; }
-.reference-box .formula { padding: 8px; margin: 8px 0 0; font-size: 1.35rem; line-height: 1.2; background: white; }
-.mini-count { padding: 12px; border-radius: 12px; color: #43664f; background: #eff7f0; font-size: .9rem; }
-label { display: block; font-size: .95rem; font-weight: 650; margin: 8px 0 5px; }
-input, textarea, select { width: 100%; min-height: 44px; padding: 9px 12px; border: 1px solid #b1c0d8; border-radius: 10px; background: #fff; color: var(--ink); }
-input:hover, textarea:hover, select:hover { border-color: #788fbc; }
-textarea { min-height: 76px; height: clamp(76px, 12dvh, 130px); resize: none; }
-input[type=checkbox] { width: 20px; height: 20px; min-height: 20px; margin: 0; flex: 0 0 20px; accent-color: var(--primary); }
-.check { display: flex; align-items: center; gap: 10px; min-height: 40px; margin: 0; font-size: .875rem; font-weight: 500; }
-.names { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 16px; }
-.names label { margin: 0; }
-.names input { margin-top: 5px; }
-.start-names { padding-left: 28px; border-left: 1px solid #e0e6f0; }
-.start-names h2 { margin-bottom: 16px; }
-.start-intro .goal { margin-bottom: 16px; }
-.timeline { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 14px; }
-.timeline div { display: flex; gap: 5px; align-items: center; padding: 6px 10px; font-size: .875rem; border: 1px solid #e1e7f2; border-radius: 9px; }
-.timeline strong { color: #4252a8; font-weight: 700; white-space: nowrap; }
-#guide { min-height: 0; min-width: 0; background: #e4eaf5; border: 1px solid #d9e2f0; border-radius: 18px; padding: 18px 16px; align-self: stretch; }
-#guide section + section { display: none; }
-#guide h2 { margin: 0 0 14px; }
-.role { display: block; padding: 12px 0; border-bottom: 1px solid #cbd6e8; }
-.role strong { display: block; font-size: .9rem; font-weight: 600; overflow-wrap: anywhere; }
-.role small { color: var(--muted); font-size: .875rem; }
-#guide section > p { font-size: .875rem; color: #52647b; margin: 14px 0 0; }
-.navigation { display: flex; align-items: center; gap: 10px; }
-#next { margin-left: auto; }
-#back { background: transparent; }
-#layout-help .hint-button { border: 0; background: #e2e8f4; color: #435478; }
-#message { position: fixed; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
-#message:empty { display: none; }
-.inline-notice { grid-column: 1 / -1; margin: 0; padding: 7px 12px; color: #774611; background: #fff1dc; border: 1px solid #eed9b7; border-radius: 9px; font-size: .9rem; }
-footer { display: flex; align-items: center; gap: 8px; min-width: 0; padding: 0 clamp(14px, 1.7vw, 32px) 6px; color: #5b6d84; font-size: .875rem; }
-#storage-status { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-footer button { min-height: 30px; padding: 4px 10px; border-color: transparent; background: transparent; border-radius: 8px; font-size: .875rem; font-weight: 500; color: #52647b; }
-.card-pair { display: flex; align-items: center; justify-content: center; gap: clamp(24px, 5vw, 90px); }
-.card-wrap { text-align: center; }
-.card-wrap h2 { font-size: 1rem; margin-bottom: 12px; }
-.dobble-card { display: flex; flex-wrap: wrap; justify-content: center; align-content: center; align-items: center; gap: 8px; width: clamp(170px, 29dvh, 330px); aspect-ratio: 1; padding: 18px; border: 2px solid #c8d4e6; border-radius: 50%; background: #fff; box-shadow: 0 5px 0 #e4eaf4; }
-.symbol { display: flex; align-items: center; justify-content: center; gap: 5px; min-width: 73px; font-weight: 650; font-size: .875rem; }
-.symbol svg { width: 27px; height: 27px; flex-shrink: 0; }
-.dobble-card button { padding: 8px 5px; border-color: transparent; background: transparent; }
-.dobble-card button:hover { background: #edf0fc; border-color: #7a8bd2; }
-.sort-board { display: grid; grid-template-columns: clamp(150px, 16vw, 210px) minmax(0, 1fr); align-items: center; gap: 24px; }
-.sort-board .card-pair { display: block; }
-.sort-board .dobble-card { width: min(100%, clamp(130px, 24dvh, 210px)); margin: auto; padding: 12px; }
-.sort-board:has(.card-pages) { row-gap: 10px; }
-.sort-board:has(.card-pages) > .card-pair { grid-row: 1 / span 2; }
-.sort-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 12px; }
-.sort-row { display: flex; flex-direction: column; gap: 6px; border: 1px solid #dce3f0; border-radius: 13px; padding: 9px 11px; background: #fbfcff; }
-.sort-row strong { font-size: .875rem; }
-.sort-row label { margin: 0; font-size: 0; }
-.sort-row label select { font-size: .875rem; min-height: 36px; padding: 5px 8px; margin: 0; }
-.small-card { width: 100% !important; aspect-ratio: auto; display: flex; justify-content: space-between; border: 0; border-radius: 0; box-shadow: none; padding: 4px 0 !important; gap: 4px; background: transparent; }
-.small-card .symbol { min-width: 0; flex-direction: row; gap: 3px; font-size: .875rem; }
-.small-card .symbol svg { width: 20px; height: 20px; }
-.card-pages { grid-column: 2; display: flex; gap: 8px; align-items: center; justify-content: center; font-size: .875rem; }
-.card-pages button { min-height: 34px; padding: 5px 10px; font-size: .875rem; }
-.formula-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.formula-fields label { margin: 0; }
-.formula-fields input { margin-top: 6px; }
-.formula { text-align: center; padding: 18px; font-size: 1.5rem; border-radius: 14px; color: #3b4896; background: #eef1fc; }
-.actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
-.feedback, .completion { padding: 10px 14px; border-radius: 10px; background: #eaf5ed; color: #205838; font-size: .9rem; margin: 0; }
-.status { color: #52647b; font-size: .875rem; margin: 0; }
-.table-scroll { min-width: 0; }
-.result-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
-.result-table caption { text-align: left; font-weight: 650; margin-bottom: 10px; }
-.result-table th, .result-table td { text-align: left; padding: 14px 12px; border-bottom: 1px solid #dce4ef; }
-.result-table thead th { font-size: .875rem; color: #5b6a80; font-weight: 600; background: #f4f6fb; }
-.result-table tbody tr:last-child { background: #f0f3fc; }
-.result-summary { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 18px; }
-.result-summary > div { display: flex; flex-direction: column; gap: 2px; }
-.result-summary strong { font: 700 2rem/1.2 "Trebuchet MS", sans-serif; color: #4253ae; }
-.result-summary small { font-size: .875rem; color: #52647b; }
-.exit-card { min-width: 0; }
-.exit-card > h2 { margin: 0 0 14px; }
-.exit-card > .hint-button { float: right; margin-top: -40px; }
-.exit-card textarea { height: clamp(100px, 19dvh, 190px); }
-.hint-button { min-height: 36px; padding: 6px 12px; font-size: .875rem; }
-dialog { padding: 24px; color: var(--ink); width: min(800px, calc(100vw - 32px)); max-height: calc(100dvh - 24px); border: 1px solid #c5d0e6; border-radius: 20px; box-shadow: 0 20px 70px #152b4c30; }
-dialog::backdrop { background: #18284396; backdrop-filter: blur(3px); }
-dialog h2 { font: 700 1.4rem/1.2 "Trebuchet MS", sans-serif; margin-bottom: 16px; }
-.context-content { display: flex; flex-direction: column; align-items: stretch; gap: 12px; margin-bottom: 18px; }
-.context-content > .hint { margin: 0; border: 0; padding: 0; }
-.context-content > details > summary { display: none; }
-.context-content p:last-child { margin-bottom: 0; }
-.context-content .hint-button { text-align: left; min-height: 44px; }
-.examples { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 14px 0; }
-figure { margin: 0; }
-.examples img { width: 100%; height: min(30dvh, 240px); object-fit: contain; border: 1px solid #d6e0ed; border-radius: 12px; background: #f6f8fc; }
-figcaption { font-size: .875rem; margin-top: 8px; color: #52647b; }
-pre { padding: 14px; background: #f1f3f9; border-radius: 10px; white-space: pre-wrap; font-size: .9rem; }
-@media (max-height: 700px) and (min-width: 900px) {
-  :root { --pad: 14px; }
-  .task-heading { gap: 4px 12px; }
-  .goal, .reference-box { padding: 12px 14px; }
-  .sort-row { padding: 7px 10px; gap: 4px; }
-  #guide { padding: 16px 14px; }
-  .role { padding: 10px 0; }
-}
-@media (max-width: 1050px) {
-  .workspace { grid-template-columns: minmax(0, 1fr) 190px; gap: 10px; }
-  .pane-grid { gap: 20px; }
-  .task-heading .eyebrow { display: none; }
-  .sort-board { grid-template-columns: 140px minmax(0, 1fr); gap: 16px; }
-  .small-card .symbol span { font-size: .875rem; }
-  .sort-row { padding: 7px; }
-  .small-card .symbol { flex-direction: column; }
-}
-@media (max-width: 899px) {
-  body { grid-template-rows: 52px minmax(0, 1fr) 36px; }
-  .workspace { grid-template-columns: minmax(0, 1fr); }
-  #guide { display: none; }
-  #steps { justify-content: space-between; gap: 0; }
-  #steps span { padding: 5px 7px; font-size: .875rem; white-space: normal; min-width: 0; }
-  .brand small { display: none; }
-  #clock { font-size: .875rem; }
-  .sort-grid { grid-template-columns: repeat(3, 1fr); }
-  .task-heading .eyebrow { display: none; }
-  h1 { font-size: 26px; }
-}
-@media (max-width: 579px) {
-  main { padding: 8px 10px 6px; grid-template-rows: 30px minmax(0, 1fr) auto 48px; gap: 8px; }
-  #steps span { font-size: 0; padding: 0; min-height: 28px; width: 28px; border-radius: 8px; justify-content: center; }
-  #steps span::first-letter { font-size: 14px; }
-  #steps span::before { content: attr(data-short); font-size: 14px; }
-  .top { gap: 8px; padding: 0 12px; }
-  .brand-mark { width: 30px; }
-  .brand strong { font-size: 1.1rem; }
-  #clock { font-size: .875rem; text-align: center; max-width: 145px; }
-  .top button { padding: 5px 9px; font-size: .875rem; }
-  #task { padding: 14px; border-radius: 16px; gap: 8px; }
-  .task-heading .lead { font-size: 1rem; }
-  h1 { font-size: 24px; }
-  .pane-grid { grid-template-columns: 1fr; gap: 14px; }
-  .start-intro .goal { display: none; }
-  .start-intro .note { display: none; }
-  .timeline { gap: 5px; margin-bottom: 0; }
-  .timeline div { padding: 5px 7px; font-size: .875rem; }
-  .start-names { border: 0; padding: 0; }
-  .start-names h2 { margin-bottom: 10px; }
-  .names { gap: 10px; }
-  .card-pair { gap: 10px; }
-  .card-pair .card-wrap { flex: 1; min-width: 0; }
-  .card-wrap h2 { font-size: .875rem; min-height: 2.5rem; }
-  .dobble-card { width: 100%; min-height: 160px; padding: 10px 3px; gap: 0; }
-  .dobble-card .symbol { min-width: 100%; min-height: 44px; gap: 3px; }
-  .symbol svg { width: 20px; height: 20px; }
-  .sort-board { grid-template-columns: 1fr; gap: 10px; }
-  .sort-board:has(.card-pages) > .card-pair { grid-row: auto; }
-  .card-pages { grid-column: 1; }
-  .sort-board .card-pair .dobble-card { display: flex; min-height: 44px; width: 100%; border-radius: 10px; aspect-ratio: auto; justify-content: space-evenly; padding: 8px; }
-  .sort-board .card-pair .symbol { min-width: 0; min-height: 24px; }
-  .sort-board .card-wrap h2 { min-height: 0; margin-bottom: 6px; }
-  .sort-grid { grid-template-columns: 1fr 1fr; }
-  .small-card .symbol { min-width: 0; min-height: 0; }
-  .task-tools { gap: 6px; }
-  .task-tools .check { flex-basis: 100%; }
-  .navigation { gap: 6px; }
-  .navigation button { padding: 8px 10px; font-size: .875rem; }
-  .navigation #back { max-width: 92px; }
-  #layout-help button { max-width: 96px; }
-  .part-tabs { gap: 4px; flex-wrap: wrap; }
-  .part-tab { flex: 1; padding: 5px 7px; }
-  .result-table { font-size: .875rem; }
-  .result-table th, .result-table td { padding: 9px 5px; }
-  .result-table th:nth-child(2), .result-table td:nth-child(2) { display: none; }
-  .exit-card > .hint-button { float: none; margin: 0 0 10px; }
-  .exit-card textarea { height: 90px; }
-  .result-summary { margin-top: 8px; }
-  .result-summary strong { font-size: 1.6rem; }
-  footer { padding: 0 10px 4px; gap: 0; }
-  footer button { padding: 4px 6px; font-size: .875rem; }
-  footer #retry { display: none; }
-  dialog { padding: 18px; }
-}
-@media (prefers-reduced-motion: no-preference) { button { transition: background .12s, border-color .12s, box-shadow .12s; } }
-@media print { body { height: auto; display: block; } main { display: block; } #task { display: block; } .top, #steps, .navigation, footer, #guide { display: none; } }
+<html lang="nl" data-release="20261206-r4">
+  <head>
+    <base href="../">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#102e51" />
+    <meta name="referrer" content="no-referrer" />
+    <title>De wiskunde, patronen en AI achter Dobble</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="stylesheet" href="./reference.css?v=20261206-r4" />
+    <link rel="stylesheet" href="./workshop.css?v=20261206-r4" />
+    <link rel="stylesheet" href="./math.css?v=20261206-r4" />
 
-</style>
-  <script defer src="../config.js"></script><script defer src="config.js"></script>
-  <script defer src="storage.js"></script><script defer src="../agent/core.js"></script><script defer src="layout.js?v=20261206-r3"></script><script defer src="basis.js?v=20261206-r3"></script>
-</head>
-<body>
-  <a class="skip" href="#task">Ga naar de opdracht</a>
-  <header class="top"><a class="brand" href="../../"><svg class="brand-mark" viewBox="0 0 52 42" aria-hidden="true"><rect x="4" y="6" width="28" height="30" rx="8" transform="rotate(-10 18 21)" fill="#b7c5ff"/><rect x="20" y="5" width="28" height="30" rx="8" transform="rotate(12 34 20)" fill="white"/><path d="m34 10 2.8 5.7 6.2.9-4.5 4.4 1 6.2-5.5-2.9-5.5 2.9 1-6.2-4.5-4.4 6.2-.9z" fill="#4c56b4"/></svg><span><strong>Dobble</strong><small>Wiskunde & informatica</small></span></a><span id="clock" role="timer" aria-live="off">Basisroute · 20 minuten</span><button id="help" type="button">Hoe werkt dit?</button></header>
-  <main>
-    <nav id="steps" aria-label="Jullie route"></nav>
-    <div class="workspace"><section id="task" tabindex="-1" aria-label="Opdracht"></section><aside id="guide" aria-label="Samenwerken"></aside></div>
-    <p id="message" role="status" aria-live="polite"></p>
-    <div class="navigation"><button id="back" type="button">Vorige stap</button><div id="layout-help"></div><button id="next" type="button" class="primary">Begin met een oefenrondje</button></div>
-  </main>
-  <footer><span id="storage-status" role="status">Voortgang openen…</span><button id="retry" type="button">Opnieuw opslaan</button><button id="download" type="button">Download jullie werk</button><button id="resume-control" type="button" hidden>Hier verder bewerken</button></footer>
-  <dialog id="instructions" aria-labelledby="help-title"><h2 id="help-title">Eerst kijken, dan zelf proberen</h2><p>Werk met 2–4 leerlingen op één laptop. Lees de ene opdracht bovenaan. Bespreek het antwoord en klik dan op de blauwe knop.</p><div class="examples"><figure><img src="uitleg-speel.png" alt="Oefenscherm: op twee kaarten staat een ster. Klik op de ster op de rechterkaart." width="720" height="470"><figcaption>Spelen: klik op het gedeelde symbool op de rechterkaart.</figcaption></figure><figure><img src="uitleg-onderzoek.png" alt="Kaartonderzoek: kies voor elke kaart het symbool dat ook op de startkaart staat." width="720" height="470"><figcaption>Onderzoeken: deel zes kaarten in bij een symbool van de startkaart.</figcaption></figure></div><p>Vast? Open één korte hint. Na een minuut helpt de docent jullie verder. Er gaat geen werk verloren als de richttijd voorbij is.</p><button id="close-help" class="primary" type="button">Ik ga het proberen</button></dialog>
-  <noscript>Schakel JavaScript in om de workshop te openen.</noscript>
-</body></html>
+    <script defer src="./config.js?v=20261206-r4"></script>
+    <script defer src="./basis/route-config.js?v=20261206-r4"></script>
+    <link rel="stylesheet" href="./basis/restored.css?v=20261206-r4">
+    <script defer src="./intro.js?v=20261206-r4"></script>
+    <script defer src="./protocol.js?v=20261206-r4"></script>
+    <script defer src="./analytics.js?v=20261206-r4"></script>
+    <script defer src="./math.js?v=20261206-r4"></script>
+    <script defer src="./basis/storage.js?v=20261206-r4"></script>
+    <script defer src="./basis/team.js?v=20261206-r4"></script>
+    <script defer src="./evidence.js?v=20261206-r4"></script>
+    <script defer src="./research.js?v=20261206-r4"></script>
+    <script defer src="./basis/restored.js?v=20261206-r4"></script>
+    <script defer src="./basis/lesson.js?v=20261206-r4"></script>
+  </head>
+  <body>
+    <section class="screen" id="screen">
+      <canvas id="symbols" aria-hidden="true"></canvas>
+      <main id="intro">
+        <h1>De wiskunde, patronen en AI achter Dobble</h1>
+        <p>Speel eerst een rondje. Onderzoek daarna de wiskunde achter de kaarten en leer een agent zoeken met je eigen beloningsregels.</p><p class="start-note">Samen op één laptop. Met hints, een blokkeneditor en Python-stijl voor wie verder wil.</p><button id="start" type="button">
+          Open jullie onderzoek
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M5 12h14m-6-6 6 6-6 6" />
+          </svg>
+        </button>
+      </main>
+    </section>
+    <section id="lesson" hidden aria-label="Dobble Workshop">
+      <header class="topbar">
+        <strong id="section-name">Dobble · Workshop</strong>
+        <div class="progress" id="progress" aria-hidden="true"></div>
+        <span id="work-mode"></span
+        ><span id="workshop-clock" role="timer" aria-live="off" hidden></span
+        ><span id="counter"></span
+        ><button
+          id="exit-workshop"
+          type="button"
+          aria-label="Workshop verlaten"
+          aria-haspopup="dialog"
+        >
+          Afsluiten <span aria-hidden="true">×</span>
+        </button>
+      </header>
+      <div class="panel">
+        <div id="identity-status" role="status" hidden></div>
+        <div id="phase-status" role="status" hidden></div>
+        <div id="work-area">
+          <div id="slide" class="slide"></div>
+          <iframe
+            id="agent"
+            hidden
+            title="Werkruimte voor jullie Dobble-agent"
+          ></iframe>
+        </div>
+        <aside
+          id="research-sidebar"
+          aria-label="Onderzoeksresultaten"
+          hidden
+        ></aside>
+        <div id="notice" role="alert" hidden></div>
+        <footer class="nav">
+          <button id="back" type="button">← Vorige</button>
+          <button
+            id="storage-info"
+            type="button"
+            class="quiet"
+            aria-haspopup="dialog"
+          >
+            <span id="save-status">Op dit apparaat</span>
+          </button>
+          <div class="navright">
+            <button id="identity-open" type="button" class="quiet">
+              Leerling wisselen / herstellen</button
+            ><button id="next" type="button" class="primary">Volgende →</button>
+          </div>
+        </footer>
+      </div>
+    </section>
+    <dialog id="storage-dialog" aria-labelledby="storage-title">
+      <h2 id="storage-title">Jullie voortgang</h2>
+      <p id="storage-detail"></p>
+      <div class="dialog-actions">
+        <button id="export" type="button">Download antwoorden (.json)</button
+        ><button id="retry" type="button" hidden>Opnieuw opslaan</button
+        ><button type="button" data-close>Sluiten</button>
+      </div>
+    </dialog>
+    <dialog id="identity-dialog" aria-labelledby="identity-title">
+      <h2 id="identity-title">Jouw leerlingprofiel</h2>
+      <p id="identity-name"></p>
+      <details>
+        <summary>Persoonlijke herstelcode</summary>
+        <p>
+          Bewaar deze code voor verder werken op een ander apparaat. Wie de code
+          heeft, kan jouw werk openen.
+        </p>
+        <code id="recovery-code"></code
+        ><button id="copy-recovery" type="button">Kopieer code</button>
+      </details>
+      <label class="field"
+        >Op dit apparaat opgeslagen leerlingen<select id="profile-list"></select
+      ></label>
+      <div class="dialog-actions">
+        <button id="switch-profile">Open deze leerling</button
+        ><button id="new-profile">Andere leerling laten beginnen</button>
+      </div>
+      <label class="field"
+        >Herstelcode van een andere leerling<input
+          id="recover-input"
+          autocomplete="off"
+          spellcheck="false"
+      /></label>
+      <div class="dialog-actions">
+        <button id="recover-profile">Herstel opgeslagen werk</button
+        ><button id="take-profile">Hier verder bewerken</button
+        ><button data-close>Sluiten</button>
+      </div>
+      <p id="identity-error" role="alert"></p>
+    </dialog>
+    <dialog id="submit-dialog" aria-labelledby="submit-title">
+      <h2 id="submit-title">Zijn jullie klaar om in te leveren?</h2>
+      <p>
+        Controleer jullie antwoorden en experimenten. Na het inleveren wordt dit
+        werk afgesloten.
+      </p>
+      <div class="dialog-actions">
+        <button type="button" data-close>Nog even terug</button
+        ><button id="confirm-submit" type="button" class="primary">
+          Definitief inleveren
+        </button>
+      </div>
+    </dialog>
+    <dialog
+      id="exit-dialog"
+      aria-labelledby="exit-title"
+      aria-describedby="exit-description"
+    >
+      <h2 id="exit-title">Voortgang bewaren?</h2>
+      <p id="exit-description">
+        Bewaar jullie werk om later verder te gaan, of wis deze poging voor een
+        nieuwe start.
+      </p>
+      <p id="exit-error" role="alert" hidden></p>
+      <div class="dialog-actions exit-options">
+        <button id="exit-save" type="button" class="primary">
+          Bewaren en afsluiten
+        </button>
+        <button id="exit-leave" type="button" hidden>Groepje verlaten</button>
+        <button id="exit-discard" type="button" class="danger">
+          Wissen en afsluiten
+        </button>
+        <button type="button" data-close>Terug naar de workshop</button>
+      </div>
+    </dialog>
+    <dialog id="leave-dialog" aria-labelledby="leave-title">
+      <h2 id="leave-title">Uit dit groepje stappen?</h2>
+      <p>
+        Je eerdere antwoorden, hints en trainingen blijven bewaard bij dit
+        groepje. Openstaande varianten worden aan de overgebleven leerlingen
+        toegewezen. Daarna kun je een nieuwe poging beginnen en een ander
+        groepje kiezen.
+      </p>
+      <p id="leave-error" role="alert" hidden></p>
+      <div class="dialog-actions">
+        <button data-close>Bij dit groepje blijven</button
+        ><button id="confirm-leave" class="primary">Groepje verlaten</button>
+      </div>
+    </dialog>
+    <dialog
+      id="time-dialog"
+      aria-labelledby="time-title"
+      aria-describedby="time-description"
+    >
+      <h2 id="time-title">Probeer dit onderdeel af te ronden</h2>
+      <p id="time-description"></p>
+      <div class="dialog-actions">
+        <button type="button" class="primary" data-close>Verder werken</button>
+      </div>
+    </dialog>
+    <dialog
+      id="phase-dialog"
+      aria-labelledby="phase-title"
+      aria-describedby="phase-description"
+    >
+      <h2 id="phase-title"></h2>
+      <p id="phase-description"></p>
+      <div class="dialog-actions">
+        <button type="button" class="primary" data-close>Begrepen</button>
+      </div>
+    </dialog>
+  </body>
+</html>

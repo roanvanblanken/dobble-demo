@@ -1,3 +1,5 @@
+**Historisch verslag van de eerdere compacte route.** Zie [de herstelde oorspronkelijke opdrachten](ONDERZOEK-HERSTEL.md) voor de huidige uitvoering en controles.
+
 # Tien fictieve leerlingen: controle van editie 2
 
 Uitgevoerd op 6 december 2026 met Chrome, tijdelijke browserprofielen en synthetische gegevens. Geen productieopslag is voor de browserproeven gebruikt.

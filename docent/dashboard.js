@@ -35,7 +35,7 @@ const newFilters = () => ({
 const filters = newFilters();
 const pages = ["Groepjes", "Antwoorden", "Agentvergelijking", "Beheer"];
 let offline = true;
-let answerSheet = "basis";
+let answerSheet = "ordering";
 let pupilId = "",
   stopLive = () => {},
   livePending = false;
@@ -910,12 +910,12 @@ function persistDemoGrades() {
 try { data.grades = JSON.parse(localStorage.getItem('dobble-demo.v1.grades')) || {}; } catch {}
 const bar = document.createElement('nav');
 bar.className = 'demo-toolbar'; bar.setAttribute('aria-label','Demonavigatie');
-bar.innerHTML = '<a href="../">Dobble-demo</a><a href="../workshop/basis/">Korte leerlingroute</a><a href="leskaart.html">Leskaart</a><button type="button" id="load-my-demo">Mijn demo-antwoorden bekijken</button><button type="button" id="reset-demo-grades">Beoordelingen herstellen</button>';
+bar.innerHTML = '<a href="../">Dobble-demo</a><a href="../workshop/basis/">Leerlingonderzoek</a><a href="leskaart.html">Leskaart</a><button type="button" id="load-my-demo">Mijn demo-antwoorden bekijken</button><button type="button" id="reset-demo-grades">Beoordelingen herstellen</button>';
 document.body.prepend(bar);
 document.getElementById('load-my-demo').onclick = () => {
   if (!guardedLeave()) return;
   try {
-    const compact = Object.keys(localStorage).filter(k=>k.startsWith('dobble-workshop.v1.')&&k.includes('/basis/')&&k.includes('.pupil.')).map(k=>{try{return JSON.parse(localStorage.getItem(k))?.session;}catch{return null;}}).filter(s=>s?.compact?.version===1).sort((a,b)=>b.updatedAt.localeCompare(a.updatedAt));
+    const compact = Object.keys(localStorage).filter(k=>k.startsWith('dobble-workshop.v1.')&&k.includes('/basis/')&&k.includes('.pupil.')).map(k=>{try{return JSON.parse(localStorage.getItem(k))?.session;}catch{return null;}}).filter(s=>s?.names&&s?.math).sort((a,b)=>b.updatedAt.localeCompare(a.updatedAt));
     const s = compact[0] || JSON.parse(localStorage.getItem('dobble-demo.v1.workshop'))?.session;
     if (!s) { notice('Open eerst de leerlingroute en probeer een opdracht.'); return; }
     const current = validateSession(structuredClone(s));
