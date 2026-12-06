@@ -13,7 +13,7 @@ Dit is een gesimuleerde gebruikerstest: fictieve profielen bepalen welke foutpad
 | Persona | Achtergrond | Verwachte kwetsbaarheid | Getest foutpad | Groepsgrootte | Tijdmodel (min) | Route |
 |---|---|---|---|---:|---:|---|
 | WA1 · Noor | Wiskunde A | sterk in rekenen, geen code-ervaring; legt de +1 eerst uit als gewone rekenregel | rekenfout | 2 | 14.6 | geslaagd |
-| WA2 · Sam | Wiskunde A | langzame lezer; raakt lange instructies kwijt; heeft Ã©Ã©n voorgedane kaart nodig | hints | 2 | 17.5 | geslaagd |
+| WA2 · Sam | Wiskunde A | langzame lezer; raakt lange instructies kwijt; heeft één voorgedane kaart nodig | hints | 2 | 17.5 | geslaagd |
 | WA3 · Ilyas | Wiskunde A | begint meteen te klikken; gokt en slaat voorspellen over | gokken | 3 | 14.5 | geslaagd |
 | WA4 · Eva | Wiskunde A | onzeker, wil bevestiging; werkt op kleine laptop en vergroot tekst | herladen | 2 | 16.2 | geslaagd |
 | WA5 · Mila | Wiskunde A | stil in de groep; krijgt de rol uitlegger; bedient met toetsenbord | toetsenbord | 2 | 15.3 | geslaagd |
