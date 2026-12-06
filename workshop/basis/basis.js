@@ -3,7 +3,7 @@
   'use strict';
   const $ = id => document.getElementById(id), store = window.WorkshopStorage, C = globalThis.DobbleCore;
   const demo = Boolean(globalThis.DOBBLE_BASIS_DEMO);
-  const titles = ['Start', 'Oefenrondje', 'Kaarten', 'De formule', 'Eén AI-proef', 'Terugblik'];
+  const titles = ['Start', 'Oefenrondje', 'Kaarten', 'Het telverband', 'Eén AI-proef', 'Terugblik'];
   const times = [1, 2, 4, 3, 6, 2]; // Twee minuten reserve binnen het tijdvak van twintig minuten.
   const icons = [
     ['Ster','#b45d00','<path d="m16 2 4 9 10 1-7.5 6.5 2 10L16 23l-8.5 5.5 2-10L2 12l10-1z"/>'],
@@ -23,7 +23,7 @@
   const locked = () => Boolean(store.readOnly || session?.submittedAt || session?.lifecycle?.closed || store.roundClosed);
   function create(id,workshopId) {
     const now=stamp();
-    return {id,workshopId,version:'1.0',names:demo?['Demo-leerling','Medespeler']:['',''],informatics:[null,null],python:null,mode:'blocks',startedAt:now,updatedAt:now,page:0,furthest:0,progress:0,stage:'Basisroute · Start',timing:{},math:{answers:{},passed:[false,false,false,false],hints:[0,0,0,0],attempts:[0,0,0,0]},agent:null,runs:[],games:[],reflection:{questions:['Waarom staat er +1 in de formule?','Wat leert de agent en wat blijft gelijk?'],answers:{},selected:[]},submittedAt:null,isTest:new URLSearchParams(location.search).get('test')==='1',compact:{version:1,step:0,matchRound:0,groups:{},groupChecked:false,formulaChecked:false,formula:{groups:'',perGroup:'',extra:''},prediction:'',change:6,conclusion:'',exit:[],hints:[],attempts:[],timing:[0,0,0,0,0,0],started:false,discussed:{},trainingStatus:'idle'}};
+    return {id,workshopId,version:'1.0',names:demo?['Demo-leerling','Medespeler']:['',''],informatics:[null,null],python:null,mode:'blocks',startedAt:now,updatedAt:now,page:0,furthest:0,progress:0,stage:'Basisroute · Start',timing:{},math:{answers:{},passed:[false,false,false,false],hints:[0,0,0,0],attempts:[0,0,0,0]},agent:null,runs:[],games:[],reflection:{questions:['Hoe helpt het groeperen om het aantal kaarten te bepalen?','Wat leert de agent en wat laat jullie proef zien?'],answers:{},selected:[]},submittedAt:null,isTest:new URLSearchParams(location.search).get('test')==='1',compact:{version:1,edition:2,step:0,matchRound:0,groups:{},groupChecked:false,formulaChecked:false,formula:{groups:'',perGroup:'',total:'',extra:''},prediction:'',change:6,conclusion:'',exit:[],hints:[],attempts:[],timing:[0,0,0,0,0,0],started:false,discussed:{},trainingStatus:'idle'}};
   }
   function message(t='') { $('message').textContent=t; }
   function save() {
@@ -54,8 +54,8 @@
     if(!session)return;
     const s=state(), step=s.step;
     $('steps').innerHTML=titles.map((title,i)=>`<span ${i===Math.min(step,5)?'aria-current="step"':''}>${i+1}. ${title}</span>`).join('');
-    $('guide').innerHTML=`<section><h2>Samen op één laptop</h2>${roles()}<p>Na elke stap wisselen de rollen vanzelf. Geef de laptop dan door.</p></section><section><h2>${step===0?'Jullie doel':'Nu doen'}</h2><p>${['Uitleggen waar de +1 vandaan komt en hoe beloningspunten een agent beïnvloeden.','Zoek op beide kaarten hetzelfde symbool. Klik rechts.','Kies voor elke kaart één symbool van de startkaart.','Tel de groepen, de kaarten per groep en de startkaart.','Verander één beloning. Voorspel, train en vergelijk.','Iedere leerling geeft een eigen uitleg.','Jullie werk is ingeleverd.'][step]}</p><p class="note">${step<6?`${times[step]} minuten richttijd voor deze stap.`:''} De tijd is een hulpmiddel. Geen aftrek of automatische stop.</p></section>`;
-    const heads=[['Begrijpen','Kijk. Speel. Ontdek.'],['Begrijpen · 2 minuten','Probeer eerst gewone Dobble'],['Plan maken · 4 minuten','Zes kaarten, drie groepjes'],['Uitvoeren · 3 minuten','Waarom komt er één kaart bij?'],['Uitvoeren & controleren · 6 minuten','Leer je agent met beloningspunten'],['Terugkijken · 2 minuten','Laat ieder zelf uitleggen'],['Afgerond','Jullie workshop is ingeleverd']];
+    $('guide').innerHTML=`<section><h2>Samen op één laptop</h2>${roles()}<p>Na elke stap wisselen de rollen vanzelf. Geef de laptop dan door.</p></section><section><h2>${step===0?'Jullie doel':'Nu doen'}</h2><p>${['Ontdek de structuur van de kaarten en onderzoek hoe een agent leert.','Zoek op beide kaarten hetzelfde symbool. Klik rechts.','Kies voor elke kaart één symbool van de startkaart.','Gebruik de groepjes om een telverband te verklaren en toe te passen.','Verander één beloning. Voorspel, train en vergelijk.','Iedere leerling geeft een eigen uitleg over het kaartonderzoek en de AI-proef.','Jullie werk is ingeleverd.'][step]}</p><p class="note">${step<6?`${times[step]} minuten richttijd voor deze stap.`:''} De tijd is een hulpmiddel. Geen aftrek of automatische stop.</p></section>`;
+    const heads=[['Begrijpen','Kijk. Speel. Ontdek.'],['Begrijpen · 2 minuten','Probeer eerst gewone Dobble'],['Plan maken · 4 minuten','Zes kaarten, drie groepjes'],['Verklaren · 3 minuten',s.edition===2?'Van kaartpatroon naar telverband':'Eerdere poging · de telling'],['Onderzoeken · 6 minuten','Leer je agent met beloningspunten'],['Terugkijken · 2 minuten','Laat ieder zelf uitleggen'],['Afgerond','Jullie workshop is ingeleverd']];
     const [tag,title]=heads[step];
     const body=[start,practice,sorting,formula,agent,exit,finish][step]();
     $('task').innerHTML=`<p class="eyebrow">${tag}</p><h1>${title}</h1>${body}`;
@@ -67,7 +67,7 @@
     $('back').hidden=step===0||step===6;
     $('back').disabled=training;
     $('next').disabled=locked()||training;
-    $('next').textContent=['Begin met een oefenrondje','Naar het kaartonderzoek','Ontdek de formule','Naar de AI-proef','Naar de terugblik','Lever jullie werk in'][step]||'Afgerond';
+    $('next').textContent=['Begin met een oefenrondje','Naar het kaartonderzoek','Onderzoek het telverband','Naar de AI-proef','Naar de terugblik','Lever jullie werk in'][step]||'Afgerond';
     $('resume-control').hidden=!store.readOnly;
     $('task').querySelectorAll('[data-hint]').forEach(el=>el.addEventListener('toggle',()=>{
       if(el.open&&!locked()&&!s.hints.some(x=>x.id===el.dataset.hint)) {s.hints.push({id:el.dataset.hint,at:stamp(),step});save();}
@@ -75,8 +75,12 @@
     if(focus){$('task').focus({preventScroll:true});window.scrollTo(0,0);}
     updateClock();
   }
-  function start() {
+  function legacyStart() {
     return `<p class="lead">Aan het eind kunnen jullie <strong>de +1 in de Dobble-formule uitleggen</strong> en <strong>met metingen vertellen wat een andere beloning doet</strong>.</p><div class="goal"><p>Pak één laptop per groepje van 2–4 leerlingen. Programmeren is niet nodig. De docent doet het eerste oefenrondje op het bord voor.</p></div><div class="names">${Array.from({length:4},(_,i)=>`<label for="name-${i}">Leerling ${i+1}${i>1?' (optioneel)':''}<input id="name-${i}" data-name="${i}" maxlength="48" autocomplete="off" value="${h(session.names[i])}"></label>`).join('')}</div><div class="timeline"><div><strong>2 min</strong>Normaal spelen</div><div><strong>4 min</strong>Kaarten groeperen</div><div><strong>3 min</strong>De +1 verklaren</div><div><strong>6 min</strong>Één AI-proef</div><div><strong>2 min</strong>Eigen uitleg</div></div><p class="note">20 minuten, inclusief starten en reserve. Vast? Open een hint.</p><details class="hint"><summary>Zo zien de eerste twee stappen eruit</summary><div class="examples"><figure><img src="uitleg-speel.png" alt="Voorbeeld van het oefenrondje: zoek op beide kaarten de ster." width="720" height="470"><figcaption>Zoek hetzelfde symbool.</figcaption></figure><figure><img src="uitleg-onderzoek.png" alt="Voorbeeld van het kaartonderzoek: kies per kaart het gedeelde symbool." width="720" height="470"><figcaption>Deel kaarten in bij de startkaart.</figcaption></figure></div></details>`;
+  }
+  function start() {
+    if(state().edition!==2)return legacyStart();
+    return `<p class="lead">Hoe kunnen verschillende Dobble-kaarten toch steeds <strong>één symbool delen</strong>? En hoe leert een <strong>AI-agent slimmer zoeken</strong>?</p><div class="goal"><p>Jullie onderzoeken de kaartstructuur, gebruiken een telverband en vergelijken wat één andere beloning doet. Werk samen op één laptop. Programmeren is niet nodig.</p></div><div class="names">${Array.from({length:4},(_,i)=>`<label for="name-${i}">Leerling ${i+1}${i>1?' (optioneel)':''}<input id="name-${i}" data-name="${i}" maxlength="48" autocomplete="off" value="${h(session.names[i])}"></label>`).join('')}</div><div class="timeline"><div><strong>2 min</strong>Eerst spelen</div><div><strong>4 min</strong>Kaarten onderzoeken</div><div><strong>3 min</strong>Telverband verklaren</div><div><strong>6 min</strong>Een agent onderzoeken</div><div><strong>2 min</strong>Samen terugkijken</div></div><p class="note">20 minuten als richttijd, inclusief starten en reserve. De docent doet het eerste oefenpaar voor.</p><details class="hint"><summary>Zo zien de eerste twee stappen eruit</summary><div class="examples"><figure><img src="uitleg-speel.png" alt="Oefenrondje met twee kaarten: klik op het gedeelde symbool." width="720" height="470"><figcaption>Speel eerst een gewoon rondje.</figcaption></figure><figure><img src="uitleg-onderzoek.png" alt="Kaartonderzoek: vergelijk de kaarten met de startkaart en deel ze in." width="720" height="470"><figcaption>Onderzoek daarna hoe de kaarten samenhangen.</figcaption></figure></div></details>`;
   }
   function practice() {
     const i=Math.min(state().matchRound,2), [a,b]=pairs[i];
@@ -86,9 +90,14 @@
     return `<p class="lead"><strong>Kies bij elke kaart het symbool dat ook op de startkaart staat.</strong></p><div class="card-pair"><div class="card-wrap"><h2>Startkaart · apart houden</h2>${card([0,1,2])}</div></div>${cards.map((ids,i)=>`<div class="sort-row"><div><strong>Kaart ${i+1}</strong><div class="small-card dobble-card">${ids.map(id=>icon(id)).join('')}</div></div><label for="group-${i}">Hoort bij<select id="group-${i}" data-group="${i}"><option value="">Kies een symbool</option>${[0,1,2].map(n=>`<option value="${n}" ${sValue(i)===String(n)?'selected':''}>${icons[n][0]}</option>`).join('')}</select></label></div>`).join('')}<div class="actions"><button id="check-groups" type="button">Controleer de groepjes</button></div>${state().groupChecked?'<p class="feedback">Goed gegroepeerd: drie groepjes met elk twee kaarten. De startkaart ligt nog apart.</p>':''}${hint('group1','Hint 1 · waar kijk je?','Vergelijk elke kaart alleen met de startkaart. Kies ster, maan of hart.')}${hint('group2','Hint 2 · doe één kaart samen','Kaart 1 heeft ster, zon en blad. Alleen de ster staat ook op de startkaart. Kaart 1 hoort dus bij ster.')}<label class="check"><input type="checkbox" data-discuss="groups" ${state().discussed.groups?'checked':''}>Iedereen heeft één kaart hardop toegelicht.</label>`;
   }
   function sValue(i){return String(state().groups[i]??'');}
-  function formula() {
+  function legacyFormula() {
     const f=state().formula;
     return `<p class="lead"><strong>Tel de groepjes en de losse startkaart.</strong></p><div class="goal"><p>Jullie vonden: ster → 2 kaarten, maan → 2 kaarten, hart → 2 kaarten. De startkaart ligt apart.</p></div><div class="formula-fields"><label for="groups">Hoeveel groepjes?<input id="groups" data-formula="groups" inputmode="numeric" value="${h(f.groups)}"></label><label for="perGroup">Kaarten per groepje?<input id="perGroup" data-formula="perGroup" inputmode="numeric" value="${h(f.perGroup)}"></label></div><p class="formula">3 × 2 + 1 = 7 kaarten</p>${field('extra','Waarom +1? Schrijf één korte zin over de startkaart.',f.extra)}<button id="check-formula" type="button">Controleer de telling</button>${state().formulaChecked?'<p class="feedback">De telling klopt. Jullie uitleg blijft bewaard voor de docent.</p>':''}${hint('formula','Hint · de losse kaart','De zes kaarten zitten in de groepjes. Waar is de startkaart gebleven? Tel die één keer mee.')}<details class="hint"><summary>Van mini-Dobble naar S symbolen</summary><p>Elke andere kaart deelt één symbool met de startkaart: dat geeft S groepjes. Onder de voorwaarden hieronder passen er hoogstens S − 1 kaarten in elk groepje. Samen met de startkaart krijg je <strong>N ≤ S(S − 1) + 1</strong>. Als alle groepjes vol zijn, geldt gelijkheid. Bij S = 3 zijn dat 7 kaarten; bij S = 8 hoogstens 57.</p><p>Voorwaarden: S verschillende symbolen per kaart; elk kaartenpaar deelt precies één symbool; geen symbool staat op alle kaarten. Deze grens zegt niet dat een volle set voor elke S bestaat.</p><p>Verder bewijzen? Kies een kaart buiten een groepje. Die moet iedere kaart in het groepje via een ander symbool raken. Zo vind je de grens per groepje. Bespreek dit na de basisroute met de docent.</p></details><label class="check"><input type="checkbox" data-discuss="formula" ${state().discussed.formula?'checked':''}>Een andere leerling dan de bediener heeft de +1 uitgelegd.</label>`;
+  }
+  function formula() {
+    if(state().edition!==2)return legacyFormula();
+    const f=state().formula;
+    return `<p class="lead"><strong>Gebruik jullie indeling om het aantal kaarten te bepalen.</strong> Leg ook uit welke spelregel de groepjes begrenst.</p><div class="goal"><p>Kaarten in dezelfde groep delen al ster, maan of hart. Als twee van die kaarten nóg een symbool delen, wat gebeurt er dan met de spelregel?</p></div><div class="formula-fields"><label for="groups">Hoeveel groepen heeft jullie mini-spel?<input id="groups" data-formula="groups" inputmode="numeric" maxlength="3" value="${h(f.groups)}"></label><label for="perGroup">Hoeveel kaarten zitten in iedere groep?<input id="perGroup" data-formula="perGroup" inputmode="numeric" maxlength="3" value="${h(f.perGroup)}"></label></div>${field('extra','Waarom mogen twee kaarten in één groep niet nóg een symbool delen? Eén zin is genoeg.',f.extra)}<details class="hint" open><summary>Van mini-spel naar meer symbolen</summary><p>Bij S symbolen verdeel je de kaarten over S groepen. Onder de voorwaarden hieronder passen er hoogstens S − 1 kaarten in elke groep. Met de startkaart erbij geeft dat <strong>N ≤ S(S − 1) + 1</strong>.</p><p>Voorwaarden: S verschillende symbolen per kaart; elk kaartenpaar deelt precies één symbool; geen symbool staat op alle kaarten. Gelijkheid geldt bij een volle set.</p></details><label for="total">Pas het verband toe: hoeveel kaarten heeft een volle set bij S = 4?<input id="total" data-formula="total" inputmode="numeric" maxlength="3" value="${h(f.total)}"></label><button id="check-formula" type="button">Controleer het telverband</button>${state().formulaChecked?'<p class="feedback">De aantallen kloppen. De docent beoordeelt jullie redenering over de gedeelde symbolen.</p>':''}${hint('formula','Hint · kijk naar de spelregel','In dezelfde groep is één symbool al gedeeld. Een tweede gedeeld symbool geeft twee overeenkomsten, terwijl er precies één mag zijn. Voor S = 4 reken je 4 × 3 + 1.') }<label class="check"><input type="checkbox" data-discuss="formula" ${state().discussed.formula?'checked':''}>We hebben de kaartstructuur en de berekening samen uitgelegd.</label><details class="hint"><summary>Verdieping · waarom hoogstens S − 1 per groep?</summary><p>Kies een kaart buiten de groep. Die bevat het groepssymbool niet en deelt één symbool met de startkaart. Er blijven S − 1 andere symbolen over om alle kaarten in de groep te raken. Die symbolen mogen niet worden hergebruikt: anders delen twee groepskaarten naast hun groepssymbool nog een symbool. Daarom passen er hoogstens S − 1 kaarten in de groep. Dit bewijst een bovengrens; een volle set bestaat niet noodzakelijk voor iedere S.</p></details>`;
   }
   const pct=v=>(v*100).toLocaleString('nl-NL',{maximumFractionDigits:1})+'%';
   const num=v=>v.toLocaleString('nl-NL',{maximumFractionDigits:2});
@@ -105,8 +114,12 @@
 als ronde_verloren: punten -= 3
 als zoekstappen &lt;= 2: punten += snelheidsbonus</pre><p>Dit is pseudocode bij de beloningsregels. Een nieuwe zoekstrategie schrijven valt buiten deze korte proef.</p></details>`;
   }
-  function exit() {
+  function legacyExit() {
     return `<p class="lead"><strong>Geef de laptop door. Iedereen vult een eigen korte uitleg in.</strong> De docent bespreekt jullie antwoorden.</p>${session.names.map((name,i)=>{const e=state().exit[i]||{};return `<section class="exit-card"><h2>${h(name)}</h2><label for="exit-math-${i}">Waarom +1? Eén korte eigen zin is genoeg.</label><textarea id="exit-math-${i}" data-exit="${i}" data-key="math" maxlength="1400">${h(e.math)}</textarea><label for="exit-ai-${i}">Wat leert de agent? Wat ligt vast? Antwoord kort.</label><textarea id="exit-ai-${i}" data-exit="${i}" data-key="ai" maxlength="1400">${h(e.ai)}</textarea><label for="exit-feedback-${i}">Waar liep je nog vast? (optioneel)</label><textarea id="exit-feedback-${i}" data-exit="${i}" data-key="feedback" maxlength="1400">${h(e.feedback)}</textarea></section>`;}).join('')}<p class="note">Korte eigen zinnen zijn genoeg. Invullen is geen automatische goedkeuring: de docent controleert de uitleg.</p>`;
+  }
+  function exit() {
+    if(state().edition!==2)return legacyExit();
+    return `<p class="lead"><strong>Geef de laptop door. Iedereen legt iets uit over beide onderzoeken.</strong></p>${session.names.map((name,i)=>{const e=state().exit[i]||{};return `<section class="exit-card"><h2>${h(name)}</h2><label for="exit-math-${i}">Hoe helpt indelen in groepen om het aantal kaarten te bepalen?</label><textarea id="exit-math-${i}" data-exit="${i}" data-key="math" maxlength="1400">${h(e.math)}</textarea><label for="exit-ai-${i}">Wat leert de agent, en welke meting uit jullie proef vertelt iets over de beloning?</label><textarea id="exit-ai-${i}" data-exit="${i}" data-key="ai" maxlength="1400">${h(e.ai)}</textarea><label for="exit-feedback-${i}">Wat was nog onduidelijk? (optioneel)</label><textarea id="exit-feedback-${i}" data-exit="${i}" data-key="feedback" maxlength="1400">${h(e.feedback)}</textarea></section>`;}).join('')}<p class="note">Eén korte zin per vraag is voldoende. De docent bespreekt jullie uitleg.</p>`;
   }
   function finish() {
     return `<p class="completion">De oefenrondjes, kaartindeling, telling, twee trainingen en ieders uitleg zijn bewaard.</p><p>De opslagstatus onderaan laat zien of de docent de inzending al online heeft ontvangen. Download bij lokale opslag jullie werk en lever dat bestand bij de docent in.</p>${results()}<p><a href="../">Terug naar de workshop</a></p><details class="hint"><summary>Verdieping na de basisroute</summary><p>Onderzoek de algemene bovengrens of train bij meer symbolen per kaart. Spreek hiervoor extra lestijd af met de docent.</p><a href="../index.html?uitgebreid=1">Open de uitgebreide route</a></details>`;
@@ -125,7 +138,7 @@ als zoekstappen &lt;= 2: punten += snelheidsbonus</pre><p>Dit is pseudocode bij 
       }
       if(s.step===1&&s.matchRound<3)return message('Klik in alle drie de oefenrondjes op het gedeelde symbool op de rechterkaart.');
       if(s.step===2&&(!s.groupChecked||!s.discussed.groups))return message('Controleer de groepjes en laat iedereen één kaart uitleggen. Vink daarna de bespreking aan.');
-      if(s.step===3&&(!s.formulaChecked||!s.discussed.formula))return message('Controleer de telling en laat de uitlegger vertellen waar de +1 vandaan komt.');
+      if(s.step===3&&(!s.formulaChecked||!s.discussed.formula))return message('Controleer het telverband en bespreek welke spelregel de kaartgroepen begrenst.');
       if(s.step===4&&(session.runs.length<2||s.conclusion.trim().length<12||!s.discussed.agent))return message('Train A en B, beschrijf een meting en bespreek samen de conclusie.');
       if(s.step===5){
         if(session.names.some((_,i)=>!s.exit[i]?.math?.trim()||!s.exit[i]?.ai?.trim()))return message('Laat iedere leerling de twee eigen uitlegvragen beantwoorden.');
@@ -191,10 +204,10 @@ als zoekstappen &lt;= 2: punten += snelheidsbonus</pre><p>Dit is pseudocode bij 
       else {s.groupChecked=true;render(false);$('task').querySelector('[data-discuss="groups"]').focus();}save();
     }
     if(t.id==='check-formula'){
-      const ok=s.formula.groups.trim()==='3'&&s.formula.perGroup.trim()==='2'&&s.formula.extra.trim().length>=12;
+      const ok=s.formula.groups.trim()==='3'&&s.formula.perGroup.trim()==='2'&&s.formula.extra.trim().length>=12&&(s.edition!==2||s.formula.total.trim()==='13');
       s.attempts.push({step:3,at:stamp(),correct:ok});
-      if(ok){s.formulaChecked=true;session.math.answers={groups:'3',perGroup:'2',miniTotal:'7',formula:'3 * 2 + 1',proofTotal:s.formula.extra};session.math.passed=[true,false,false,false];render(false);$('task').querySelector('[data-discuss="formula"]').focus();message('De getallen kloppen. De docent controleert jullie uitleg van de startkaart.');}
-      else message('Tel de drie groepjes en de twee kaarten per groepje. Schrijf ook één eigen zin over de losse startkaart.');save();
+      if(ok){s.formulaChecked=true;session.math.answers=s.edition===2?{groups:'3',perGroup:'2',miniTotal:'7',formula:'S * (S - 1) + 1',example:'13',whyGroup:s.formula.extra}:{groups:'3',perGroup:'2',miniTotal:'7',formula:'3 * 2 + 1',proofTotal:s.formula.extra};session.math.passed=[true,false,false,false];render(false);$('task').querySelector('[data-discuss="formula"]').focus();message('De getallen kloppen. De docent controleert jullie redenering.');}
+      else message(s.edition===2?'Controleer de drie groepjes met elk twee kaarten, leg de spelregel uit en bereken bij S = 4: 4 × 3 + 1.':'Tel de drie groepjes en de twee kaarten per groepje. Schrijf ook één eigen zin over de losse startkaart.');save();
     }
     if(t.id==='train')train();
     if(t.id==='reset-trial'){session.runs=[];s.conclusion='';s.trainingStatus='idle';s.discussed.agent=false;save();render(false);}
@@ -218,11 +231,20 @@ als zoekstappen &lt;= 2: punten += snelheidsbonus</pre><p>Dit is pseudocode bij 
   function receive(next){
     const reset=session&&session.id!==next.id;
     session=next;
+    upgradeEmptyStart();
     if((reset||locked())&&worker){trainingGeneration++;worker.terminate();worker=null;training=false;}
     render(false);
   }
+  function upgradeEmptyStart(){
+    if(session.compact.edition===undefined&&!session.submittedAt&&session.furthest===0&&!store.readOnly){
+      session.compact.edition=2;session.compact.formula.total='';
+      session.reflection.questions=['Hoe helpt het groeperen om het aantal kaarten te bepalen?','Wat leert de agent en wat laat jullie proef zien?'];
+      save();
+    }
+  }
   store.start(create,(_kind,label,detail)=>{$('storage-status').textContent=label;$('storage-status').title=detail;},receive).then(s=>{
     session=s;
+    upgradeEmptyStart();
     if(state().trainingStatus==='running'&&!session.submittedAt){state().trainingStatus='interrupted';save();}
     render();
   }).catch(e=>{message('Open de workshop via HTTPS of localhost. '+e.message);$('storage-status').textContent='Voortgang kon niet worden geopend';});

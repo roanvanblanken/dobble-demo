@@ -6,7 +6,7 @@
       "id": "WA1",
       "name": "Noor",
       "subject": "Wiskunde A",
-      "profile": "sterk in rekenen, geen code-ervaring; legt de +1 eerst uit als gewone rekenregel",
+      "profile": "sterk in rekenen, geen code-ervaring; verwart kaartgroepering met alleen getallen invullen",
       "wpm": 150,
       "typing": 30,
       "think": 180,
@@ -15,15 +15,19 @@
       "status": "geslaagd",
       "checks": [
         "helder startscherm",
+        "opmaak blijft werken wanneer losse CSS-bestanden niet laden",
+        "startdoelen gaan over kaartstructuur en leren, zonder aparte +1-focus",
         "oefenen kan niet onbedoeld worden overgeslagen",
         "foute match geeft bruikbare feedback",
         "drie oefenrondjes voltooid",
         "onvolledige indeling noemt kaarten",
         "gerichte hulp bij verwisselde getallen",
+        "de toepassing van het telverband wordt gecontroleerd",
         "twee echte trainingsruns",
         "1500 trainen en 350 apart evalueren",
         "gelijke trainingsseed",
         "iedereen geeft een eigen uitleg",
+        "terugblik behandelt kaartonderzoek en AI-proef",
         "volledig ingeleverd",
         "geen onterecht afgetekend volledig bewijs",
         "proxy accepteert nieuwe route en inzending",
@@ -34,21 +38,21 @@
         "geen JavaScript-fouten: ",
         "geen kapotte assets: "
       ],
-      "visibleWords": 721,
+      "visibleWords": 834,
       "wordsPerStep": [
-        94,
+        96,
         48,
         128,
-        80,
-        114,
+        185,
+        112,
         70,
-        87
+        95
       ],
-      "browserMs": 3824,
-      "trainingMs": 858,
-      "estimatedMinutes": 14.6,
+      "browserMs": 3169,
+      "trainingMs": 362,
+      "estimatedMinutes": 15.7,
       "timeMethod": {
-        "typingWords": 74,
+        "typingWords": 84,
         "actionsSeconds": 80,
         "startAndReserveMinutes": 3
       }
@@ -66,15 +70,19 @@
       "status": "geslaagd",
       "checks": [
         "helder startscherm",
+        "opmaak blijft werken wanneer losse CSS-bestanden niet laden",
+        "startdoelen gaan over kaartstructuur en leren, zonder aparte +1-focus",
         "hint is bereikbaar",
         "oefenen kan niet onbedoeld worden overgeslagen",
         "foute match geeft bruikbare feedback",
         "drie oefenrondjes voltooid",
         "onvolledige indeling noemt kaarten",
+        "de toepassing van het telverband wordt gecontroleerd",
         "twee echte trainingsruns",
         "1500 trainen en 350 apart evalueren",
         "gelijke trainingsseed",
         "iedereen geeft een eigen uitleg",
+        "terugblik behandelt kaartonderzoek en AI-proef",
         "volledig ingeleverd",
         "geen onterecht afgetekend volledig bewijs",
         "proxy accepteert nieuwe route en inzending",
@@ -82,21 +90,21 @@
         "geen JavaScript-fouten: ",
         "geen kapotte assets: "
       ],
-      "visibleWords": 721,
+      "visibleWords": 834,
       "wordsPerStep": [
-        94,
+        96,
         48,
         128,
-        80,
-        114,
+        185,
+        112,
         70,
-        87
+        95
       ],
-      "browserMs": 2002,
-      "trainingMs": 863,
-      "estimatedMinutes": 17.5,
+      "browserMs": 1583,
+      "trainingMs": 373,
+      "estimatedMinutes": 18.9,
       "timeMethod": {
-        "typingWords": 74,
+        "typingWords": 84,
         "actionsSeconds": 80,
         "startAndReserveMinutes": 3
       }
@@ -114,16 +122,20 @@
       "status": "geslaagd",
       "checks": [
         "helder startscherm",
+        "opmaak blijft werken wanneer losse CSS-bestanden niet laden",
+        "startdoelen gaan over kaartstructuur en leren, zonder aparte +1-focus",
         "start zonder namen geeft herstelactie",
         "oefenen kan niet onbedoeld worden overgeslagen",
         "foute match geeft bruikbare feedback",
         "drie oefenrondjes voltooid",
         "onvolledige indeling noemt kaarten",
+        "de toepassing van het telverband wordt gecontroleerd",
         "voorspellen wordt gevraagd vóór trainen",
         "twee echte trainingsruns",
         "1500 trainen en 350 apart evalueren",
         "gelijke trainingsseed",
         "iedereen geeft een eigen uitleg",
+        "terugblik behandelt kaartonderzoek en AI-proef",
         "volledig ingeleverd",
         "geen onterecht afgetekend volledig bewijs",
         "proxy accepteert nieuwe route en inzending",
@@ -131,21 +143,21 @@
         "geen JavaScript-fouten: ",
         "geen kapotte assets: "
       ],
-      "visibleWords": 746,
+      "visibleWords": 867,
       "wordsPerStep": [
-        94,
+        96,
         48,
         128,
-        80,
-        114,
+        185,
+        112,
         70,
-        112
+        128
       ],
-      "browserMs": 2349,
-      "trainingMs": 879,
-      "estimatedMinutes": 14.5,
+      "browserMs": 1640,
+      "trainingMs": 355,
+      "estimatedMinutes": 15.8,
       "timeMethod": {
-        "typingWords": 91,
+        "typingWords": 108,
         "actionsSeconds": 80,
         "startAndReserveMinutes": 3
       }
@@ -163,16 +175,20 @@
       "status": "geslaagd",
       "checks": [
         "helder startscherm",
+        "opmaak blijft werken wanneer losse CSS-bestanden niet laden",
+        "startdoelen gaan over kaartstructuur en leren, zonder aparte +1-focus",
         "namen hersteld",
         "oefenen kan niet onbedoeld worden overgeslagen",
         "foute match geeft bruikbare feedback",
         "drie oefenrondjes voltooid",
         "onvolledige indeling noemt kaarten",
         "kaartindeling hersteld",
+        "de toepassing van het telverband wordt gecontroleerd",
         "twee echte trainingsruns",
         "1500 trainen en 350 apart evalueren",
         "gelijke trainingsseed",
         "iedereen geeft een eigen uitleg",
+        "terugblik behandelt kaartonderzoek en AI-proef",
         "volledig ingeleverd",
         "geen onterecht afgetekend volledig bewijs",
         "proxy accepteert nieuwe route en inzending",
@@ -180,21 +196,21 @@
         "geen JavaScript-fouten: ",
         "geen kapotte assets: "
       ],
-      "visibleWords": 721,
+      "visibleWords": 834,
       "wordsPerStep": [
-        94,
+        96,
         48,
         128,
-        80,
-        114,
+        185,
+        112,
         70,
-        87
+        95
       ],
-      "browserMs": 2491,
-      "trainingMs": 909,
-      "estimatedMinutes": 16.2,
+      "browserMs": 2732,
+      "trainingMs": 875,
+      "estimatedMinutes": 17.5,
       "timeMethod": {
-        "typingWords": 74,
+        "typingWords": 84,
         "actionsSeconds": 80,
         "startAndReserveMinutes": 3
       }
@@ -212,14 +228,18 @@
       "status": "geslaagd",
       "checks": [
         "helder startscherm",
+        "opmaak blijft werken wanneer losse CSS-bestanden niet laden",
+        "startdoelen gaan over kaartstructuur en leren, zonder aparte +1-focus",
         "oefenen kan niet onbedoeld worden overgeslagen",
         "foute match geeft bruikbare feedback",
         "drie oefenrondjes voltooid",
         "onvolledige indeling noemt kaarten",
+        "de toepassing van het telverband wordt gecontroleerd",
         "twee echte trainingsruns",
         "1500 trainen en 350 apart evalueren",
         "gelijke trainingsseed",
         "iedereen geeft een eigen uitleg",
+        "terugblik behandelt kaartonderzoek en AI-proef",
         "volledig ingeleverd",
         "geen onterecht afgetekend volledig bewijs",
         "proxy accepteert nieuwe route en inzending",
@@ -227,21 +247,21 @@
         "geen JavaScript-fouten: ",
         "geen kapotte assets: "
       ],
-      "visibleWords": 721,
+      "visibleWords": 834,
       "wordsPerStep": [
-        94,
+        96,
         48,
         128,
-        80,
-        114,
+        185,
+        112,
         70,
-        87
+        95
       ],
-      "browserMs": 1217,
-      "trainingMs": 343,
-      "estimatedMinutes": 15.3,
+      "browserMs": 1275,
+      "trainingMs": 348,
+      "estimatedMinutes": 16.5,
       "timeMethod": {
-        "typingWords": 74,
+        "typingWords": 84,
         "actionsSeconds": 80,
         "startAndReserveMinutes": 3
       }
@@ -259,14 +279,18 @@
       "status": "geslaagd",
       "checks": [
         "helder startscherm",
+        "opmaak blijft werken wanneer losse CSS-bestanden niet laden",
+        "startdoelen gaan over kaartstructuur en leren, zonder aparte +1-focus",
         "oefenen kan niet onbedoeld worden overgeslagen",
         "foute match geeft bruikbare feedback",
         "drie oefenrondjes voltooid",
         "onvolledige indeling noemt kaarten",
+        "de toepassing van het telverband wordt gecontroleerd",
         "twee echte trainingsruns",
         "1500 trainen en 350 apart evalueren",
         "gelijke trainingsseed",
         "iedereen geeft een eigen uitleg",
+        "terugblik behandelt kaartonderzoek en AI-proef",
         "volledig ingeleverd",
         "geen onterecht afgetekend volledig bewijs",
         "proxy accepteert nieuwe route en inzending",
@@ -274,21 +298,21 @@
         "geen JavaScript-fouten: ",
         "geen kapotte assets: "
       ],
-      "visibleWords": 721,
+      "visibleWords": 834,
       "wordsPerStep": [
-        94,
+        96,
         48,
         128,
-        80,
-        114,
+        185,
+        112,
         70,
-        87
+        95
       ],
-      "browserMs": 1320,
-      "trainingMs": 364,
-      "estimatedMinutes": 12.6,
+      "browserMs": 1392,
+      "trainingMs": 343,
+      "estimatedMinutes": 13.5,
       "timeMethod": {
-        "typingWords": 74,
+        "typingWords": 84,
         "actionsSeconds": 80,
         "startAndReserveMinutes": 3
       }
@@ -306,14 +330,18 @@
       "status": "geslaagd",
       "checks": [
         "helder startscherm",
+        "opmaak blijft werken wanneer losse CSS-bestanden niet laden",
+        "startdoelen gaan over kaartstructuur en leren, zonder aparte +1-focus",
         "oefenen kan niet onbedoeld worden overgeslagen",
         "foute match geeft bruikbare feedback",
         "drie oefenrondjes voltooid",
         "onvolledige indeling noemt kaarten",
+        "de toepassing van het telverband wordt gecontroleerd",
         "twee echte trainingsruns",
         "1500 trainen en 350 apart evalueren",
         "gelijke trainingsseed",
         "iedereen geeft een eigen uitleg",
+        "terugblik behandelt kaartonderzoek en AI-proef",
         "volledig ingeleverd",
         "geen onterecht afgetekend volledig bewijs",
         "proxy accepteert nieuwe route en inzending",
@@ -321,21 +349,21 @@
         "geen JavaScript-fouten: ",
         "geen kapotte assets: "
       ],
-      "visibleWords": 721,
+      "visibleWords": 834,
       "wordsPerStep": [
-        94,
+        96,
         48,
         128,
-        80,
-        114,
+        185,
+        112,
         70,
-        87
+        95
       ],
-      "browserMs": 1327,
-      "trainingMs": 330,
-      "estimatedMinutes": 15.1,
+      "browserMs": 1370,
+      "trainingMs": 336,
+      "estimatedMinutes": 16.2,
       "timeMethod": {
-        "typingWords": 74,
+        "typingWords": 84,
         "actionsSeconds": 80,
         "startAndReserveMinutes": 3
       }
@@ -353,15 +381,19 @@
       "status": "geslaagd",
       "checks": [
         "helder startscherm",
+        "opmaak blijft werken wanneer losse CSS-bestanden niet laden",
+        "startdoelen gaan over kaartstructuur en leren, zonder aparte +1-focus",
         "oefenen kan niet onbedoeld worden overgeslagen",
         "foute match geeft bruikbare feedback",
         "drie oefenrondjes voltooid",
         "onvolledige indeling noemt kaarten",
+        "de toepassing van het telverband wordt gecontroleerd",
         "voorspelling na afgebroken training bewaard",
         "twee echte trainingsruns",
         "1500 trainen en 350 apart evalueren",
         "gelijke trainingsseed",
         "iedereen geeft een eigen uitleg",
+        "terugblik behandelt kaartonderzoek en AI-proef",
         "volledig ingeleverd",
         "geen onterecht afgetekend volledig bewijs",
         "proxy accepteert nieuwe route en inzending",
@@ -369,21 +401,21 @@
         "geen JavaScript-fouten: ",
         "geen kapotte assets: "
       ],
-      "visibleWords": 721,
+      "visibleWords": 834,
       "wordsPerStep": [
-        94,
+        96,
         48,
         128,
-        80,
-        114,
+        185,
+        112,
         70,
-        87
+        95
       ],
-      "browserMs": 2161,
-      "trainingMs": 1005,
-      "estimatedMinutes": 12.1,
+      "browserMs": 1671,
+      "trainingMs": 460,
+      "estimatedMinutes": 12.9,
       "timeMethod": {
-        "typingWords": 74,
+        "typingWords": 84,
         "actionsSeconds": 80,
         "startAndReserveMinutes": 3
       }
@@ -401,14 +433,18 @@
       "status": "geslaagd",
       "checks": [
         "helder startscherm",
+        "opmaak blijft werken wanneer losse CSS-bestanden niet laden",
+        "startdoelen gaan over kaartstructuur en leren, zonder aparte +1-focus",
         "oefenen kan niet onbedoeld worden overgeslagen",
         "foute match geeft bruikbare feedback",
         "drie oefenrondjes voltooid",
         "onvolledige indeling noemt kaarten",
+        "de toepassing van het telverband wordt gecontroleerd",
         "twee echte trainingsruns",
         "1500 trainen en 350 apart evalueren",
         "gelijke trainingsseed",
         "iedereen geeft een eigen uitleg",
+        "terugblik behandelt kaartonderzoek en AI-proef",
         "volledig ingeleverd",
         "geen onterecht afgetekend volledig bewijs",
         "proxy accepteert nieuwe route en inzending",
@@ -416,21 +452,21 @@
         "geen JavaScript-fouten: ",
         "geen kapotte assets: "
       ],
-      "visibleWords": 771,
+      "visibleWords": 900,
       "wordsPerStep": [
-        94,
+        96,
         48,
         128,
-        80,
-        114,
+        185,
+        112,
         70,
-        137
+        161
       ],
-      "browserMs": 3173,
-      "trainingMs": 888,
-      "estimatedMinutes": 15.6,
+      "browserMs": 3420,
+      "trainingMs": 882,
+      "estimatedMinutes": 17.1,
       "timeMethod": {
-        "typingWords": 108,
+        "typingWords": 132,
         "actionsSeconds": 80,
         "startAndReserveMinutes": 3
       }
@@ -448,16 +484,20 @@
       "status": "geslaagd",
       "checks": [
         "helder startscherm",
+        "opmaak blijft werken wanneer losse CSS-bestanden niet laden",
+        "startdoelen gaan over kaartstructuur en leren, zonder aparte +1-focus",
         "hint is bereikbaar",
         "oefenen kan niet onbedoeld worden overgeslagen",
         "foute match geeft bruikbare feedback",
         "drie oefenrondjes voltooid",
         "onvolledige indeling noemt kaarten",
+        "de toepassing van het telverband wordt gecontroleerd",
         "twee echte trainingsruns",
         "1500 trainen en 350 apart evalueren",
         "gelijke trainingsseed",
         "geen horizontale paginascroll op 375px",
         "iedereen geeft een eigen uitleg",
+        "terugblik behandelt kaartonderzoek en AI-proef",
         "volledig ingeleverd",
         "geen onterecht afgetekend volledig bewijs",
         "proxy accepteert nieuwe route en inzending",
@@ -465,24 +505,25 @@
         "geen JavaScript-fouten: ",
         "geen kapotte assets: "
       ],
-      "visibleWords": 721,
+      "visibleWords": 834,
       "wordsPerStep": [
-        94,
+        96,
         48,
         128,
-        80,
-        114,
+        185,
+        112,
         70,
-        87
+        95
       ],
-      "browserMs": 2339,
-      "trainingMs": 886,
-      "estimatedMinutes": 17,
+      "browserMs": 1654,
+      "trainingMs": 341,
+      "estimatedMinutes": 18.3,
       "timeMethod": {
-        "typingWords": 74,
+        "typingWords": 84,
         "actionsSeconds": 80,
         "startAndReserveMinutes": 3
       }
     }
-  ]
+  ],
+  "edition": 2
 }

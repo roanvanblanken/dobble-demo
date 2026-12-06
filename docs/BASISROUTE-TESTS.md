@@ -1,37 +1,43 @@
-# Tien fictieve leerlingen: test- en tijdrapport
+# Tien fictieve leerlingen: controle van editie 2
 
-Uitgevoerd op 6 december 2026 met Chrome, echte browsertraining en uitsluitend tijdelijke synthetische gegevens. Geen echte leerlinggegevens zijn gebruikt of verwijderd.
+Uitgevoerd op 6 december 2026 met Chrome, tijdelijke browserprofielen en synthetische gegevens. Geen productieopslag is voor de browserproeven gebruikt.
 
-## Uitkomst en betekenis
+## Wat is gecorrigeerd?
 
-Alle tien gescripte persona-routes slagen: **162 routecontroles**, plus **9 aanvullende controles**. De proxy heeft daarnaast **18 geslaagde geautomatiseerde tests**, inclusief vier nieuwe tests voor compacte inzendingen en behoud van exportgegevens. De bestaande uitgebreide demo doorloopt ook zijn browserregressietest zonder netwerk-API's.
+De eerste herziening legde ten onrechte veel nadruk op het verklaren van één term in de formule. De huidige editie 2 richt zich op de structuur van de kaarten, een telverband verklaren en toepassen en een gecontroleerde proef met een lerende agent. De terugblik gaat over beide onderzoeken. Het tellen van de startkaart komt alleen als onderdeel van het telverband terug.
 
-Dit is een gesimuleerde gebruikerstest: fictieve profielen bepalen welke foutpaden het browserscript doorloopt. Het zijn geen autonome menselijke deelnemers. De scripts controleren gedrag en gegevensbehoud; ze bewijzen geen begrip, ervaren frustratie of didactische effectiviteit. De persona's vertegenwoordigen vijf leerlingen wiskunde A zonder vereiste programmeerkennis en vijf leerlingen met informatica in 6 vwo.
+Het screenshot zonder opmaak kon in een verse browser niet worden gereproduceerd: de bestaande online CSS laadde daar wel. Een oorzaak bij de gebruiker wordt daarom niet verondersteld. De opmaak is nu rechtstreeks in de HTML opgenomen. De browserproef blokkeert losse CSS-bestanden en controleert alsnog de berekende opmaak. Dit dekt uitval van een apart stylesheet af; een browser die alle opmaak uitschakelt valt daarbuiten. Een versieparameter bij het script voorkomt dat nieuw HTML met de eerder gecachte instructies wordt gecombineerd.
 
-## Persona's en resultaat
+## Resultaat en beperking
 
-| Persona | Achtergrond | Verwachte kwetsbaarheid | Getest foutpad | Groepsgrootte | Tijdmodel (min) | Route |
-|---|---|---|---|---:|---:|---|
-| WA1 · Noor | Wiskunde A | sterk in rekenen, geen code-ervaring; legt de +1 eerst uit als gewone rekenregel | rekenfout | 2 | 14.6 | geslaagd |
-| WA2 · Sam | Wiskunde A | langzame lezer; raakt lange instructies kwijt; heeft één voorgedane kaart nodig | hints | 2 | 17.5 | geslaagd |
-| WA3 · Ilyas | Wiskunde A | begint meteen te klikken; gokt en slaat voorspellen over | gokken | 3 | 14.5 | geslaagd |
-| WA4 · Eva | Wiskunde A | onzeker, wil bevestiging; werkt op kleine laptop en vergroot tekst | herladen | 2 | 16.2 | geslaagd |
-| WA5 · Mila | Wiskunde A | stil in de groep; krijgt de rol uitlegger; bedient met toetsenbord | toetsenbord | 2 | 15.3 | geslaagd |
-| IN1 · Daan | Informatica | Python-ervaring; zoekt meteen een code-editor; krijgt bonuskeuze en verdieping | bonus0 | 2 | 12.6 | geslaagd |
-| IN2 · Sofia | Informatica | beginnende programmeur; verwart punten met winpercentage | vergelijking | 2 | 15.1 | geslaagd |
-| IN3 · Luca | Informatica | veel programmeerervaring, weinig geduld; onderbreekt training door herladen | onderbreken | 2 | 12.1 | geslaagd |
-| IN4 · Bo | Informatica | werkt precies; controleert eerlijke proef en probeert bonus opnieuw | herstart | 4 | 15.6 | geslaagd |
-| IN5 · Jay | Informatica | weinig domeinkennis; kleine telefoon als noodapparaat; hulp en herstel nodig | mobiel | 2 | 17.0 | geslaagd |
+Alle tien gescripte persona-routes slagen: **202 routecontroles**, plus **9 aanvullende controles**. De proxy heeft **19 geslaagde tests**, waaronder validatie van de nieuwe toepassing bij S = 4 en behoud van eerdere vragen bij bestaande antwoorden.
 
-Bij iedere persona is een volledige route doorlopen: namen, drie gewone oefenparen, indelen, telling/uitleg, twee echte trainingen, conclusie, uitleg van alle groepsleden, inleveren en herladen. Groepjes van twee, drie en vier worden getest. De persona is het profiel voor de risico's van de groep; de namen van medespelers zijn eveneens fictief.
+Deze persona's zijn fictief. Hun risicoprofielen sturen gescripte foutpaden; ze zijn geen echte of autonome menselijke deelnemers. De scripts controleren softwaregedrag, zichtbare instructies en gegevensbehoud. Zij bewijzen geen begrip, ervaren frustratie of didactische effectiviteit. Een groot aantal geslaagde controles bewijst dus niet dat de oorspronkelijke opdracht goed geïnterpreteerd was: de inhoudelijke correctie hierboven was alsnog nodig.
 
-## Technische controles
+| Persona | Achtergrond | Verwachte kwetsbaarheid | Getest foutpad | Groep | Tijdmodel (min) |
+|---|---|---|---|---:|---:|
+| WA1 · Noor | Wiskunde A | sterk in rekenen, geen code-ervaring; verwart kaartgroepering met alleen getallen invullen | rekenfout | 2 | 15.7 |
+| WA2 · Sam | Wiskunde A | langzame lezer; raakt lange instructies kwijt; heeft één voorgedane kaart nodig | hints | 2 | 18.9 |
+| WA3 · Ilyas | Wiskunde A | begint meteen te klikken; gokt en slaat voorspellen over | gokken | 3 | 15.8 |
+| WA4 · Eva | Wiskunde A | onzeker, wil bevestiging; werkt op kleine laptop en vergroot tekst | herladen | 2 | 17.5 |
+| WA5 · Mila | Wiskunde A | stil in de groep; krijgt de rol uitlegger; bedient met toetsenbord | toetsenbord | 2 | 16.5 |
+| IN1 · Daan | Informatica | Python-ervaring; zoekt meteen een code-editor; krijgt bonuskeuze en verdieping | bonus0 | 2 | 13.5 |
+| IN2 · Sofia | Informatica | beginnende programmeur; verwart punten met winpercentage | vergelijking | 2 | 16.2 |
+| IN3 · Luca | Informatica | veel programmeerervaring, weinig geduld; onderbreekt training door herladen | onderbreken | 2 | 12.9 |
+| IN4 · Bo | Informatica | werkt precies; controleert eerlijke proef en probeert bonus opnieuw | herstart | 4 | 17.1 |
+| IN5 · Jay | Informatica | weinig domeinkennis; kleine telefoon als noodapparaat; hulp en herstel nodig | mobiel | 2 | 18.3 |
 
-De routes controleren gerichte feedback bij een verkeerde match en een onvolledige kaartindeling. Verder: voorspellen vóór trainen, bespreken vóór verdergaan, eigen uitleg van ieder groepslid, herstel na herladen, onderbreken en opnieuw proberen van een training, een nieuwe bonusproef en bediening van de oefenknoppen met het toetsenbord.
+Iedere route doorloopt namen, drie gewone oefenparen, indelen, het telverband toepassen, twee echte trainingen, een conclusie, uitleg van alle groepsleden, inleveren en herladen. Groepjes van twee, drie en vier worden gecontroleerd. De eerste persona schrijft via de echte proxycode naar tijdelijke geheugenopslag en opent het resultaat na docentlogin. Alle inhoudelijke docenttabbladen worden bekeken en feedback wordt opgeslagen.
 
-De proxytest gebruikt de echte servercode met geheugenopslag. In de eerste persona wordt de route op meerdere tussenmomenten naar deze server geschreven, definitief ingeleverd en na docentlogin bekeken. De wiskunde-, informatica-, reflectie- en beoordelingsschermen openen; docentfeedback wordt opgeslagen. De drie beoordelingsdoelen horen bij de korte route. De volledige algemene bewijsopdracht wordt niet automatisch afgetekend.
+## Controles die bij deze correctie horen
 
-Aanvullend geslaagd:
+- Startdoelen en terugblik gaan over kaartstructuur en de AI-proef; zij stellen geen aparte vraag over de +1.
+- De vormgeving blijft toegepast wanneer losse CSS-verzoeken worden geblokkeerd.
+- Een fout antwoord van 12 bij S = 4 wordt niet als juiste toepassing geaccepteerd; 13 met de gevraagde redenering kan door. De docent beoordeelt de inhoud van de open uitleg.
+- De nieuwe docentweergave toont kaartstructuur en telverband. Eerdere pogingen houden hun oorspronkelijke vraag en krijgen geen nieuwe interpretatie opgelegd.
+- Er wordt geen volledig algemeen bewijs afgetekend. De kaartindeling, toepassing en uitleg zijn de leeractiviteiten van de korte route.
+
+De overige routes dekken gerichte feedback bij fouten, hints, herladen, toetsenbordbediening van de oefenknoppen, een onderbroken training en een andere bonusproef. Aanvullend geslaagd:
 
 - basisdemo opent met twee fictieve namen.
 - hulp met echte screenshots en Escape.
@@ -43,43 +49,35 @@ Aanvullend geslaagd:
 - offline blijft de oefenvoortgang lokaal bewaard.
 - lokale wijzigingen na reconnect door server bevestigd.
 
-De gewone workshopopslag en de korte demo-opslag zijn bytegelijk; het demo-configuratiebestand schakelt de proxy uit. De uitgebreide demo houdt zijn eigen oorspronkelijke opslag. Screenshots in de instructie zijn gemaakt van de werkende korte route. Op mobiel staan de twee oefenkaarten naast elkaar, zodat vergelijken niet van het werkgeheugen afhankelijk wordt.
+## Wat wordt werkelijk getraind?
 
-## Training en eerlijk vergelijken
+A en B krijgen elk 1.500 trainingspotjes met 4 symbolen, 13 kaarten en trainingsseed 42. A krijgt een snelheidsbonus van +2, B van 0 of +6. De overige parameters zijn gelijk. Evaluatie gebruikt 350 afzonderlijke testpotjes met seed 981733. De agent leert voorkeuren voor vaste zoekstrategieën. Een hogere bonus hoeft geen betere score op te leveren.
 
-Beide agents krijgen 1.500 trainingspotjes, 4 symbolen per kaart, 13 kaarten, dezelfde trainingsseed 42 en dezelfde leerinstellingen. Alleen de snelheidsbonus verschilt: A krijgt +2; B krijgt 0 of +6. Beide worden daarna op 350 afzonderlijke testpotjes met evaluatieseed 981733 beoordeeld. De tabel toont echte uitkomsten van de lokale simulatie. Een hogere beloning garandeert geen betere score. De vaste zoekstrategieën worden niet door de agent bedacht.
+## Tijdmodel, geen gemeten leerlingtijd
 
-## Tijdmodel: geen gemeten leerlingtijd
+De automatische browserduur is geen lesduur. De aparte berekening is:
 
-De gemeten automatische browserduur is slechts enkele seconden per persona; dat is geen lesduur. Voor de lestijd is apart gerekend met:
+`leesvolume / leestempo + schrijfvolume / typtempo + (denken/overleg + handelingen + gemeten training) / 60 + 3 minuten`
 
-`zichtbare woorden / leestempo + geschreven woorden / typtempo + (overleg/denken + handelingen + gemeten training) / 60 + 3 minuten`
+De drie minuten bevatten één minuut starten en twee minuten reserve. Het leesvolume omvat de waargenomen hoofdtekst, de nieuwe resultaten en 100 woorden voor rollen/zijbalk; bij de resultaten worden 42 toelichtende woorden meegerekend. Schrijfvolume komt uit de korte voorbeeldantwoorden die het script daadwerkelijk invoert, inclusief alle groepsleden. Bij alle profielen is 80 seconden voor handelingen gerekend.
 
-De drie extra minuten zijn één minuut starten en twee minuten reserve. Het leesvolume omvat de waargenomen hoofdtekst, de nieuwe resultaatentabel en 100 woorden voor rollen/zijbalk; bij de resultaten zijn 42 woorden voor de nieuwe toelichting meegerekend. Instructies die opnieuw worden gelezen, extra hints en langdurig vastlopen zijn niet volledig te voorspellen. De schrijfomvang wordt berekend uit de daadwerkelijk ingevoerde korte voorbeeldantwoorden, inclusief de uitleg van alle groepsleden. Het zijn voorbeeldzinnen, geen gemeten leerlingantwoorden.
-
-| Persona | Lezen (woorden/min) | Typen (woorden/min) | Denken/overleggen (sec) | Leesvolume (woorden) | Schrijfvolume (woorden) | Gemeten training |
+| Persona | Lezen (woorden/min) | Typen (woorden/min) | Denken/overleg (sec) | Leesvolume | Schrijfvolume | Gemeten training |
 |---|---:|---:|---:|---:|---:|---:|
-| WA1 | 150 | 30 | 180 | 721 | 74 | 858 ms |
-| WA2 | 115 | 23 | 220 | 721 | 74 | 863 ms |
-| WA3 | 160 | 32 | 160 | 746 | 91 | 879 ms |
-| WA4 | 130 | 25 | 200 | 721 | 74 | 909 ms |
-| WA5 | 140 | 28 | 190 | 721 | 74 | 343 ms |
-| IN1 | 180 | 42 | 150 | 721 | 74 | 364 ms |
-| IN2 | 145 | 30 | 200 | 721 | 74 | 330 ms |
-| IN3 | 190 | 45 | 140 | 721 | 74 | 1005 ms |
-| IN4 | 155 | 35 | 190 | 771 | 108 | 888 ms |
-| IN5 | 125 | 23 | 220 | 721 | 74 | 886 ms |
+| WA1 | 150 | 30 | 180 | 834 | 84 | 362 ms |
+| WA2 | 115 | 23 | 220 | 834 | 84 | 373 ms |
+| WA3 | 160 | 32 | 160 | 867 | 108 | 355 ms |
+| WA4 | 130 | 25 | 200 | 834 | 84 | 875 ms |
+| WA5 | 140 | 28 | 190 | 834 | 84 | 348 ms |
+| IN1 | 180 | 42 | 150 | 834 | 84 | 343 ms |
+| IN2 | 145 | 30 | 200 | 834 | 84 | 336 ms |
+| IN3 | 190 | 45 | 140 | 834 | 84 | 460 ms |
+| IN4 | 155 | 35 | 190 | 900 | 132 | 882 ms |
+| IN5 | 125 | 23 | 220 | 834 | 84 | 341 ms |
 
-Voor handelingen is bij elk profiel 80 seconden gerekend. De modeluitkomsten lopen van **12.1 tot 17.5 minuten**. Dit ondersteunt een richttijd van twintig minuten, geen garantie. Vijftig extra geschreven woorden kosten een leerling die 23 woorden per minuut typt nog ongeveer 2,2 minuten. Extra overleg, traag lezen, schoolnetwerkvertraging of lange antwoorden kunnen dus alsnog uitloop geven.
+De nieuwe modeluitkomsten zijn **12.9–18.9 minuten**. Dit blijft een schatting met gekozen aannamen. Extra lezen, lange antwoorden, opnieuw trainen of meer overleg kunnen alsnog tot uitloop leiden. Vijftig extra geschreven woorden kosten bij 23 woorden per minuut ongeveer 2,2 minuten. Twintig minuten is een richttijd, geen bewezen haalbare leerlingtijd.
 
-Tijdens de eerste controle kwam de langzame lezer op circa 20,1 minuten uit, nog vóór alle nieuwe resultaattekst was meegerekend. Daarom zijn de hoofdteksten verder ingekort, de schrijfvragen tot korte zinnen beperkt en de instellingen na training ingeklapt. De definitieve berekening telt ook de resultaatentabel mee en past zich aan de groepsgrootte aan.
+## Echte pilot en herhalen
 
-## Benodigde echte pilot
+Test nog met twee echte groepjes, waaronder een langzame lezer en een groep van vier. Noteer tijden bij het startscherm, het telverband, de AI-proef en de inzending. Vraag iedere leerling welke eerste handeling onduidelijk was. De docent helpt rond minuut 10 bij het telverband zodat beide vakken aan bod komen. Pas de planning aan op de echte klas.
 
-Test nog met twee echte groepjes, waarvan één met een langzame lezer en één met vier leerlingen. Noteer de tijd bij de start, de +1, het openen van de AI-proef en de inzending. Vraag iedere leerling achteraf welke eerste handeling onduidelijk was. Stuur de groep uiterlijk bij minuut 10 met hulp door naar de AI-proef. Een pilot moet uitwijzen of de lees-, schrijf- en overlegaannamen kloppen; dit rapport beweert dat niet.
-
-## Herhalen
-
-Plaats `dobble-workshop`, `dobble-demo`, `dobble-proxy` en `dobble-scoreboard` naast elkaar. Zorg voor Playwright en Chrome. Vanuit de workshoprepository: `node tests/basis.cjs`. De browsertest schrijft zijn rapporten en screenshots in het genegeerde `test-results/basis/` en wijzigt geen productieopslag. Vanuit de proxy: `node --test tests/*.test.mjs`. Vanuit de demo: `node tests/demo.cjs`.
-
-De meegeleverde `BASISROUTE-PERSONAS.json` bevat de tien profielen, aannamen, gemeten trainingstijd en afzonderlijke controlepunten. Open uitleg wordt door de docent beoordeeld, niet door deze scripts.
+De vier repositories staan naast elkaar. Met Playwright en Chrome: vanuit `dobble-workshop` voer je `node tests/basis.cjs` uit; resultaten staan in het genegeerde `test-results/basis/`. Vanuit de proxy: `node --test tests/*.test.mjs`. De meegeleverde `BASISROUTE-PERSONAS.json` bevat de profielen, aannamen en afzonderlijke controlepunten.
