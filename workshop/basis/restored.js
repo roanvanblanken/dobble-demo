@@ -58,7 +58,9 @@
     }
   }
   function updateAction() {
-    if(current===8) $('next').textContent=['Controleer je keuze','Naar de redenering','Controleer je redenering'][partMemory.trial||0];
+    if(current===8) $('next').textContent=globalThis.DobbleLesson?.session?.math.passed[1] && (partMemory.trial||0)===2
+      ? 'Verder naar het totaal'
+      : ['Controleer je keuze','Naar de redenering','Controleer je redenering'][partMemory.trial||0];
     if(current===5) $('next').textContent=globalThis.DobbleLesson?.session?.math.passed[0]?'Verder naar het onderzoek':'Controleer de groepjes en uitleg';
   }
   function modal(id,title,content) {
