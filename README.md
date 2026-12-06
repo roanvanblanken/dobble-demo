@@ -1,5 +1,7 @@
 # Dobble-demo
 
+**Nieuwe schaalbare interface:** de korte route gebruikt de beschikbare vensterbreedte en -hoogte. Opdrachten en terugblikken worden over leesbare deelstappen verdeeld; fullscreen is niet nodig. Zie [de schermcontroles](docs/UI-RESPONSIEF.md).
+
 **Editie 2:** de kaartstructuur, het telverband en de AI-proef staan samen centraal. De losse startkaart is geen afzonderlijk hoofddoel meer. De basisopmaak is in de leerlingpagina ingebed, zodat die blijft werken als een apart CSS-bestand niet wordt geladen. Eerder ingevulde pogingen behouden hun oorspronkelijke vragen.
 
 **Nieuw: korte basisroute van 20 minuten.** De hoofdknop opent `workshop/basis/`: eerst gewone Dobble oefenen, dan zes kaarten indelen, het telverband verklaren en toepassen en één AI-proef met twee agents doen. De [leskaart](docent/leskaart.html) toont screenshots en het draaiboek. Via **Mijn demo-antwoorden bekijken** kan de docent ook deze korte route openen. De basisroute gebruikt eigen browseropslag onder zijn pad; de uitgebreide demo houdt zijn bestaande opslag. Er zijn geen netwerk-API's nodig. De tien persona's, testmethode en geschatte tijden staan in [het testrapport](docs/BASISROUTE-TESTS.md).

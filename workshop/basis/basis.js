@@ -25,7 +25,7 @@
     const now=stamp();
     return {id,workshopId,version:'1.0',names:demo?['Demo-leerling','Medespeler']:['',''],informatics:[null,null],python:null,mode:'blocks',startedAt:now,updatedAt:now,page:0,furthest:0,progress:0,stage:'Basisroute · Start',timing:{},math:{answers:{},passed:[false,false,false,false],hints:[0,0,0,0],attempts:[0,0,0,0]},agent:null,runs:[],games:[],reflection:{questions:['Hoe helpt het groeperen om het aantal kaarten te bepalen?','Wat leert de agent en wat laat jullie proef zien?'],answers:{},selected:[]},submittedAt:null,isTest:new URLSearchParams(location.search).get('test')==='1',compact:{version:1,edition:2,step:0,matchRound:0,groups:{},groupChecked:false,formulaChecked:false,formula:{groups:'',perGroup:'',total:'',extra:''},prediction:'',change:6,conclusion:'',exit:[],hints:[],attempts:[],timing:[0,0,0,0,0,0],started:false,discussed:{},trainingStatus:'idle'}};
   }
-  function message(t='') { $('message').textContent=t; }
+  function message(t='') { $('message').textContent=t; WorkshopLayout.notice(t); }
   function save() {
     if(!session || locked())return;
     session.updatedAt=stamp();
@@ -72,6 +72,7 @@
     $('task').querySelectorAll('[data-hint]').forEach(el=>el.addEventListener('toggle',()=>{
       if(el.open&&!locked()&&!s.hints.some(x=>x.id===el.dataset.hint)) {s.hints.push({id:el.dataset.hint,at:stamp(),step});save();}
     }));
+    WorkshopLayout.mount(step, session, message);
     if(focus){$('task').focus({preventScroll:true});window.scrollTo(0,0);}
     updateClock();
   }
@@ -141,7 +142,8 @@ als zoekstappen &lt;= 2: punten += snelheidsbonus</pre><p>Dit is pseudocode bij 
       if(s.step===3&&(!s.formulaChecked||!s.discussed.formula))return message('Controleer het telverband en bespreek welke spelregel de kaartgroepen begrenst.');
       if(s.step===4&&(session.runs.length<2||s.conclusion.trim().length<12||!s.discussed.agent))return message('Train A en B, beschrijf een meting en bespreek samen de conclusie.');
       if(s.step===5){
-        if(session.names.some((_,i)=>!s.exit[i]?.math?.trim()||!s.exit[i]?.ai?.trim()))return message('Laat iedere leerling de twee eigen uitlegvragen beantwoorden.');
+        const missing=session.names.findIndex((_,i)=>!s.exit[i]?.math?.trim()||!s.exit[i]?.ai?.trim());
+        if(missing>=0){WorkshopLayout.reveal(`#exit-${!s.exit[missing]?.math?.trim()?'math':'ai'}-${missing}`);return message('Laat iedere leerling de twee eigen uitlegvragen beantwoorden.');}
         session.reflection.answers={'0':s.exit.map((e,i)=>session.names[i]+': '+e.math).join('\n'),'1':s.exit.map((e,i)=>session.names[i]+': '+e.ai).join('\n')};
         tick();s.step=6;session.page=17;session.furthest=17;session.progress=100;session.stage='Basisroute · Ingeleverd';session.submittedAt=stamp();session.updatedAt=stamp();store.change(session,true);render();return;
       }
@@ -207,7 +209,7 @@ als zoekstappen &lt;= 2: punten += snelheidsbonus</pre><p>Dit is pseudocode bij 
       const ok=s.formula.groups.trim()==='3'&&s.formula.perGroup.trim()==='2'&&s.formula.extra.trim().length>=12&&(s.edition!==2||s.formula.total.trim()==='13');
       s.attempts.push({step:3,at:stamp(),correct:ok});
       if(ok){s.formulaChecked=true;session.math.answers=s.edition===2?{groups:'3',perGroup:'2',miniTotal:'7',formula:'S * (S - 1) + 1',example:'13',whyGroup:s.formula.extra}:{groups:'3',perGroup:'2',miniTotal:'7',formula:'3 * 2 + 1',proofTotal:s.formula.extra};session.math.passed=[true,false,false,false];render(false);$('task').querySelector('[data-discuss="formula"]').focus();message('De getallen kloppen. De docent controleert jullie redenering.');}
-      else message(s.edition===2?'Controleer de drie groepjes met elk twee kaarten, leg de spelregel uit en bereken bij S = 4: 4 × 3 + 1.':'Tel de drie groepjes en de twee kaarten per groepje. Schrijf ook één eigen zin over de losse startkaart.');save();
+      else {WorkshopLayout.reveal(s.formula.groups.trim()!=='3'?'#groups':s.formula.perGroup.trim()!=='2'?'#perGroup':s.formula.extra.trim().length<12?'#extra':'#total');message(s.edition===2?'Controleer de drie groepjes met elk twee kaarten, leg de spelregel uit en bereken bij S = 4: 4 × 3 + 1.':'Tel de drie groepjes en de twee kaarten per groepje. Schrijf ook één eigen zin over de losse startkaart.');}save();
     }
     if(t.id==='train')train();
     if(t.id==='reset-trial'){session.runs=[];s.conclusion='';s.trainingStatus='idle';s.discussed.agent=false;save();render(false);}
@@ -224,7 +226,9 @@ als zoekstappen &lt;= 2: punten += snelheidsbonus</pre><p>Dit is pseudocode bij 
   }
   setInterval(tick,1000);
   document.addEventListener('visibilitychange',()=>{lastTick=performance.now();});
-  $('next').onclick=()=>move(1);$('back').onclick=()=>move(-1);
+  let resizeTimer;
+  addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{if(session)render(false);},150);});
+  $('next').onclick=()=>{if(!WorkshopLayout.next())move(1);};$('back').onclick=()=>{if(!WorkshopLayout.back())move(-1);};
   $('help').onclick=()=>{$('instructions').showModal();};$('close-help').onclick=()=>{$('instructions').close();lastTick=performance.now();};
   $('download').onclick=()=>{if(session){save();store.download(session);}};
   $('retry').onclick=()=>store.retry();$('resume-control').onclick=()=>store.takeOver();
