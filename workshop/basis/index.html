@@ -1,0 +1,23 @@
+﻿<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102e51"><title>Dobble · Samen ontdekken in 20 minuten</title>
+  <link rel="icon" href="../favicon.svg"><link rel="stylesheet" href="basis.css">
+  <script defer src="../config.js"></script><script defer src="config.js"></script>
+  <script defer src="storage.js"></script><script defer src="../agent/core.js"></script><script defer src="basis.js"></script>
+</head>
+<body>
+  <a class="skip" href="#task">Ga naar de opdracht</a>
+  <header class="top"><a class="brand" href="../../">Dobble<span>Wiskunde & informatica</span></a><span id="clock" role="timer" aria-live="off">Basisroute · 20 minuten</span><button id="help" type="button">Hoe werkt dit?</button></header>
+  <main>
+    <nav id="steps" aria-label="Jullie route"></nav>
+    <div class="workspace"><section id="task" tabindex="-1" aria-label="Opdracht"></section><aside id="guide" aria-label="Samenwerken"></aside></div>
+    <p id="message" role="status" aria-live="polite"></p>
+    <div class="navigation"><button id="back" type="button">Vorige stap</button><button id="next" type="button" class="primary">Begin met een oefenrondje</button></div>
+  </main>
+  <footer><span id="storage-status" role="status">Voortgang openen…</span><button id="retry" type="button">Opnieuw opslaan</button><button id="download" type="button">Download jullie werk</button><button id="resume-control" type="button" hidden>Hier verder bewerken</button></footer>
+  <dialog id="instructions" aria-labelledby="help-title"><h2 id="help-title">Eerst kijken, dan zelf proberen</h2><p>Werk met 2–4 leerlingen op één laptop. Lees de ene opdracht bovenaan. Bespreek het antwoord en klik dan op de blauwe knop.</p><div class="examples"><figure><img src="uitleg-speel.png" alt="Oefenscherm: op twee kaarten staat een ster. Klik op de ster op de rechterkaart." width="720" height="470"><figcaption>Spelen: klik op het gedeelde symbool op de rechterkaart.</figcaption></figure><figure><img src="uitleg-onderzoek.png" alt="Kaartonderzoek: kies voor elke kaart het symbool dat ook op de startkaart staat." width="720" height="470"><figcaption>Onderzoeken: deel zes kaarten in bij een symbool van de startkaart.</figcaption></figure></div><p>Vast? Open één korte hint. Na een minuut helpt de docent jullie verder. Er gaat geen werk verloren als de richttijd voorbij is.</p><button id="close-help" class="primary" type="button">Ik ga het proberen</button></dialog>
+  <noscript>Schakel JavaScript in om de workshop te openen.</noscript>
+</body></html>
+

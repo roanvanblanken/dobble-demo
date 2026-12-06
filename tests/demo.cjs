@@ -22,7 +22,7 @@ const server = require('../scripts/serve.cjs');
   try {
     await page.goto(origin);
     assert.match(await page.title(),/Dobble-demo/);
-    await page.getByRole('link',{name:'Start de leerlingroute'}).click();
+    await page.getByRole('link',{name:'Open de uitgebreide leerlingroute'}).click();
     await page.locator('#your-name').waitFor();
     assert.equal(await page.locator('#your-name').inputValue(),'Demo-leerling');
     await page.locator('#demo-parts').selectOption('rewards');
