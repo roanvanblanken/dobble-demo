@@ -2207,7 +2207,7 @@ body .stage.names-screen>section:has(>#mathbar),body .stage.names-screen #ai{max
     <button class="back" id="back" type="button">Terug</button>
   </section>
   <section class="name-screen" id="informatics" hidden aria-labelledby="informatics-title">
-    <h2 tabindex="-1" id="informatics-title">Volgt een van jullie informatica?</h2>
+    <h2 tabindex="-1" id="informatics-title">Volg je informatica?</h2>
     <form class="name-form" id="informatics-form">
       <div class="choice-row" role="group" aria-labelledby="informatics-title">
         <label class="choice"><input type="radio" name="informatics" value="yes" required>Ja</label>
@@ -2218,7 +2218,7 @@ body .stage.names-screen>section:has(>#mathbar),body .stage.names-screen #ai{max
     <button class="back" id="informatics-back" type="button">Terug</button>
   </section>
   <section class="name-screen" id="python" hidden aria-labelledby="python-title">
-    <h2 tabindex="-1" id="python-title">Kan een van jullie programmeren in Python?</h2>
+    <h2 tabindex="-1" id="python-title">Kun je programmeren in Python?</h2>
     <form class="name-form" id="python-form">
       <div class="choice-row" role="group" aria-labelledby="python-title">
         <label class="choice code-choice"><input type="radio" name="python" value="yes" required aria-label="Ja"><span class="tag" aria-hidden="true">&lt;</span>Ja<span class="tag" aria-hidden="true">&gt;</span></label>
@@ -2269,8 +2269,8 @@ body .stage.names-screen>section:has(>#mathbar),body .stage.names-screen #ai{max
       <table class="plan-table" aria-label="Planning voor 50 minuten">
         <thead><tr><th scope="col"><span class="plan-heading">Wiskunde <span class="plan-duration">20 min</span></span></th><th scope="col"><span class="plan-heading">Informatica <span class="plan-duration">20 min</span></span></th></tr></thead>
         <tbody>
-         <tr><td><span class="plan-label individual">Eerst zelf</span><p>Onderzoek hoeveel kaarten je kunt maken met drie symbolen per kaart.</p></td><td><span class="plan-label individual">Samen</span><p>Kies beloningen en straffen. Leg uit hoe de agent daarmee leert zoeken.</p></td></tr>
-         <tr><td><span class="plan-label together">Daarna samen</span><p>Bewijs waarom er ook bij <strong>S</strong> symbolen per kaart een bovengrens is.</p></td><td><span class="plan-label together">Test je agent</span><p>Vergelijk jullie agent bij drie en acht symbolen. Speel daarna tegen hem.</p></td></tr>
+         <tr><td><span class="plan-label individual">Eerst zelf</span><p>Onderzoek hoeveel kaarten je kunt maken met drie symbolen per kaart.</p></td><td><span class="plan-label individual">Eerst zelf trainen en testen.</span><p>Kies beloningen en straffen. Onderzoek hoe je agent leert zoeken.</p></td></tr>
+         <tr><td><span class="plan-label together">Daarna samen</span><p>Bewijs waarom er ook bij <strong>S</strong> symbolen per kaart een bovengrens is.</p></td><td><span class="plan-label together">Daarna samen bespreken en spelen.</span><p>Bespreek wat er verandert bij drie en acht symbolen. Speel tegen jullie agent.</p></td></tr>
         </tbody>
       </table>
     </div>
@@ -3654,7 +3654,8 @@ function results(){
  const rows=[['Jullie agent',trial,run.r[2]],[label,control,other.r[2]]];
  const delta=run.r[2]>0&&trial.checks===4.5?'Elke controle levert punten op, zelfs als het symbool afvalt. '+strategy(run,8):trial.checks===0&&run.r[2]<0?'Door meteen te gokken bespaart de agent de kosten van alle controles. '+strategy(run,8):strategy(run,8);
  const tie=trial.checks===control.checks&&trial.rate===control.rate;
- const prompt=trial.rate===100&&run.r[1]>run.r[0]?'Waarom heeft jullie agent alles goed terwijl een foute gok meer oplevert dan een goed antwoord?':
+ const prompt=trial.rate===100&&control.rate===100&&!tie?'Hoe zoeken de agents anders? Op welke plek moet het juiste symbool staan om de agents een andere keuze te zien maken?':
+ trial.rate===100&&run.r[1]>run.r[0]?'Waarom heeft jullie agent alles goed terwijl een foute gok meer oplevert dan een goed antwoord?':
  tie?'Waarom spelen de agents hetzelfde terwijl de punten per controle verschillen?':
  trial.rate===control.rate?'Hoe kunnen de agents even vaak goed zitten en toch anders zoeken?':
  trial.rate===100?'Hoe krijgt jullie agent alle antwoorden goed? Wat doet de andere agent anders?':
