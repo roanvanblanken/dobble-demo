@@ -2150,8 +2150,272 @@ body .stage.names-screen>section:has(>#mathbar),body .stage.names-screen #ai{max
 #ai .ai-screen:has(.payouts) .ai-lead{margin-bottom:12px}
 #ai .ai-screen .practice .round-visual .ai-disc.masked-card:before,#ai-dialog .ai-disc.masked-card:before{font-size:37cqi}
 
+/* Ruimte voor de demobalk en voor de synchronisatiestatus. */
+body.names-screen{padding-bottom:0}
+body .stage.names-screen:has(>section:not([hidden]),>#ai:not([hidden])){min-height:calc(100dvh - var(--bottom-space,54px));margin-bottom:var(--bottom-space,54px)}
+body .stage.names-screen #ai .ai-screen .ai-lead{max-width:none;text-wrap:pretty}
+#mathbar .work-mode,#ai .work-mode{display:flex;align-items:center}
+.mode-label{display:inline-flex;align-items:center;gap:4px;padding:4px 13px 4px 8px;color:#764716;background:#fff0d6;border:1px solid #f3d9aa;font-size:15px;line-height:1;font-weight:650;border-radius:20px;white-space:nowrap}
+.mode-label.together{color:#154c72;background:#e2f2ff;border-color:#bddbf2}
+.mode-label svg{width:24px;height:20px}
+.handoff{display:grid;grid-template-columns:24% 1fr;align-items:stretch;gap:clamp(20px,3vw,40px);margin:22px 0 16px;text-align:left;--tone:#844d0c;--wash:#fff2d6}
+.handoff.with-team{--tone:#235781;--wash:#e6f3ff}
+.handoff-art{display:grid;justify-items:center;align-content:center;gap:22px;background:var(--wash);color:var(--tone);border-radius:22px;min-height:172px;font-size:18px}
+.laptop{position:relative;display:grid;place-items:center;width:54%;max-width:126px;aspect-ratio:1.55;border:4px solid currentColor;border-radius:10px;background:#ffffffa8}
+.laptop svg{width:75%;height:78%}
+.laptop::after{content:'';position:absolute;bottom:-12px;left:-15%;width:130%;height:6px;border-radius:2px 2px 8px 8px;background:currentColor}
+.handoff-text{align-self:center}
+.stage.names-screen section:has(>#mathbar) .handoff h2{margin-bottom:14px}
+#ai .handoff-question,.handoff .handoff-question{font-size:clamp(18px,1.52vw,22px);font-weight:620;line-height:1.36;letter-spacing:-.015em;margin:0;color:var(--ink)}
+.handoff-text ol{display:grid;gap:14px;list-style:none;padding:0;counter-reset:tasks;margin:18px 0 0}
+.handoff-text li{display:flex;gap:12px;align-items:baseline;color:#3e3850;line-height:1.45;font-size:var(--copy);counter-increment:tasks}
+.handoff-text li:before{content:counter(tasks);background:var(--wash);color:var(--tone);font-weight:680;flex:none;width:29px;font-size:16px;line-height:29px;text-align:center;border-radius:50%}
+#ai p.handoff-bottom,.lesson-screen .handoff-bottom{background:#efebfb;color:#44346c;text-align:left;font-size:17px;line-height:1.48;padding:14px 19px;border-radius:14px;margin:17px 0}
+#ai .ai-screen:has(.handoff) #ai-title{margin-bottom:18px}
+#ai .ai-screen:has(.handoff) .ai-nav,.stage .split-screen:has(.handoff) .ai-nav{margin-top:22px}
+.s2-group-symbol,.inline-glyph{display:inline-block;font:1.26em/1 'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif;vertical-align:-.08em}
+.s2-glyph.group-glyph,.s2-group-symbol,.mini-map .shared-mark{background:#fff0bd;box-shadow:0 0 0 3px #fff0bd,0 0 0 4px #edbd43;border-radius:50%}
+.s2-glyph.clash{background:#ffe5de;box-shadow:0 0 0 3px #ffe5de,0 0 0 5px #bf4a42;border-radius:50%}
+.hypothesis .s2-disc{border:2px dashed #aa7f4e;background:#fffaf0}
+#trial-symbols button{border:1.5px solid #ded5f5;cursor:pointer;font-family:inherit;text-align:left;font-weight:530;transition:background .12s}
+#trial-symbols button:hover,#trial-symbols button[aria-pressed=true]{border-color:#7654c5;background:#eae3ff}
+.guide-button,.example-tabs button{line-height:1.35;font-family:inherit;font-weight:600;font-size:16px;color:#53359b;background:#fff;border:1px solid #cec2ea;border-radius:11px;padding:10px 15px;cursor:pointer;min-height:40px}
+.guide-button:hover,.example-tabs button:hover{background:#f4f0ff}
+#show-pair{text-align:left;width:fit-content}
+.guide-button:focus-visible,.example-tabs button:focus-visible,#trial-symbols button:focus-visible{outline:3px solid #8a67db;outline-offset:3px}
+#math-guide{width:min(660px,94vw);padding:26px 30px;text-align:left}
+#math-guide h2,.read-guide h2{font-size:27px;font-weight:640;letter-spacing:-.025em;line-height:1.25;color:#271e41;margin:0 0 18px;outline:none}
+.guide-visual,.guide-groups,.mini-map{display:flex;align-items:center;justify-content:center;gap:clamp(10px,2vw,22px)}
+.guide-visual{border-radius:18px;background:#f3f0fc;padding:24px 12px}
+#math-guide .s2-disc{width:clamp(96px,14vw,116px)}
+.guide-groups{flex-wrap:wrap}
+.guide-groups>span{display:grid;gap:10px;padding:15px 10px;background:white;border-radius:12px;text-align:center;font-size:15px}
+.guide-copy{font-size:17px;line-height:1.55;color:#403753}
+.guide-copy b{display:block;color:#53359b;margin-bottom:5px}
+.mini-map{gap:10px;font-size:15px;line-height:1.4;margin-top:12px;justify-content:flex-start}
+.mini-map span{font-size:21px;line-height:1}
+#step1a .hint-stack,#step1b .hint-stack{max-height:none;overflow:visible}
+#ai .lesson-hint{margin:13px 0;text-align:left;font-size:16px;color:#45345f}
+#ai .lesson-hint summary{color:#5835af;font-weight:600;width:fit-content;cursor:pointer;padding:4px 0}
+#ai .lesson-hint[open]{background:#f1edfc;padding:10px 16px;border-radius:12px}
+#ai .lesson-hint p{margin:4px 0 2px;line-height:1.48}
+#ai .concept-callout,#ai .talk-prompt,#ai .personal-result,.online-card .personal-result{margin:14px 0 0;background:#f0ecfc;padding:12px 17px;border-radius:12px;font-size:16.5px;line-height:1.5;color:#443065;text-align:left}
+#ai .talk-prompt{background:#e8f4fd;color:#23486c}
+#ai .definitions{display:grid;grid-template-columns:1fr 1fr;gap:15px;text-align:left;margin-bottom:16px}
+#ai .definitions>div{background:#f1edfc;color:#403259;padding:12px 17px;border-radius:13px;font-size:16px;line-height:1.4}
+#ai .definitions>div+div{background:#e6f5f0;color:#1c5047}
+#ai .definitions b{display:block;margin-bottom:2px;font-size:17px}
+#ai .learn-card{margin:0 auto;width:100%;max-width:none}
+#ai .ai-choice-row{display:flex;justify-content:space-between;align-items:center;gap:20px}
+#ai .ai-choice-row .ai-choices{flex:none}
+.worked-pair{display:grid;grid-template-columns:.94fr 1.26fr;gap:24px;align-items:stretch}
+.worked-visual,.worked-actions{display:grid;align-content:center;min-width:0;gap:14px}
+.worked-visual{border-radius:18px;background:#efeafb;padding:22px 18px;justify-items:center}
+:is(#ai,#ai-dialog) .worked-visual .ai-art{width:100%;justify-content:center;padding:0;min-height:0;background:none}
+:is(#ai,#ai-dialog) .worked-visual .ai-disc{width:43%;max-width:148px}
+.symbol-order{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.symbol-order>span{border-radius:10px;padding:7px 12px;background:white;color:#503b85;font-size:17px;font-weight:600}
+:is(#ai,#ai-dialog) .worked-pair p{font-size:16px;line-height:1.45;margin:0;min-height:0;color:#524969;text-align:left}
+:is(#ai,#ai-dialog) .worked-visual p{text-align:center}
+.example-tabs{display:flex;align-items:stretch;gap:6px;flex-wrap:wrap}
+.example-tabs button{flex:1 1 auto;padding:10px 9px;font-size:15px;white-space:nowrap}
+.example-tabs button[aria-pressed=true]{background:#5b34bd;border-color:#5b34bd;color:white}
+.worked-output{display:grid;gap:12px;text-align:left}
+.calc-row{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:11px;color:#302944;font-size:16.5px;line-height:1.4}
+.calc-row>span{font-size:23px}
+.calc-row b,.calc-total{font-variant-numeric:tabular-nums;white-space:nowrap}
+.calc-row b{color:#4b3482}
+.calc-total{border-radius:11px;padding:11px 15px;font-size:17px;color:#175540;background:#e4f6ed;text-align:center;font-weight:650;white-space:normal}
+#ai-dialog:has(.read-guide){width:min(948px,94vw);padding:24px 28px;text-align:left;max-height:92dvh;overflow:auto}
+.guide-head,.mini-bot{display:flex;align-items:center;gap:15px}
+.guide-head{justify-content:space-between;margin-bottom:12px;color:#4e3696}
+.mini-bot{background:#f4f0ff;padding:16px 21px;border-radius:15px}
+.mini-bot svg{flex:none}
+#ai-dialog .read-guide h2{margin:22px 0 18px;text-align:left}
+#ai-dialog .read-guide p,#ai-dialog .read-guide li{min-height:0;line-height:1.52;font-size:17px;color:#39334d}
+#ai-dialog .read-guide li{padding-left:6px;margin:10px 0}
+#ai-dialog .guided-explanation h3{margin:16px 0 5px;color:#422474;font-size:18px}
+#ai-dialog .guided-explanation .calc-total{margin:14px 0}
+#ai-dialog .read-guide .ai-nav{margin-top:20px;justify-content:flex-end}
+#guide-prev{margin-right:auto}
+#ai #load-example{margin-top:9px;padding-inline:0;color:#5635ac}
+#ai .code-test{display:flex;gap:16px;flex-wrap:wrap}
+#ai .code-test #load-example{margin-top:0}
+#ai .points-instructions p{margin:12px 0;line-height:1.48;font-size:17px}
+#ai .score-preview{padding:14px 16px;text-align:left;background:#f3efff;border:1px solid #e6def9;border-radius:14px;margin-top:12px;font-size:16px;color:#3e325c;line-height:1.4;font-variant-numeric:tabular-nums}
+#ai .score-preview>div{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 12px;align-items:baseline;padding-top:10px}
+#ai .score-preview strong{white-space:nowrap;color:#50308c}
+#ai .score-preview .preview-sum{border-top:1px solid #d6cbed;margin-top:10px;font-weight:600}
+#ai .score-preview p{font-size:15.5px;line-height:1.4;margin:13px 0 0}
+#ai .python-layout .score-preview{font-size:15px}
+#ai .python-layout .score-preview p{font-size:15px}
+#ai .live-trial,#ai .decision-demo{border:1px solid #ddd7ef;border-radius:15px;background:#fff;padding:9px 18px;margin:13px 0 0;text-align:left}
+#ai .trial-top{display:flex;justify-content:space-between;align-items:center;line-height:1.35;gap:12px;font-size:16px}
+#ai .trial-top .ai-link{font-size:15px;min-height:34px;padding:4px 0;white-space:nowrap;flex-shrink:0}
+#ai .trial-top strong{font-weight:620}
+.trace-line,.decision-line{display:grid;grid-template-columns:124px minmax(0,1fr) minmax(254px,32%);gap:16px;align-items:center;font-size:16px;margin:5px 0}
+.trace-line>span,.decision-line b{color:#463560;font-weight:600}
+.trace-line small,.decision-line>span{font-size:15px;color:#433d55;line-height:1.3}
+.trace-line .action-strip,.trace-line .pick-place{margin:0;gap:5px}
+.trace-line .action-strip span{height:28px}
+.trace-line .pick-place button{min-height:33px;padding:3px;font-size:16px}
+.action-strip .diverges{border:2px solid #6441b3;outline:1px solid #6441b3;outline-offset:0}
+#difference-text{color:#493778;font-size:15px;font-weight:520}
+#ai[data-page="results"] :is(td,th),#ai[data-page="conclusion"] :is(td,th){padding-block:7px}
+#ai[data-page="results"] .ai-note{margin-top:12px}
+#ai[data-page="results"] textarea{min-height:60px;height:63px;margin-top:5px}
+#ai[data-page="results"] .ai-nav,#ai[data-page="conclusion"] .ai-nav{margin-top:12px}
+#ai[data-page="results"] .ai-screen .ai-lead,#ai[data-page="conclusion"] .ai-screen .ai-lead{margin-bottom:13px}
+#ai .decision-demo{background:#f7f5fe;margin-bottom:15px}
+.decision-line>div{display:grid;grid-template-columns:repeat(8,1fr);gap:5px}
+.decision-line>div span{display:grid;place-items:center;border-radius:8px;color:#493582;font-weight:650;background:#e7defc;padding:4px}
+.decision-line .guessing{background:#ffdf9a;color:#69440e}
+#ai .decision-demo .read-trace{margin:10px 0 2px}
+#ai-dialog .trial-explorer p{margin:9px 0}
+#ai-dialog .trial-explorer .read-trace{margin-bottom:12px}
+@media(max-height:800px){
+ #ai .ai-path,#mathbar .ai-path{margin-top:5px}
+ #ai .ai-path li,#mathbar .ai-path li{padding-top:2px}
+ #ai .now-goal,#mathbar .now-goal{margin-top:6px}
+ .stage.names-screen #ai #ai-title{margin-top:13px}
+ #ai .live-trial{margin-top:9px;padding-block:5px}
+ #ai .trace-line{margin:4px 0}
+ #ai .trial-top .ai-link{min-height:30px}
+ #ai .ai-note textarea{min-height:66px}
+ #ai .ai-screen .ai-nav{margin-top:12px}
+ #ai :is(.ai-screen,.ai-screen .ai-lead){line-height:1.4}
+ #ai .decision-demo{margin:8px 0}
+ #ai .talk-prompt,#ai .concept-callout,#ai .lesson-hint{margin-top:9px}
+}
+@media(max-width:920px){
+ .trace-line,.decision-line{grid-template-columns:116px minmax(0,1fr) 216px;gap:11px}
+ #ai .worked-pair,#ai-dialog .worked-pair{gap:15px}
+ .example-tabs button{font-size:14px}
+ #ai .trace-line small{font-size:14px}
+ #ai .ai-screen .ai-top{gap:4px 11px}
+ .handoff{gap:20px}
+ #ai .ai-choice-row .ai-choices{flex-wrap:nowrap}
+ #ai .ai-choice-row button{min-width:98px}
+ #ai .definitions>div{font-size:15px}
+ .worked-visual{padding:16px 10px}
+}
+@media(max-width:750px){
+ .trace-line,.decision-line{grid-template-columns:100px minmax(0,1fr) 154px;font-size:14px;gap:8px}
+ .trace-line .action-strip,.trace-line .pick-place{gap:3px}
+ .trace-line .pick-place button{font-size:15px}
+ #ai .worked-pair,#ai-dialog .worked-pair{grid-template-columns:1fr}
+ #ai .worked-visual,#ai-dialog .worked-visual{grid-template-columns:1fr 1fr;align-items:center}
+ :is(#ai,#ai-dialog) .worked-visual p{grid-column:1/-1}
+ .handoff{grid-template-columns:20% 1fr;gap:16px}
+ .handoff-art b{font-size:15px}
+ .example-tabs button{padding-inline:7px}
+ #ai .ai-choice-row{gap:10px}
+ #ai .ai-choice-row .ai-choices{gap:6px}
+ #ai .ai-choice-row button{font-size:14px;min-width:88px;padding:6px}
+ #ai .ai-nav,.stage .ai-nav{flex-wrap:wrap}
+}
+
+#math-guide .guide-copy{margin:18px 0 0}
+#ai .ai-choice-row{display:grid;grid-template-columns:minmax(0,1fr) clamp(215px,28vw,270px);align-items:center;text-align:left}
+#ai .ai-choice-row .ai-choices{width:100%;max-width:none;display:grid;grid-template-columns:1fr 1fr}
+#ai .ai-choice-row .ai-choices button{min-width:0}
+#ai .ai-predict>div{width:min(43%,132px)}
+#ai .ai-predict .ai-disc{margin-inline:auto}
+#ai .ai-screen:has(.ai-predict) .ai-surface{padding:14px}
+#ai[data-page="conclusion"] .ai-row,#ai[data-page="finish"] .ai-row{column-gap:20px;justify-content:flex-start}
+#ai[data-page="conclusion"] .grade-total,#ai[data-page="finish"] .grade-total{margin-right:auto}
+#ai .ai-row button.ai-link{padding-inline:3px}
+#ai .ai-screen:has(.python-layout) .code-pad #reward-code,#ai .ai-screen:has(.python-layout) .code-pad .line-count{height:calc(7 * var(--lh) + 26px)}
+#ai .python-layout .score-preview{padding:10px 13px}
+#ai .python-layout .score-preview>div{padding-top:6px}
+#ai .python-layout .score-preview p{margin-top:7px}
+@media(min-width:751px) and (max-width:920px){
+ .stage.names-screen #ai .ai-grid.python-layout{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);display:grid}
+ #ai .python-layout .ai-box{padding:14px}
+ #ai .function-task code,#ai .python-layout .function-task p{font-size:15px}
+}
+@media(max-height:820px){
+ .stage.names-screen #ai .ai-screen>.ai-nav{padding-top:10px;margin-top:12px}
+ #ai .ai-screen:has(.python-layout) .ai-box{padding-block:12px}
+ #ai .ai-screen:has(.python-layout) .ai-lead{margin-bottom:10px}
+ #ai .ai-screen:has(.python-layout) .ai-side p{margin-top:7px}
+ #ai .ai-screen:has(.python-layout) .ai-row{margin-bottom:6px}
+ #ai .ai-screen:has(.python-layout) #ai-error:empty{display:none}
+}
+@media(max-height:690px){
+ #ai :is(.ai-screen,.ai-top),.stage.names-screen section:has(>#mathbar) {--room:12px}
+ #ai .ai-screen .ai-lead{font-size:16px;line-height:1.35;margin-bottom:12px}
+ #ai .ai-path,#mathbar .ai-path{margin-top:0}
+ #ai .ai-screen .ai-note{font-size:16px;line-height:1.32}
+ #ai .ai-screen .ai-note textarea{min-height:48px;height:53px}
+ #ai .ai-screen .ai-nav .ai-main,.stage.names-screen section:has(>#mathbar)>.lesson-actions .start{min-height:42px;padding-block:10px}
+ #ai .ai-screen :is(.concept-callout,.talk-prompt){font-size:15px;line-height:1.36;padding:8px 13px}
+ #ai .ai-screen .experiment thead th{padding-block:5px}
+ #ai .trial-top{font-size:15px}
+ #ai .decision-demo{margin-block:5px}
+ #ai .decision-line{margin-block:2px}
+ #ai .worked-visual{padding:12px}
+ #ai .ai-screen :is(.score-preview,.points-instructions p){font-size:15px}
+ #ai .ai-box .ai-palette{margin-bottom:7px}
+ #ai .ai-screen .ai-predict>div{width:min(43%,100px)}
+ #ai .ai-screen:has(.ai-predict) .ai-surface{padding:8px}
+}
+@media(max-width:750px){
+ #ai .trace-line .pick-place button{min-width:0;padding:2px}
+ #ai .ai-choice-row{grid-template-columns:minmax(0,1fr) 198px}
+ .stage.names-screen #ai .ai-screen>.ai-nav{flex-wrap:wrap}
+}
+
+.trial-assist{display:inline-flex;flex-wrap:wrap;justify-content:flex-end;column-gap:20px}
+#ai-dialog:has(.averages){width:min(650px,95vw)}
+#ai-dialog .mean-line{background:#f3f0fc;color:#48337d;padding:13px 18px;font-size:17px;border-radius:12px;line-height:1.55;margin:13px 0;font-variant-numeric:tabular-nums}
+#ai-dialog .mean-line strong{color:#36246c}
+#ai-dialog .mean-line b{display:block;color:#2d2642}
+#ai .score-preview{overflow-wrap:normal}
+#ai .live-trial .trial-assist{flex-shrink:0}
+@media (max-width:780px){
+ #ai .live-trial .trial-assist{flex-shrink:1;column-gap:12px}
+ #ai .live-trial .trial-assist button{min-height:27px;font-size:14px}
+}
+@media(max-height:700px){
+ #ai[data-page="results"] .now-goal,#ai[data-page="editor"]:has(.python-layout) .now-goal{display:none}
+ #ai[data-page="results"] .ai-note{margin-top:7px}
+ #ai[data-page="results"] .ai-screen .ai-lead{margin-bottom:8px}
+ #ai[data-page="results"] .live-trial{margin-top:6px;padding-block:2px}
+ #ai[data-page="results"] .action-strip span{height:25px}
+ #ai[data-page="results"] .trial-top .ai-link{min-height:26px}
+ #ai[data-page="results"] .trace-line{margin-block:3px}
+ #ai .ai-choice-row{padding-block:8px}
+ #ai .ai-screen:has(.python-layout) .code-pad #reward-code,#ai .ai-screen:has(.python-layout) .code-pad .line-count{height:calc(6 * var(--lh) + 22px);padding-block:9px}
+ #ai .python-layout .code-test{margin-top:5px}
+ #ai .python-layout .score-preview p{display:none}
+ #ai .python-layout .score-preview{margin-top:6px}
+ #ai .decision-demo .read-trace{margin-top:4px}
+ #ai .decision-line>div span{padding-block:1px}
+ #ai[data-page="conclusion"] .ai-row{column-gap:13px}
+ #ai[data-page="conclusion"] .ai-row>button{min-height:30px}
+ #ai[data-page="conclusion"] .lesson-hint{margin:4px 0}
+ #ai[data-page="conclusion"] .ai-screen .ai-lead{margin-bottom:7px}
+}
+@media(max-width:750px){
+ #ai .ai-grid.edit-grid{gap:12px}
+ #ai .ai-grid.edit-grid .ai-box{padding:10px 15px}
+ #ai .ai-grid.edit-grid .ai-side p{margin-block:7px;font-size:16px}
+ #ai .ai-grid.edit-grid .ai-side h3{margin-block:0}
+ #ai .ai-grid.edit-grid .function-task dl{margin:7px 0}
+ #ai .python-layout .code-test{margin-top:7px}
+ #ai .ai-screen:has(.python-layout) .code-pad #reward-code,#ai .ai-screen:has(.python-layout) .code-pad .line-count{height:calc(6 * var(--lh) + 22px)}
+}
+
+
+/* Op een laag of smal venster volgt de balk de inhoud en blijft Verder vrij. */
+@media(max-height:700px),(max-width:750px){
+ body.names-screen .stage.names-screen:has(>section:not([hidden])){margin-bottom:0}
+ body.names-screen #demo-nav,body.names-screen #online-status{position:relative;inset:auto;max-width:100%}
+ body.names-screen #online-status{margin:4px 10px 8px}
+}
 </style>
-<link rel="stylesheet" href="online.css"><script src="config.js"></script></head>
+<link rel="stylesheet" href="online.css?v=37"><script src="config.js?v=37"></script></head>
 <body>
 <div class="device-note"><div><b>Dobble</b><h1>Open de workshop op een groter scherm</h1><p>Gebruik een laptop, computer of tablet. Werk je al op een tablet? Draai het scherm of maak het venster breder.</p></div></div><main class="stage">
   <svg width="0" height="0" aria-hidden="true" style="position:absolute;overflow:hidden"><defs>
@@ -2266,15 +2530,15 @@ body .stage.names-screen>section:has(>#mathbar),body .stage.names-screen #ai{max
   <section class="lesson-screen" id="planning" hidden aria-labelledby="planning-title">
     <div class="plan-head"><h2 tabindex="-1" id="planning-title">Planning</h2><button type="button" class="ai-link" id="plan-help" aria-controls="rules-plan" aria-expanded="false">Spelregels</button></div><ol class="pin-rules" id="rules-plan" hidden aria-label="Spelregels"><li>Op elke kaart staan S verschillende symbolen.</li><li>Elke twee kaarten delen precies één symbool.</li><li>Geen symbool staat op alle kaarten.</li></ol>
     <div class="plan-shell">
-      <table class="plan-table" aria-label="Planning voor 50 minuten">
-        <thead><tr><th scope="col"><span class="plan-heading">Wiskunde <span class="plan-duration">20 min</span></span></th><th scope="col"><span class="plan-heading">Informatica <span class="plan-duration">20 min</span></span></th></tr></thead>
+      <table class="plan-table" aria-label="Planning van de workshop">
+        <thead><tr><th scope="col"><span class="plan-heading">Wiskunde <span class="plan-duration">± 30 min</span></span></th><th scope="col"><span class="plan-heading">Informatica <span class="plan-duration">± 20 min</span></span></th></tr></thead>
         <tbody>
-         <tr><td><span class="plan-label individual">Eerst zelf</span><p>Onderzoek hoeveel kaarten je kunt maken met drie symbolen per kaart.</p></td><td><span class="plan-label individual">Eerst zelf trainen en testen.</span><p>Kies beloningen en straffen. Onderzoek hoe je agent leert zoeken.</p></td></tr>
-         <tr><td><span class="plan-label together">Daarna samen</span><p>Bewijs waarom er ook bij <strong>S</strong> symbolen per kaart een bovengrens is.</p></td><td><span class="plan-label together">Daarna samen bespreken en spelen.</span><p>Bespreek wat er verandert bij drie en acht symbolen. Speel tegen jullie agent.</p></td></tr>
-        </tbody>
+         <tr><td><span class="plan-label individual">1 · Zelf</span><p>Sorteer kaarten met drie symbolen. Onderzoek hoeveel kaarten er in één spel passen.</p></td><td><span class="plan-label individual">3 · Zelf</span><p>Probeer controleren en gokken uit. Kies de punten, train je agent en vergelijk de resultaten.</p></td></tr>
+         <tr><td><span class="plan-label together">2 · Samen</span><p>Vergelijk jullie antwoorden. Bewijs op één scherm hoeveel kaarten er hoogstens zijn bij <b>S</b> symbolen per kaart.</p></td><td><span class="plan-label together">4 · Samen</span><p>Bespreek wat jullie agents hebben geleerd. Speel om de beurt tegen de agent van het groepsscherm.</p></td></tr>
+      </tbody>
       </table>
     </div>
-    <p class="plan-extra">We starten samen (3 min), bespreken het bewijs (3 min) en sluiten samen af (4 min).</p>
+    
     <div class="lesson-actions"><button class="start" id="planning-continue" type="button">Start met wiskunde<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button><button class="ai-link" id="planning-ai" type="button">Start met informatica</button><button class="back" id="planning-back" type="button">Terug</button></div>
   </section>
   <section class="lesson-screen" id="research" hidden aria-labelledby="research-title">
@@ -2286,21 +2550,11 @@ body .stage.names-screen>section:has(>#mathbar),body .stage.names-screen #ai{max
      <div class="challenge-result" id="challenge-result" role="status" aria-live="polite"></div>
      <button type="button" class="ai-link" id="pair-reset" hidden>Ander paar kiezen</button></div>
     </div>
-    <div class="lesson-actions"><button class="back" id="research-back" type="button">Terug</button><button class="start" id="research-continue" type="button">Naar het plan<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button></div>
+    <div class="lesson-actions"><button class="back" id="research-back" type="button">Terug</button><button class="start" id="research-continue" type="button">Kaarten sorteren<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button></div>
   </section>
 <section class="lesson-screen split-screen" id="personal" hidden aria-labelledby="personal-title">
-<h2 id="personal-title" tabindex="-1">Hoeveel kaarten passen in één spel?</h2>
-<div class="prep-grid">
- <ol class="prep-list">
-  <li><div><b>Sorteer de kaarten</b><p>Vergelijk elke kaart met dezelfde startkaart.</p></div></li>
-  <li><div><b>Zoek de grens</b><p>Wat gaat er mis als er een kaart te veel is?</p></div></li>
-  <li><div><b>Tel de kaarten</b><p>Neem de startkaart ook mee.</p></div></li>
- </ol>
- <aside class="paper-note"><h3>Eerst zelf</h3>
- <p>Met drie symbolen per kaart zie je snel welke symbolen nog kunnen. De spelregels blijven hetzelfde.</p>
- <p>Schrijf je antwoord op papier. Vul om de beurt één antwoord in en kijk je eigen werk na.</p></aside>
-</div>
-<div class="ai-nav"><button id="personal-back" class="ai-link">Terug</button><button id="personal-next" class="ai-main">Kaarten sorteren</button></div>
+<div id="math-solo-panel"></div>
+<div class="ai-nav"><button id="personal-back" class="ai-link">Terug</button><button id="personal-next" class="ai-main">Bekijk de tien kaarten →</button></div>
 </section>
   <section class="lesson-screen" id="step1b" hidden aria-labelledby="step1b-title">
     <h2 tabindex="-1" id="step1b-title">Sorteer de vier kaarten <small>1 van 2</small></h2>
@@ -2315,10 +2569,10 @@ body .stage.names-screen>section:has(>#mathbar),body .stage.names-screen #ai{max
         <div id="sort-how">
           <h3>Dit is de startkaart</h3>
           <p>De computer heeft één kaart gekozen. Die staat bovenaan.</p>
-          <ol><li>Kies een van de vier losse kaarten.</li><li>Zoek het symbool dat ook op de startkaart staat.</li><li>Sleep de kaart naar het vak met dat symbool. Je kunt ook eerst de kaart en dan het vak aanklikken.</li></ol>
+          <ol><li>Kies een van de vier losse kaarten.</li><li>Zoek het symbool dat ook op de startkaart staat.</li><li>Sleep de kaart naar de groep met dat symbool. Je kunt ook eerst op de kaart en dan op de groep klikken.</li></ol>
         </div>
         <form class="s1b-form" id="s1b-form" hidden>
-          <p class="after-sort"><b>Elk vak is een groep.</b> Alle kaarten in dat vak delen hetzelfde symbool met de startkaart.</p>
+          <p class="after-sort">Alle kaarten in één groep delen hetzelfde symbool met de startkaart. Dat is het <b>groepssymbool</b>.</p>
           <label for="s1b-answer">Waarom past elke andere kaart in precies één groep?</label>
           <textarea id="s1b-answer" required></textarea>
           <div class="s1b-actions"><button class="step1-secondary step1-hint" id="s1b-hint" type="button" aria-expanded="false" aria-controls="s1b-hint-text"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6m-5 4h4M8 15a6 6 0 1 1 8 0c-.7.6-1 1.3-1 2H9c0-.7-.3-1.4-1-2Z"/></svg><span>Geef een hint</span></button><button class="start" type="submit" id="s1b-submit" disabled>Nakijken</button></div>
@@ -2364,9 +2618,9 @@ body .stage.names-screen>section:has(>#mathbar),body .stage.names-screen #ai{max
     <div class="s2-layout">
       <div class="s2-left"><div class="s2-board" id="s2-board-1"></div></div>
       <div class="s2-right">
-<p>Je had één vak met twee kaarten. We noemen ze B en C. Hun andere symbolen zijn even afgedekt.</p>
-<p><b>Stel dat er nog een kaart A bij past.</b> Dan delen A, B en C hetzelfde symbool met de startkaart.</p>
-<p class="walk-note">We laten nu stap voor stap zien waar dit misgaat. Daarvoor gebruiken we een kaart buiten de groep.</p>
+<p>Bij het ordenen van de kaarten hadden we net een groep met twee kaarten. Deze noemen we <b>kaart B</b> en <b>kaart C</b>.</p><p>Het groepssymbool was <span class="s2-group-symbol"></span>. De andere symbolen zijn even afgedekt.</p>
+<p><b>Stel dat kaart A er als derde bij past.</b> Dan delen A, B en C hetzelfde symbool met de startkaart.</p>
+<p class="walk-note">We onderzoeken dit met een kaart uit een andere groep. Die kaart noemen we de <b>buitenstaander</b>.</p><button class="guide-button" type="button" id="show-pair" aria-pressed="false">Bekijk de oorspronkelijke kaarten B en C</button>
 </div>
     </div>
 
@@ -2411,7 +2665,7 @@ body .stage.names-screen>section:has(>#mathbar),body .stage.names-screen #ai{max
     <div class="s2-layout">
       <div class="s2-left"><div class="s2-board" id="s2-board-4"></div></div>
       <div class="s2-right">
-<p>Van de twee andere symbolen van de buitenstaander kiezen we er één voor B.</p><div class="key-row"><span class="s2-link1-name" aria-hidden="true"></span><span>Dit symbool krijgt kaart B.</span></div><p>Kaart B deelt nu één symbool met de startkaart en één met de buitenstaander.</p>
+<p>Het symbool dat de buitenstaander met de startkaart deelt, valt af. Bekijk welk van de twee andere symbolen ook op B staat.</p><div class="key-row"><span class="s2-link1-name" aria-hidden="true"></span><span>Dit symbool delen B en de buitenstaander.</span></div><p>C deelt het groepssymbool al met B. Kan C dit symbool er dan ook nog bij hebben?</p>
 </div>
     </div>
 
@@ -2443,9 +2697,9 @@ body .stage.names-screen>section:has(>#mathbar),body .stage.names-screen #ai{max
     <div class="s2-layout">
       <div class="s2-left"><div class="s2-board" id="s2-board-6"></div></div>
       <div class="s2-right">
-<p>Kaart A moet ook een symbool delen met de buitenstaander. Bekijk de drie mogelijkheden.</p>
-<div class="exclusions"><div class="key-row"><span class="s2-outsider-start-name" aria-hidden="true"></span><span>Dan deelt A twee symbolen met de startkaart.</span></div><div class="key-row"><span class="s2-link1-name" aria-hidden="true"></span><span>Dan deelt A twee symbolen met kaart B.</span></div><div class="key-row"><span class="s2-link2-name" aria-hidden="true"></span><span>Dan deelt A twee symbolen met kaart C.</span></div></div>
-<p class="walk-note"><b>Geen van de drie kan.</b> De derde kaart past dus niet in deze groep.</p>
+<p>Probeer elk symbool van de buitenstaander op kaart A. Met welke kaart deelt A dan twee symbolen?</p>
+<div class="exclusions" id="trial-symbols" role="group" aria-label="Probeer een symbool op kaart A"></div>
+<p class="walk-note" id="trial-explanation" aria-live="polite"></p>
 </div>
     </div>
 
@@ -2481,16 +2735,11 @@ body .stage.names-screen>section:has(>#mathbar),body .stage.names-screen #ai{max
 <div class="taskbox" id="count-proof" hidden><div class="edit-row"><h3>Bewijs voor S = 3</h3><button type="button" class="ai-link" id="edit-count-proof" onclick="editProof('total3')">Antwoord aanpassen</button></div><div class="answer-reminder" id="mine-count-proof"></div><ul><li>De startkaart heeft drie symbolen. Er zijn dus hoogstens drie groepen.</li><li>In elke groep passen hoogstens twee kaarten.</li><li>Samen zijn dat maximaal 3 × 2 = 6 kaarten.</li><li>De startkaart telt ook mee. Het zijn er dus hoogstens <b>7</b>.</li></ul><button id="show-seven" type="button" class="ai-link">Bekijk een geldig spel met 7 kaarten →</button></div>
 
 
-<div class="ai-nav"><button class="ai-link" id="count-back">Terug</button><button class="ai-main" id="count-next" disabled>Verder</button></div>
+<div class="ai-nav"><button class="ai-link" id="count-back">Terug</button><button class="ai-main" id="count-next" disabled>Naar het groepsbewijs</button></div>
 </section>
 <section class="lesson-screen split-screen" id="teamwork" hidden aria-labelledby="teamwork-title">
-<h2 id="teamwork-title" tabindex="-1">Werk vanaf nu samen</h2>
-<div class="taskbox team-work"><h3>Vergelijk jullie antwoorden</h3>
-<ol><li>Waarom past elke kaart in precies één groep?</li>
-<li>Waar zie je de grens van twee kaarten per groep in je bewijs?</li>
-<li>Wat zie je bij drie symbolen makkelijker? Wat blijft gelden voor elke S?</li></ol></div>
-<p id="team-change" class="work-note"></p>
-<div class="ai-nav"><button class="ai-link" id="team-back">Terug</button><button class="ai-main" id="team-next">Samen bewijzen</button></div>
+<div id="math-group-panel"></div>
+<div class="ai-nav"><button class="ai-link" id="team-back">Terug</button><button class="ai-main" id="team-next">Samen bewijzen →</button></div>
 </section><section class="lesson-screen s3-screen" id="step3-1" hidden aria-labelledby="step3-1-title">
  <h2 tabindex="-1" id="step3-1-title">Hoeveel groepen zijn er bij S symbolen? <small>1 van 3</small></h2>
 
@@ -2523,18 +2772,18 @@ body .stage.names-screen>section:has(>#mathbar),body .stage.names-screen #ai{max
   <div class="s3-lines"><p><label class="qty-line" for="s3-3-1"><span>Hoeveel groepen zijn er maximaal?</span><input class="s3-blank" id="s3-3-1" data-expected="s" type="text" spellcheck="false" required aria-describedby="s3-feedback-3" autocomplete="off" autocapitalize="off"></label></p><p><label class="qty-line" for="s3-3-2"><span>Hoeveel kaarten passen er maximaal in elke groep?</span><input class="s3-blank" id="s3-3-2" data-expected="sminus" type="text" spellcheck="false" required aria-describedby="s3-feedback-3" autocomplete="off" autocapitalize="off"></label></p><p><label class="qty-line" for="s3-3-3"><span>Hoeveel kaarten moet je buiten de groepen nog meetellen?</span><input class="s3-blank" id="s3-3-3" data-expected="one" type="text" spellcheck="false" required aria-describedby="s3-feedback-3" autocomplete="off" autocapitalize="off"></label></p><p><label class="qty-line" for="s3-3-4"><span>Wat is de bovengrens voor het totale aantal kaarten?</span><input class="s3-blank wide" id="s3-3-4" data-expected="total" type="text" spellcheck="false" required aria-describedby="s3-feedback-3" autocomplete="off" autocapitalize="off"></label></p></div>
   <div class="s3-submit-row"><button class="start" id="s3-submit-3" type="submit" disabled>Nakijken</button><span class="s3-feedback" id="s3-feedback-3" role="status" aria-live="polite"></span></div>
  </form>
- <div class="s3-panel s3-proof" id="s3-proof-3" hidden tabindex="-1" aria-label="Bewijs totaal aantal kaarten"><div class="edit-row"><h3>Bewijs totaal aantal kaarten</h3><button type="button" class="ai-link" id="edit-s3-proof-3" onclick="editProof('proof-2')">Antwoord aanpassen</button></div><div class="answer-reminder" id="mine-s3-proof-3"></div><ul><li>Er zijn maximaal <strong>S groepen</strong> en in iedere groep passen maximaal <strong>S − 1 kaarten</strong>.</li><li>Alle kaarten behalve de startkaart zitten in precies één groep. De startkaart tellen we daarom één keer apart mee.</li><li>Voor het totale aantal kaarten N geldt dus</li></ul><span class="s3-equation">N ≤ S(S − 1) + 1</span><div class="ai-row math-download"><b id="math-grade"></b><button type="button" id="mid-teacher" class="ai-link">Bespreek het bewijs · 3 min</button><button type="button" class="ai-link" onclick="marks.download()">Bewaar antwoorden en punten</button></div></div>
+ <div class="s3-panel s3-proof" id="s3-proof-3" hidden tabindex="-1" aria-label="Bewijs totaal aantal kaarten"><div class="edit-row"><h3>Bewijs totaal aantal kaarten</h3><button type="button" class="ai-link" id="edit-s3-proof-3" onclick="editProof('proof-2')">Antwoord aanpassen</button></div><div class="answer-reminder" id="mine-s3-proof-3"></div><ul><li>Er zijn maximaal <strong>S groepen</strong> en in iedere groep passen maximaal <strong>S − 1 kaarten</strong>.</li><li>Alle kaarten behalve de startkaart zitten in precies één groep. De startkaart tellen we daarom één keer apart mee.</li><li>Voor het totale aantal kaarten N geldt dus</li></ul><span class="s3-equation">N ≤ S(S − 1) + 1</span><div class="ai-row math-download"><b id="math-grade"></b><button type="button" id="mid-teacher" class="ai-link">Bespreek het bewijs</button><button type="button" class="ai-link" onclick="marks.download()">Bewaar antwoorden en punten</button></div></div>
 
  <div class="lesson-actions"><button class="back" id="step3-3-back" type="button">Terug</button><button class="start" type="button" disabled id="step3-3-continue">Naar informatica</button></div>
  </section>
 <section id="ai" hidden aria-labelledby="ai-title"></section>
 <header id="mathbar" hidden>
- <div class="ai-top"><span>Wiskunde</span><button type="button" id="math-clock"></button><button id="math-answers" class="ai-link" type="button" hidden>Antwoorden</button><button type="button" class="ai-link" id="math-return" hidden>Terug naar informatica</button><button type="button" class="ai-link" id="math-help" aria-expanded="false" aria-controls="rules-math">Spelregels</button></div>
+ <div class="ai-top"><span>Wiskunde</span><b class="work-mode" id="math-mode"></b><button type="button" id="math-clock"></button><button id="math-answers" class="ai-link" type="button" hidden>Antwoorden</button><button type="button" class="ai-link" id="math-return" hidden>Terug naar informatica</button><button type="button" class="ai-link" id="math-help" aria-expanded="false" aria-controls="rules-math">Spelregels</button></div>
  <ol class="ai-path" aria-label="Planning wiskunde">
- <li id="math-0"><button type="button" class="jump-stage" id="math-stage-0"><span>Vereenvoudigen</span> <small>3 min</small></button></li>
- <li id="math-1"><button type="button" class="jump-stage" id="math-stage-1"><span>Groeperen</span> <small>4 min</small></button></li>
- <li id="math-2"><button type="button" class="jump-stage" id="math-stage-2"><span>Onderzoeken</span> <small>7 min</small></button></li>
- <li id="math-3"><button type="button" class="jump-stage" id="math-stage-3"><span>Bewijzen</span> <small>6 min</small></button></li>
+ <li id="math-0"><button type="button" class="jump-stage" id="math-stage-0"><span>Vereenvoudigen</span></button></li>
+ <li id="math-1"><button type="button" class="jump-stage" id="math-stage-1"><span>Groeperen</span></button></li>
+ <li id="math-2"><button type="button" class="jump-stage" id="math-stage-2"><span>Onderzoeken</span></button></li>
+ <li id="math-3"><button type="button" class="jump-stage" id="math-stage-3"><span>Bewijzen</span></button></li>
  </ol>
  <div class="now-goal"><span class="goal-label">Leerdoel</span><span id="math-focus"></span></div><ol class="pin-rules" id="rules-math" hidden aria-label="Spelregels"><li>Op elke kaart staan S verschillende symbolen.</li><li>Elke twee kaarten delen precies één symbool.</li><li>Geen symbool staat op alle kaarten.</li></ol>
 </header>
@@ -2548,7 +2797,7 @@ body .stage.names-screen>section:has(>#mathbar),body .stage.names-screen #ai{max
 </dialog>
 <dialog id="teacher" class="rules-dialog" aria-labelledby="teacher-title">
  <div class="teach-top"><h2 id="teacher-title">Docentdashboard</h2><button class="ai-link" id="teacher-close" type="button">Sluiten</button></div>
- <div class="teach-toggle"><button type="button" id="teach-m" aria-pressed="true">Wiskunde · 3 min</button><button type="button" id="teach-i" aria-pressed="false">Informatica · 4 min</button></div>
+ <div class="teach-toggle"><button type="button" id="teach-m" aria-pressed="true">Wiskunde</button><button type="button" id="teach-i" aria-pressed="false">Informatica</button></div>
  <div id="teach-prompt"></div>
  <div class="teach-top"><h3>Voortgang per groepje</h3><button class="ai-link" type="button" id="import-work">Open bestanden</button><input id="read-work" type="file" accept=".txt,text/plain" hidden multiple></div>
  <p>Je ziet de zelfbeoordeling op dit apparaat. Open opgeslagen antwoorden van andere groepjes om ze te vergelijken. Er is geen live verbinding.</p>
@@ -2605,6 +2854,7 @@ function show(screen) {
   rulesOpen.hidden=screen!==dobbleGame;
   document.body.classList.toggle('names-screen',screen !== welcome);
   stage.classList.toggle('names-screen',screen !== welcome);
+  document.dispatchEvent(new CustomEvent('dobble:screen',{detail:screen.id}));return true;
 }
 function displayName(i){
  const name=students[i]?.trim()||'';
@@ -2646,10 +2896,9 @@ pythonForm.addEventListener('submit',event=>{
 document.getElementById('informatics-back').addEventListener('click',()=>{show(next);document.getElementById('next-title').focus();});
 document.getElementById('python-back').addEventListener('click',()=>{if(aiDirect){aiDirect=false;show(welcome);bGet('only-ai').focus();return;}show(informatics);document.getElementById('informatics-title').focus();});
 document.getElementById('conditions-continue').addEventListener('click',()=>{show(planning);document.getElementById('planning-title').focus();});
-document.getElementById('planning-continue').addEventListener('click',()=>{show(research);document.getElementById('research-title').focus();});
-s2BindNav('research-continue','personal');s2BindNav('personal-next','step1b');s2BindNav('personal-back','research');
-document.getElementById('research-back').addEventListener('click',()=>{show(planning);document.getElementById('planning-title').focus();});
-s2BindNav('s1b-back','personal');
+document.getElementById('planning-continue').addEventListener('click',()=>{show(bGet('personal'));bGet('personal-title').focus();});
+s2BindNav('personal-back','planning');s2BindNav('personal-next','research');
+s2BindNav('research-back','personal');s2BindNav('research-continue','step1b');s2BindNav('s1b-back','research');
 document.getElementById('planning-back').addEventListener('click',()=>{show(workshop);document.getElementById('workshop-title').focus();});
 document.getElementById('conditions-back').addEventListener('click',()=>{
  if(!knowsDobble&&matched===rounds){show(dobbleGame);gameContinue.focus();return}
@@ -2704,15 +2953,20 @@ function progressiveHints(button, panel, hints, section){
   if(count<hints.length){
    const row=document.createElement('p');row.className='hint-item';
    const number=document.createElement('strong');number.textContent='Hint '+(count+1)+'. ';
-   row.append(number,document.createTextNode(hints[count++]));panel.replaceChildren(row);
+   row.append(number,document.createTextNode(hints[count++]));
+   panel.replaceChildren(row);
+   const mini=document.createElement('div');mini.className='mini-map';
+   const ex=section===step1a?step1Base:bCards[0].symbols;
+   mini.innerHTML=ex.map(id=>`<span class="${step1Base.includes(id)?'shared-mark':''}" role="img" aria-label="${s2Name(id)}">${s2Glyph(id)}</span>`).join('')+'<b>→</b>'+(section===step1a?'Eén groep per symbool':'Wat staat ook op de startkaart?');
+   panel.append(mini);
   }
   panel.hidden=false;sync();
  });
  return {close,reset};
 }
 const hintsA=progressiveHints(step1Hint,step1HintText,[
- 'Kijk alleen naar de startkaart. Wat stond er boven elk vak?',
- 'Wijs elk symbool op de startkaart één keer aan. Hoeveel vakken heb je dan nodig?'
+ 'Kijk naar het symbool boven een groep. Waar staat dat symbool ook?',
+ 'Wijs elk symbool op de startkaart één keer aan. Hoeveel verschillende groepen levert dat op?'
 ],step1a);
 function toggleStep1Hint(open){if(!open)hintsA.close();}
 function setStep1Scenario(){
@@ -2818,9 +3072,9 @@ const bBank=bGet('s1b-bank'),bGroups=bGet('s1b-groups'),bStatus=bGet('s1b-status
 let bCards=[],bSelected=null,bZones=[];
 function bDraw(host,ids){host.replaceChildren();host.setAttribute('aria-label',(host.tagName==='BUTTON'?'Kaart met ':'Startkaart met ')+ids.map(i=>glyphs[i][1]).join(', '));ids.forEach((id,i)=>{const span=document.createElement('span');span.className='s1b-icon';span.textContent=glyphs[id][0];span.setAttribute('aria-hidden','true');span.style.setProperty('--x',[50,28,72][i]+'%');span.style.setProperty('--y',[25,66,66][i]+'%');span.style.setProperty('--r',[-9,12,-14][i]+'deg');host.append(span);});}
 const hintsB=progressiveHints(bHint,bHintText,[
- 'Welke spelregel zorgt ervoor dat elke andere kaart in minstens één vak past?',
- 'Stel dat een kaart in twee vakken past. Hoeveel symbolen zou die dan met de startkaart delen?',
- 'Regel 2 zegt precies één. Waarom sluit dat zowel nul als twee vakken uit?'
+ 'Welke spelregel zorgt ervoor dat elke andere kaart in minstens één groep past?',
+ 'Stel dat een kaart in twee groepen past. Hoeveel symbolen zou die dan met de startkaart delen?',
+ 'Regel 2 zegt precies één. Waarom sluit dat zowel nul als twee groepen uit?'
 ],step1b);
 function bToggleHint(open){if(!open)hintsB.close();}
 function bUpdate(){
@@ -2837,13 +3091,13 @@ function bSelect(card){
   bBank.append(card.node);bResult.hidden=true;bGet('s1b-continue').disabled=true;bUpdate();
   bSelected=null;bZones.forEach(z=>z.zone.dataset.active='false');
   bCards.forEach(c=>c.node.setAttribute('aria-pressed','false'));
-  bStatus.textContent='Kies opnieuw een kaart en een vak.';card.node.focus();return
+  bStatus.textContent='Kies opnieuw een kaart en een groep.';card.node.focus();return
  }
- bSelected=bSelected===card?null:card;bCards.forEach(c=>c.node.setAttribute('aria-pressed',String(c===bSelected)));bZones.forEach(z=>z.zone.dataset.active=String(!!bSelected));bStatus.textContent=bSelected?'Kies het vak met hetzelfde symbool.':'Kies een losse kaart.';}
+ bSelected=bSelected===card?null:card;bCards.forEach(c=>c.node.setAttribute('aria-pressed',String(c===bSelected)));bZones.forEach(z=>z.zone.dataset.active=String(!!bSelected));bStatus.textContent=bSelected?'Kies de groep met hetzelfde symbool.':'Kies een losse kaart.';}
 function bPlace(group,card=bSelected){if(!card){bStatus.textContent=bCards.every(c=>c.placed)?'Klik op een kaart om die terug te zetten.':'Kies eerst een losse kaart.';return}
  if(card.placed)return;if(card.group!==group){bStatus.textContent='Kijk nog eens. Welk symbool staat ook op de startkaart?';return;}const focusWas=step1b.contains(document.activeElement);card.placed=true;card.node.draggable=false;card.node.setAttribute('aria-pressed','false');card.node.tabIndex=0;card.node.style.cursor='pointer';card.node.title='Klik om deze kaart terug te leggen';bZones[group].placed.append(card.node);bSelected=null;bZones.forEach(z=>z.zone.dataset.active='false');bCards.forEach(c=>c.node.setAttribute('aria-pressed','false'));const remaining=bCards.filter(c=>!c.placed);bStatus.textContent=remaining.length?(4-remaining.length)+' van 4 kaarten ingedeeld.':'Alle vier goed. Klik op een kaart om die terug te zetten.';bUpdate();if(focusWas)(remaining[0]?.node||bAnswer).focus({preventScroll:true});}
 function resetS1b(){const [a,b,c]=step1Base;const [d,e,f,g]=shuffle(glyphs.map((_,i)=>i).filter(i=>!step1Base.includes(i))).slice(0,4);const pairs=[[[a,d,e],[a,f,g]],[[b,d,f],[b,e,g]],[[c,d,g],[c,e,f]]];const double=Math.floor(Math.random()*3);bSelected=null;bCards=[];bZones=[];bBank.replaceChildren();bGroups.replaceChildren();bAnswer.value='';bResult.hidden=true;bGet('s1b-continue').disabled=true;hintsB.reset();step1b.querySelectorAll('details').forEach(x=>x.open=false);bStatus.textContent='Kies een losse kaart.';bDraw(bGet('s1b-start'),step1Base);
- step1Base.forEach((id,i)=>{const zone=document.createElement('div');zone.className='s1b-zone';const button=document.createElement('button');button.type='button';button.className='s1b-group-button';button.setAttribute('aria-label','Vak met '+glyphs[id][1]);const icon=document.createElement('span');icon.textContent=glyphs[id][0];icon.setAttribute('aria-hidden','true');button.append(icon,document.createTextNode(glyphs[id][1]));button.addEventListener('click',()=>bPlace(i));const placed=document.createElement('div');placed.className='s1b-placed';zone.append(button,placed);
+ step1Base.forEach((id,i)=>{const zone=document.createElement('div');zone.className='s1b-zone';const button=document.createElement('button');button.type='button';button.className='s1b-group-button';button.setAttribute('aria-label','Groep met '+glyphs[id][1]);const icon=document.createElement('span');icon.textContent=glyphs[id][0];icon.setAttribute('aria-hidden','true');button.append(icon,document.createTextNode(glyphs[id][1]));button.addEventListener('click',()=>bPlace(i));const placed=document.createElement('div');placed.className='s1b-placed';zone.append(button,placed);
  zone.addEventListener('click',ev=>{
    if(ev.target===zone||ev.target===placed)bPlace(i)
  });
@@ -2867,7 +3121,7 @@ function s2SetText(selector,value){
 }
 function s2CreateCard(symbols, label, cls=''){
   const fig=document.createElement('figure');
-  fig.className='s2-card-figure';
+  fig.className='s2-card-figure';fig.dataset.card=label;
   const disc=document.createElement('div');
   disc.className='s2-disc'+(cls?' '+cls:'');
   disc.setAttribute("role","img");disc.setAttribute("aria-label",label+": "+symbols.map(id=>id==="?"?"onbekend symbool":s2Name(id)).join(", "));
@@ -2876,14 +3130,14 @@ function s2CreateCard(symbols, label, cls=''){
     if(symbol==='?'){
       const q=document.createElement('span');q.className='s2-qmark';q.textContent='?';q.style.position='absolute';q.style.left=positions[i][0]+'%';q.style.top=positions[i][1]+'%';q.style.transform='translate(-50%,-50%)';disc.appendChild(q);
     } else {
-      const span=document.createElement('span');span.className='s2-glyph';span.textContent=s2Glyph(symbol);span.setAttribute('aria-hidden','true');span.style.setProperty('--x',positions[i][0]+'%');span.style.setProperty('--y',positions[i][1]+'%');span.style.setProperty('--r',positions[i][2]+'deg');disc.appendChild(span);
+      const span=document.createElement('span');span.className='s2-glyph';span.dataset.symbol=symbol;span.textContent=s2Glyph(symbol);span.setAttribute('aria-hidden','true');span.style.setProperty('--x',positions[i][0]+'%');span.style.setProperty('--y',positions[i][1]+'%');span.style.setProperty('--r',positions[i][2]+'deg');disc.appendChild(span);
     }
   });
   const cap=document.createElement('figcaption');cap.textContent=label;
   fig.append(disc, cap);
   return fig;
 }
-function s2GroupBox({showOutsider=false, revealB=false, revealC=false, highlightB=false, highlightC=false, highlightOutsider=false, warningA=false}){
+function s2GroupBox({showOutsider=false, revealB=false, revealC=false, highlightB=false, highlightC=false, highlightOutsider=false, warningA=false, unmask=false, trial=null}){
   const wrap=document.createDocumentFragment();
   const top=document.createElement('div');top.className='s2-toprow';
   top.appendChild(s2CreateCard([step1Base[0],step1Base[1],step1Base[2]], 'Startkaart'));
@@ -2896,11 +3150,16 @@ function s2GroupBox({showOutsider=false, revealB=false, revealC=false, highlight
   const title=document.createElement('div');title.className='s2-group-title';title.textContent='Groep met '+s2Glyph(step2State.group);title.setAttribute('aria-label','Groep met '+s2Name(step2State.group));
   box.appendChild(title);
   const row=document.createElement('div');row.className='s2-group-row';
-  row.appendChild(s2CreateCard([step2State.group,'?','?'],'Kaart A', warningA?'is-warning':''));
-  row.appendChild(s2CreateCard([step2State.group, revealB ? step2State.link1 : '?', '?'],'Kaart B', highlightB?'is-success':''));
-  row.appendChild(s2CreateCard([step2State.group, revealC ? step2State.link2 : '?', '?'],'Kaart C', highlightC?'is-success':''));
+  const pair=bCards.filter(c=>step1Base[c.group]===step2State.group);
+  const known=(i,revealed,link)=>unmask?pair[i].symbols:[step2State.group,revealed?link:'?','?'];
+  row.appendChild(s2CreateCard(known(0,revealB,step2State.link1),'Kaart B',highlightB?'is-success':''));
+  row.appendChild(s2CreateCard(known(1,revealC,step2State.link2),'Kaart C',highlightC?'is-success':''));
+  const added=s2CreateCard([step2State.group,trial??'?','?'],'Kaart A',warningA?'is-warning':'');
+  added.classList.add('hypothesis');added.querySelector('figcaption').textContent='Kaart A?';
+  row.appendChild(added);
   box.appendChild(row);
   wrap.appendChild(box);
+  for(const node of wrap.querySelectorAll('[data-symbol="'+step2State.group+'"]'))node.classList.add('group-glyph');
   return wrap;
 }
 function renderStep2Boards(){
@@ -2941,10 +3200,11 @@ function resetStep2(){
      s25Answer.value=s2Glyph(id);s25Answer.dispatchEvent(new Event('input',{bubbles:true}))};
     options.append(button);
   });
+  s2SetText('.s2-group-symbol',s2Glyph(step2State.group));
   s2SetText('.s2-outsider-start-name', s2Glyph(step2State.outsiderStart));
   s2SetText('.s2-link1-name', s2Glyph(step2State.link1));
   s2SetText('.s2-link2-name', s2Glyph(step2State.link2));
-  renderStep2Boards();
+  renderStep2Boards();initMathHints();
   document.getElementById('step2-3-answer').value='';
   document.getElementById('step2-3-submit').disabled=true;
   document.getElementById('step2-3-result').hidden=true;
@@ -2958,7 +3218,7 @@ function resetStep2(){
   step2Screens.forEach(screen=>screen.querySelectorAll('details').forEach(d=>d.open=false));
   resetS27();
 }
-function s2BindNav(idFrom,idTo,focusId){document.getElementById(idFrom).addEventListener('click',()=>{show(document.getElementById(idTo));document.getElementById(focusId|| (idTo+'-title')).focus();});}
+function s2BindNav(idFrom,idTo,focusId){document.getElementById(idFrom).addEventListener('click',()=>{if(show(document.getElementById(idTo)))document.getElementById(focusId|| (idTo+'-title'))?.focus();});}
 s2BindNav('step2-1-back','step1a');
 s2BindNav('step2-1-continue','step2-2');
 s2BindNav('step2-2-back','step2-1');
@@ -3043,13 +3303,13 @@ const sign=n=>n>0?'+'+n:String(n).replace('-','−');
 const num=n=>n.toLocaleString('nl-NL',{maximumFractionDigits:2});
 const btn=(id,label,style='main')=>`<button type="button" id="${id}" class="ai-${style}">${label}${style==='main'?arrow:''}</button>`;
 const listen=(id,fn)=>$(id).onclick=fn;
-let previous, step=1, mode, run=null, last=null, values=['','',''], notes={}, question=true, page='', duel=null, countdown=null, generation=0;
+let previous, step=1, mode, run=null, last=null, values=['','',''], notes={}, page='', duel=null, countdown=null, generation=0;
 let remaining=1200000, runningSince=null;
 function timeLeft(){return Math.max(0,remaining-(runningSince===null?0:Date.now()-runningSince))}
 function tick(){
  const clock=$('ai-clock');if(!clock)return;
  const t=Math.ceil(timeLeft()/1000);
- clock.textContent=t?((runningSince===null?'▶ ':'Ⅱ ')+String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0')):'Tijd om af te ronden';
+ clock.textContent=t?((runningSince===null?'▶ ':'II ')+String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0')):'Tijd om af te ronden';
  clock.title=clock.ariaLabel=t?(runningSince===null?'Hervat de lesklok':'Pauzeer de lesklok'):'20 minuten voorbij. Je kunt verder werken.';
  clock.disabled=!t;
 }
@@ -3057,33 +3317,43 @@ function pause(){remaining=timeLeft();runningSince=null;tick()}
 function resume(){if(runningSince===null)runningSince=Date.now();tick()}
 function stopRound(){clearTimeout(countdown);generation++}
 function enter(origin){
- goBack.hidden=true;previous=origin;mode=canProgramPython?'python':'blocks';show(root);
- if(!page)question=true;
+ if(!show(root))return;
+ goBack.hidden=true;previous=origin;mode=mode||(canProgramPython?'python':'blocks');
  resume();intro();
 }
 function leave(){
- if(modal.open)modal.close();pause();stopRound();show(previous);
- previous.querySelector('h2').focus();
+ if(modal.open)modal.close();
+ if(window.workshopSync){
+  // Iedereen kan het gezamenlijke bewijs teruglezen, ook wie het niet intypte.
+  marks.browse(true);return;
+ }
+ pause();stopRound();show(previous);previous.querySelector('h2')?.focus();
 }
 function reset(){
- goBack.hidden=true;marks.clear();root.replaceChildren();modal.replaceChildren();stopRound();page='';run=last=duel=null;notes={};values=['','',''];question=true;remaining=1200000;runningSince=null;
+ goBack.hidden=true;marks.clear();root.replaceChildren();modal.replaceChildren();stopRound();
+ page='';mode=null;run=last=duel=null;notes={};values=['','',''];remaining=1200000;runningSince=null;
 }
-const stages=['Ontdekken','Programmeren','Theorie','Duel'];
-const budgets=['5 min','7 min','5 min','3 min'];
+const stages=['Oefenen','Trainen en testen','3 en 8 vergelijken','Samen spelen'];
 function header(n,title,lead,body,back,nextLabel,forward){
  step=n;stopRound();
- root.innerHTML=`<div class="ai-top"><span>Informatica</span><button type="button" id="ai-clock"></button><button id="ai-answers" class="ai-link" type="button" hidden>Antwoorden</button><button class="ai-link" id="ai-rules-toggle" aria-expanded="false" aria-controls="rules-info">Spelregels</button><button class="ai-link" id="ai-help">Uitleg</button></div>
- <ol class="ai-path" aria-label="Lesplanning">${stages.map((s,i)=>`<li ${n===i+1?'aria-current="step"':''} class="${i+1<=n?'passed':''}"><button type="button" class="jump-stage" id="ai-stage-${i}"><span>${s}</span> <small>${budgets[i]}</small></button></li>`).join('')}</ol>
- <div class="now-goal" id="ai-goal"><span class="goal-label">Leerdoel</span><span id="ai-focus"></span></div><ol class="pin-rules" id="rules-info" hidden aria-label="Spelregels"><li>Op elke kaart staan S verschillende symbolen.</li><li>Elke twee kaarten delen precies één symbool.</li><li>Geen symbool staat op alle kaarten.</li></ol><div class="ai-screen"><h2 tabindex="-1" id="ai-title">${title}</h2><p class="ai-lead">${lead}</p>
- ${body}<div class="ai-nav">${back?btn('ai-back','Terug','link'):''}${nextLabel?btn('ai-next',nextLabel):''}</div></div>`;
+ const shared=['team','conclusion','arena','finish'].includes(page);
+ const transition=page==='intro'||page==='team';
+ root.dataset.page=page;
+ root.innerHTML=`<div class="ai-top"><span>Informatica</span><b class="work-mode">${workMode(shared)}</b><button type="button" id="ai-clock"></button><button id="ai-answers" class="ai-link" type="button" hidden>Antwoorden</button><button class="ai-link" id="ai-rules-toggle" aria-expanded="false" aria-controls="rules-info">Spelregels</button><button class="ai-link" id="ai-help">Uitleg teruglezen</button></div>
+ <ol class="ai-path" aria-label="Lesplanning">${stages.map((s,i)=>`<li ${n===i+1?'aria-current="step"':''} class="${i+1<=n?'passed':''}"><button type="button" class="jump-stage" id="ai-stage-${i}"><span>${s}</span></button></li>`).join('')}</ol>
+ <div class="now-goal" id="ai-goal" ${transition||shared?'hidden':''}><span class="goal-label">Leerdoel</span><span id="ai-focus"></span></div><ol class="pin-rules" id="rules-info" hidden aria-label="Spelregels"><li>Op elke kaart staan S verschillende symbolen.</li><li>Elke twee kaarten delen precies één symbool.</li><li>Geen symbool staat op alle kaarten.</li></ol><div class="ai-screen"><h2 tabindex="-1" id="ai-title">${title}</h2>${lead?`<p class="ai-lead">${lead}</p>`:''}
+ ${body}<div class="ai-nav">${back?btn('ai-back',page==='intro'&&window.workshopSync?'Bewijs teruglezen':'Terug','link'):''}${nextLabel?btn('ai-next',nextLabel):''}</div></div>`;
  stages.forEach((_,i)=>{
   const jump=$('ai-stage-'+i);
   jump.disabled=i+1>=n||!nextLabel;
-  jump.onclick=()=>{if(!jump.disabled)[discover,editor,predict][i]()};
+  jump.onclick=()=>{if(!jump.disabled)[intro,editor,predict][i]()};
  });
- marks.syncButtons();listen('ai-answers',()=>marks.browse());tick();listen('ai-clock',()=>runningSince===null?resume():pause());listen('ai-help',()=>demo(0,false));
- const focus=$('ai-focus');
- focus.textContent=n<3?'Je kiest beloningen en legt met testresultaten uit wat de agent leert.':'Je verklaart wat er bij dezelfde beloningen verandert als er meer symbolen zijn.';
+ marks.syncButtons();listen('ai-answers',()=>marks.browse());tick();listen('ai-clock',()=>runningSince===null?resume():pause());listen('ai-help',()=>guide(0));
+ $('ai-focus').textContent=[
+  'Je onderscheidt de spelregels van wat de agent leert door te oefenen.',
+  'Je onderzoekt hoe de punten per controle het zoekgedrag beïnvloeden.',
+  'Je onderzoekt wat er verandert als dezelfde agent met minder symbolen speelt.'
+ ][n-1]||'';
  syncRules();
  if(back)listen('ai-back',back);if(forward)listen('ai-next',forward);
  const writing={results:'effect',predict:'predict',theory:'theory'}[page];
@@ -3093,20 +3363,21 @@ function header(n,title,lead,body,back,nextLabel,forward){
   input.required=true;input.addEventListener('input',check);check();
  }
  window.scrollTo(0,0);$('ai-title').focus({preventScroll:true});
+ document.dispatchEvent(new CustomEvent('dobble:screen',{detail:'ai'}));
 }
 setInterval(tick,500);
 function popup(html){
  modal.innerHTML=html;if(!modal.open)modal.showModal();modal.scrollTop=0;$('ai-question').focus({preventScroll:true});
 }
-modal.addEventListener('cancel',e=>{e.preventDefault();if(question)leave();else modal.close()});
 function intro(){
  page='intro';
- header(1,'Hoe leert een Dobble-agent?','Een agent is een programma dat leert van de punten die het krijgt.',
- `<div class="ai-wait">${bot(94)}</div>`,leave,'Beginnen',discover);
- if(!question){discover();return}
- popup(`<div class="ai-center">${bot(80)}<h2 tabindex="-1" id="ai-question">Zijn jullie bekend met reinforcement learning?</h2>
- <div class="ai-choices">${btn('ai-yes','Ja','second')}${btn('ai-no','Nee','second')}</div>${btn('ai-cancel','Terug','link')}</div>`);
- listen('ai-cancel',leave);listen('ai-yes',()=>{question=false;modal.close();discover()});listen('ai-no',()=>{question=false;demo(0,true)});
+ header(1,'Informatica doe je eerst zelf','',
+  phasePanel('',false,'','Hoe leer je een computer slim zoeken naar het gedeelde symbool?',
+   ['Speel zelf een paar rondes. Ontdek het verschil tussen <b>controleren</b> en <b>gokken</b>.',
+    'Kies de punten. De <b>agent</b> is een programma dat leert welke keuze gemiddeld de meeste punten oplevert.',
+    'Vergelijk twee agents. Kijk daarna wat jouw agent doet bij drie en acht symbolen.'],
+   soloNote('Kijk je eigen antwoorden na. Daarna bespreken jullie de resultaten op één scherm.')),
+  leave,'Bekijk een voorbeeld',example);
 }
 function disc(arr,active=-1,state='',click=false){
  const coords=arr.length===3?[[50,24],[27,64],[73,64]]:[[50,50],...Array.from({length:7},(_,i)=>[50+33*Math.sin(i*Math.PI*2/7),50-33*Math.cos(i*Math.PI*2/7)])];
@@ -3117,27 +3388,78 @@ const practiceRewards=[5,-2,-1];
 function concealed(){
  return '<div class="ai-disc masked-card" role="img" aria-label="Verborgen kaart"></div>';
 }
-function demo(i,first){
- const scenes=[
-  ['De agent kiest',
-   concealed()+disc([1,0,4],1,'ring'),
-   'Staat de appel ook op de verborgen kaart?',
-   'Een agent is een programma dat keuzes maakt. Het spel kiest een symbool. De agent weet alleen hoeveel mogelijkheden er zijn. Hij kan controleren of gokken.'],
-  ['De keuze levert punten op',
-   '<div class="two-results"><div>'+disc([5,1,3],1,'hit')+'<b>Gok goed <strong>+5</strong></b></div><div>'+disc([5,0,3])+'<b>Gok fout <strong>−2</strong></b></div></div>',
-   'De agent gokt op de appel. Wat kan er gebeuren?',
-   'Na een gok stopt de ronde. De agent kan ook voor 1 punt controleren. Staat de appel ook links, dan krijgt hij 5 punten. Anders zoekt hij verder.'],
-  ['De agent leert van de scores',
-   '<div class="last-one">'+bot(75)+'<div><b>Nog één mogelijkheid</b><div>Gokken <strong>+5</strong></div><div>Controleren <strong>+5 − 1 = +4</strong></div></div></div>',
-   'Bij de laatste mogelijkheid is de gok zeker goed.',
-   'Tijdens het oefenen probeert de agent beide keuzes uit. Hij leert voor elk aantal mogelijkheden welke keuze gemiddeld de meeste punten oplevert over de hele ronde. Dit heet <b>reinforcement learning</b>.']
- ][i];
- popup(`<div class="rl-demo"><div class="ai-eyebrow">Reinforcement learning · ${i+1} van 3</div><h2 tabindex="-1" id="ai-question">${scenes[0]}</h2><div class="ai-art">${scenes[1]}</div><div class="demo-body"><h3>${scenes[2]}</h3><p>${scenes[3]}</p></div><div class="ai-nav">${btn('ai-prev',i||first?'Terug':'Sluiten','link')}${btn('ai-more',i===2?(first?'Aan de slag':'Sluiten'):'Verder')}</div></div>`);
- listen('ai-prev',()=>{if(i)demo(i-1,first);else if(first){question=true;intro()}else modal.close()});
- listen('ai-more',()=>{if(i<2)demo(i+1,first);else{modal.close();if(first)discover()}});
- modal.onclose=()=>{modal.onclose=null;if(first&&!question&&!root.hidden&&root.querySelector('.ai-wait'))discover()};
+// Eén concreet kaartpaar, op drie manieren gespeeld. De gewone beloningsfunctie telt de punten.
+function workedPair(){
+ return `<div class="worked-pair">
+   <div class="worked-visual">
+    <div class="ai-art">${disc([5,0,3],0,'hit')}${disc([1,0,4],0,'hit')}</div>
+    <div class="symbol-order"><span>1 · 🍎</span><span>2 · ⭐</span><span>3 · ⚡</span></div>
+    <p>Wij zien beide kaarten. De agent ziet alleen hoeveel mogelijkheden er nog zijn.</p>
+   </div>
+   <div class="worked-actions">
+    <div class="example-tabs" role="group" aria-label="Kies een aanpak">
+     <button type="button" data-route="cc">2× controleren</button>
+     <button type="button" data-route="g">Meteen gokken</button>
+     <button type="button" data-route="cg">Controle, dan gok</button>
+    </div>
+    <div class="worked-output" aria-live="polite"></div>
+   </div>
+  </div>`;
 }
-
+function bindWorked(host,route='cc'){
+ const tabs=[...host.querySelectorAll('button[data-route]')];
+ const draw=choice=>{
+  const checkFirst=choice!=='g',checkSecond=choice==='cc';
+  const first=reward(practiceRewards,checkFirst,false),second=reward(practiceRewards,checkSecond,true);
+  for(const tab of tabs)tab.setAttribute('aria-pressed',String(tab.dataset.route===choice));
+  const firstLine=checkFirst?'Controleer de appel. Hij valt af. Je zoekt verder.':'Gok op de appel. Fout gegokt, dus de ronde stopt direct.';
+  const secondLine=checkSecond?'Controleer de ster. Raak! Je betaalt ook deze controle.':'Gok op de ster. Goed gegokt! Deze gok kost geen controlepunt.';
+  host.querySelector('.worked-output').innerHTML=`<div class="calc-row"><span aria-hidden="true">🍎</span><div>${firstLine}</div><b>${sign(first)}</b></div>
+    ${checkFirst?`<div class="calc-row"><span aria-hidden="true">⭐</span><div>${secondLine}</div><b>${checkSecond?'−1 + 5 = ':''}${sign(second)}</b></div>`:''}
+    <div class="calc-total">${checkFirst?'Totaal &nbsp; −1 + '+second+' = ':'Totaal &nbsp; '}${pointsText(first+(checkFirst?second:0))}</div>
+    <p>${checkFirst?'De eerste controle kost alleen 1 punt. De straf van 2 punten geldt uitsluitend bij een foute gok.':'Na een foute gok krijg je geen tweede poging. Je controleert dus ook geen symbool meer.'}</p>`;
+ };
+ for(const tab of tabs)tab.onclick=()=>draw(tab.dataset.route);draw(route);
+}
+function example(){
+ page='example';
+ header(1,'Wanneer stopt de ronde?',
+  'De ster staat op plek 2 in de zoekvolgorde. Kies rechts een aanpak en vergelijk de punten.',
+  workedPair()+`<p class="concept-callout"><b>Goed antwoord +5</b> · <b>Foute gok −2</b> · <b>Elke controle −1</b>. Na een gok stopt de ronde altijd. Na een controle zoek je alleen verder als het symbool afvalt.</p>`,
+  intro,'Probeer het zelf',discover);
+ bindWorked(root);
+}
+function guide(i=0){
+ const chapters=[
+  ['De opdracht','Hoe leert de agent zoeken?',
+   `<div class="mini-bot">${bot(68)}<p>Een agent is een programma dat leert van punten. Hij zoekt het enige symbool dat twee kaarten delen. Hij ziet de verborgen kaart niet.</p></div>
+    <ol><li>Het spel zet de symbolen van de zichtbare kaart in willekeurige volgorde. Bij elke stap is één symbool aan de beurt.</li>
+    <li><b>Controleren</b> kost in de oefening 1 punt. Bij een treffer krijg je ook 5 punten en stopt de ronde. Anders valt dit symbool af en zoek je verder.</li>
+    <li><b>Gokken</b> is meteen je antwoord geven. Goed levert 5 punten op, fout kost 2 punten. De ronde stopt in beide gevallen.</li></ol>`],
+  ['Rekenvoorbeeld','De ster staat op plek 2',workedPair()],
+  ['Leren','Wat ligt vast en wat leert de agent?',
+   `<div class="guided-explanation"><h3>De maker bepaalt de spelregels</h3><p>De acties en de punten staan al vast voordat de agent oefent. De agent mag het aantal punten per actie niet veranderen.</p>
+    <h3>De agent leert van de rondes</h3><p>Hij probeert beide acties uit. Voor elk aantal overgebleven mogelijkheden schat hij welke actie vanaf dat moment gemiddeld de meeste punten oplevert. Dat heet <b>reinforcement learning</b>.</p>
+    <div class="calc-total">Eén mogelijkheid over? Met de oefenpunten levert gokken +5 op en controleren −1 + 5 = +4.</div>
+    <p>Bij de laatste mogelijkheid weet je zeker dat het symbool klopt. Een extra controle kan dan punten kosten of opleveren. Dat hangt af van jouw instellingen.</p></div>`],
+  ['Test lezen','Eerst twee agents, daarna twee spellen',
+   `<div class="guided-explanation"><h3>1 · Verander de punten per controle</h3><p>Beide agents krijgen dezelfde 240 rondes met acht symbolen. Klik op een plek in de zoekvolgorde. Vergelijk bij elke stap of ze controleren (C) of gokken (G). Als alle keuzes gelijk zijn, kunnen hun punten toch verschillen.</p>
+   <h3>2 · Verander het aantal symbolen</h3><p>Gebruik nu alleen je eigen agent. De punten blijven gelijk. Vergelijk het percentage goed en het gemiddelde aantal controles bij drie en acht symbolen.</p>
+   <h3>Wat is een gemiddelde?</h3><p>Het totale aantal controles gedeeld door 240. Een gemiddelde van 4,38 betekent dat de agent in sommige rondes vaker controleert dan in andere.</p></div>`]
+ ];
+ const [,title,body]=chapters[i];
+ popup(`<div class="read-guide"><div class="guide-head"><b>Informatica · Uitleg</b>${btn('guide-close','Sluiten ×','link')}</div>
+ <div class="example-tabs" role="group" aria-label="Onderwerp">${chapters.map(([name],j)=>`<button type="button" id="chapter-${j}" aria-pressed="${i===j}">${name}</button>`).join('')}</div>
+ <h2 tabindex="-1" id="ai-question">${title}</h2>${body}
+ <div class="ai-nav">${i?btn('guide-prev','Terug','link'):''}${btn('guide-done','Terug naar je werk','link')}${i<chapters.length-1?btn('guide-next','Verder'):''}</div></div>`);
+ if(i===1)bindWorked(modal);
+ chapters.forEach((_,j)=>listen('chapter-'+j,()=>guide(j)));
+ listen('guide-close',()=>modal.close());listen('guide-done',()=>modal.close());
+ if(i)listen('guide-prev',()=>guide(i-1));if(i<chapters.length-1)listen('guide-next',()=>guide(i+1));
+}
+function hint(lead,extra){
+ return `<details class="lesson-hint"><summary>Geef een hint</summary><p>${lead}</p>${extra?`<details><summary>Nog een hint</summary><p>${extra}</p></details>`:''}</details>`;
+}
 // k is het aantal nog mogelijke symbolen. Door de willekeurige volgorde is de
 // kans op een match 1/k. De simulator kent de match, de agent ziet alleen k.
 // Actie 0 controleert één kandidaat, actie 1 wijst hem zonder controle aan.
@@ -3183,10 +3505,7 @@ function test(model,S){
 }
 const note=(id,label)=>`<label class="ai-note">${label}${notes.retained?.[id]&&notes[id]?.trim()?'<small id="prior-answer">Je eerdere tekst staat er nog. Controleer of die bij deze proef past.</small>':''}<textarea required maxlength="500" rows="2" data-note="${id}">${escape(notes[id]||'')}</textarea></label>`;
 root.addEventListener('input',e=>{const key=e.target.dataset.note;if(key)notes[key]=e.target.value});
-function team(i,task){
- const name=aiDirect||!students.length?'':displayName(i%students.length);
- return `<div class="ai-team">${name?'<b>'+escape(name)+'</b>, ':''}${name?task[0].toLowerCase()+task.slice(1):task}</div>`;
-}
+
 // De oefening gebruikt dezelfde puntentelling als de agent. De plek van de match
 // wordt bepaald voordat de speler een actie kiest.
 function practiceRound(){
@@ -3197,18 +3516,18 @@ function practiceRound(){
 function discover(){
  page='discover';
  const p=notes.practice??=practiceRound(),tried=new Set(notes.tried||[]);
- header(1,'Controleren of gokken?', 'De linkerkaart is verborgen. Het spel kiest een willekeurig symbool. Probeer beide acties uit.',
+ header(1,'Controleren of gokken?', 'De linkerkaart is verborgen. Kies voor het omcirkelde symbool of je controleert of gokt. Probeer beide acties uit, zo nodig in twee rondes.',
  `<div class="practice">
    <div class="round-visual"><div class="ai-art" id="ai-pair"></div><div id="remaining-label"></div></div>
    <div class="round-work">
     <div id="ai-try" role="status" aria-live="polite" aria-atomic="true"></div>
     <div id="round-options">
-     <button type="button" class="round-option" id="ai-check"><b>Controleren</b><span>Betaal 1 punt. Goed? Dan krijg je 5 punten. Anders zoek je verder.</span></button>
-     <button type="button" class="round-option" id="ai-guess"><b>Gokken</b><span>Je kiest dit symbool als antwoord. Goed is +5, fout is −2. De ronde stopt.</span></button>
+     <button type="button" class="round-option" id="ai-check"><b>Controleren</b><span>Altijd −1. Raak? Dan ook +5 en de ronde stopt. Mis? Dan zoek je verder.</span></button>
+     <button type="button" class="round-option" id="ai-guess"><b>Gokken</b><span>Geef meteen antwoord. Goed is +5, fout is −2. De ronde stopt altijd.</span></button>
     </div>
     <button class="ai-link" type="button" id="play-another" hidden>Nog een ronde spelen</button>
    </div>
- </div>`,()=>{question=true;intro()},'Wat leert de agent?',forward);
+ </div>`,example,'Wat leert de agent?',forward);
  const next=$('ai-next'),again=$('play-another');
  function forward(){
   if(!p.done)return;
@@ -3235,14 +3554,14 @@ function discover(){
   const triedOne=tried.size===1;
   if(done){
    const lead=correct?(p.check?'Gevonden bij de controle':'Goed gegokt'):'Fout gegokt';
-   const verdict='De '+name+' staat '+(correct?'op beide kaarten.':'alleen rechts.');
+   const verdict='De '+name+' staat '+(correct?'op beide kaarten.':'alleen rechts. De ronde stopt na je gok.');
    const result=correct?'+5':'−2';
-   const sum=checked?result+' − '+checked+' = '+sign(score):result;
+   const sum=checked?Array(checked).fill('−1').join(' ')+(correct?' + 5':' − 2')+' = '+sign(score):result;
    const why=checked?checked+(checked===1?' controle kost 1 punt.':' controles kosten samen '+checked+' punten.'):'Je gokte direct. Met drie mogelijkheden is de kans op een goede gok 1 op 3.';
    $('ai-try').innerHTML=`<h3>${lead}</h3><p>${verdict}</p><div class="round-points ${correct?'won':'lost'}">${sum} ${Math.abs(score)===1?'punt':'punten'}</div><p>${why}</p>`;
    if(triedOne)next.innerHTML=(tried.has(true)?'Oefen ook met gokken':'Oefen ook met controleren')+arrow;
   }else{
-   const hint=index?'De '+glyphs[right[index-1]][1].toLowerCase()+' valt af. Je betaalt 1 punt.':triedOne?(tried.has(true)?'Probeer nu eens te gokken.':'Probeer nu eens te controleren.'):'';
+   const hint=index?'De '+glyphs[right[index-1]][1].toLowerCase()+' valt af. Alleen −1 voor de controle. Je mag verder zoeken.':triedOne?(tried.has(true)?'Probeer nu eens te gokken.':'Probeer nu eens te controleren.'):'';
    $('ai-try').innerHTML=(hint?'<p class="round-clue">'+hint+'</p>':'')+'<h3>Staat de '+name+' ook links?</h3>';
   }
  }
@@ -3263,17 +3582,19 @@ function distinguish(){
  page='distinguish';
  const items=[
   ['In de oefening kost een foute gok 2 punten.',0],
-  ['Met de punten uit de oefening levert controleren bij drie mogelijkheden gemiddeld meer op dan gokken.',1],
+  ['Welke actie gemiddeld meer punten oplevert als er nog drie symbolen over zijn.',1],
   ['De agent kan kiezen tussen controleren en gokken.',0]
  ];
  const answers=[...(notes.draftSort||notes.sort||[null,null,null])];
  let reviewed=!notes.changeSort&&!!notes.sort&&answers.every((a,i)=>a===notes.sort[i]);
  notes.changeSort=false;
- header(1,'Wat leert de agent zelf?','Wat is vooraf bepaald? Wat ontdekt de agent door vaak te spelen?',
- `<div class="learn-card">${items.map(([t],i)=>`<div class="ai-choice-row"><div id="statement-${i}">${t}</div><div class="ai-choices" role="group" aria-labelledby="statement-${i}">${btn('fixed-'+i,'Ligt vast','second')}${btn('learned-'+i,'Leert hij','second')}</div></div>`).join('')}</div>
+ header(1,'Wat leert de agent zelf?','Bij reinforcement learning leert de agent van de punten die hij krijgt. Kies per rij wat vastligt en wat hij zelf leert.',
+ `<div class="definitions"><div><b>Ligt vast</b> Dit heeft de maker al ingesteld vóór de eerste ronde.</div>
+ <div><b>Leert hij</b> Dit ontdekt de agent door acties uit te proberen en de scores te vergelijken.</div></div>
+ <div class="learn-card">${items.map(([t],i)=>`<div class="ai-choice-row"><div id="statement-${i}">${t}</div><div class="ai-choices" role="group" aria-labelledby="statement-${i}">${btn('fixed-'+i,'Ligt vast','second')}${btn('learned-'+i,'Leert hij','second')}</div></div>`).join('')}</div>
  <div id="sort-feedback" class="ai-tip" hidden role="status"></div>
- ${team(0,'Leg uit waarom een agent met andere beloningen een andere keuze kan leren.')}`,
- discover,'Vergelijk je keuzes',()=>{if(reviewed){editor();return}marks.ask('ai-choices','Wat leert de agent?',answers.map((a,i)=>(i+1)+') '+(a?'Leert hij':'Ligt vast')).join(' · '),['De maker bepaalt hoeveel punten een foute gok kost.','De agent leert uit de scores welke keuze gemiddeld meer oplevert.','Het programma bepaalt de mogelijke acties. Die liggen vast.'],()=>{notes.sort=[...answers];reviewed=true;updateSort()})});
+ ${hint('Kun je dit al in de spelregels lezen, of heb je de resultaten van gespeelde rondes nodig?','Een spel kan vastleggen dat er twee knoppen zijn. Daarmee weet je nog niet welke knop je het beste kunt gebruiken.')}`,
+ discover,'Vergelijk je keuzes',()=>{if(reviewed){editor();return}marks.ask('ai-choices','Wat leert de agent?',answers.map((a,i)=>(i+1)+') '+(a?'Leert hij':'Ligt vast')).join(' · '),['Ligt vast. De maker heeft −2 ingesteld voor een foute gok.','Leert hij. De agent vergelijkt de scores van controleren en gokken bij drie mogelijkheden.','Ligt vast. De maker heeft de twee mogelijke acties geprogrammeerd.'],()=>{notes.sort=[...answers];reviewed=true;updateSort()})});
  function updateSort(){
   items.forEach((item,i)=>['fixed-','learned-'].forEach((prefix,j)=>{
    const el=$(prefix+i);el.setAttribute('aria-pressed',String(answers[i]===j));el.disabled=false;
@@ -3293,6 +3614,16 @@ function distinguish(){
  updateSort();
 }
 const labels=['Goed antwoord','Foute gok','Elke controle'];
+// Dezelfde som verschijnt in de blokeditor en bij het testen van Python.
+function previewPoints(r){
+ const [good,bad,cost]=r,total=reward(r,true,false)+reward(r,true,true);
+ const add=v=>v<0?' − '+Math.abs(v):' + '+v;
+ return `<div class="score-preview"><b>Stel, de ster staat op plek 2</b>
+ <div><span>🍎 &nbsp; Controle 1 · mis, ga door</span><strong>${sign(cost)}</strong></div>
+ <div><span>⭐ &nbsp; Controle 2 · raak, stop</span><strong>${sign(cost)}${add(good)} = ${sign(cost+good)}</strong></div>
+ <div class="preview-sum"><span>Twee controles en één treffer</span><strong>${sign(cost)}${add(cost)}${add(good)} = ${sign(total)}</strong></div>
+ <p>Gok je meteen op de appel? Dan stopt de ronde bij <b>${pointsText(bad)}</b>. Een gemiste controle telt nooit als foute gok.</p></div>`;
+}
 const keys=['goed','fout','controle'];
 // Kleine lokale Python-interpreter voor deze functie. Geen eval, netwerk, imports
 // of aanroepen van leerlingcode buiten de ondersteunde expressies.
@@ -3467,27 +3798,28 @@ function editor(origin=distinguish){
  const backTo=typeof origin==='function'?origin:distinguish;
  const py=mode==='python';
  const blockUI=`<div class="ai-blocks"><div class="ai-palette">${[5,-2,-1,0,1,-5].map(x=>`<button draggable="true" data-val="${x}" class="ai-chip ${x>0?'plus':x<0?'minus':''}" aria-label="${sign(x)} punten">${sign(x)}</button>`).join('')}</div>
- ${labels.map((l,i)=>`<div class="ai-block" data-row="${i}"><span>Bij <b>${l.toLowerCase()}</b></span><div>geef <input aria-label="Punten voor ${l}" data-value="${i}" type="text" autocomplete="off" maxlength="4" value="${escape(values[i])}" placeholder="…"> pt</div></div>`).join('')}</div>`;
+ ${labels.map((l,i)=>`<div class="ai-block" data-row="${i}"><span><b>${l}</b></span><div>geef <input aria-label="Punten voor ${l}" data-value="${i}" type="text" autocomplete="off" maxlength="4" value="${escape(values[i])}" placeholder="…"> pt</div></div>`).join('')}</div>`;
  const pyUI=`<div class="code-pad"><div class="line-count" id="line-count" aria-hidden="true"></div><textarea id="reward-code" aria-label="Pythoncode voor de functie beloning" aria-describedby="instruction-python" title="Tab om in te springen. Esc en dan Tab om het veld te verlaten." wrap="off" spellcheck="false" autocorrect="off" autocomplete="off" autocapitalize="off" maxlength="4096" rows="9" placeholder="# Schrijf hier je functie"></textarea></div>
- <div class="code-test">${btn('test-python','Test functie','second')}<div id="ai-example" role="status" aria-live="polite"></div></div>`;
+ <div class="code-test">${btn('test-python','Test functie','second')}<button type="button" class="ai-link" id="load-example">Gebruik oefenpunten</button></div><div id="ai-example" role="status" aria-live="polite"></div>`;
  const instructions=py?`<div class="ai-side function-task" id="instruction-python">
-  <h3>Wat krijgt de functie?</h3>
+  <h3>Welke punten kies je?</h3>
   <p>De parameter <code>actie</code> is een tekst (<code>str</code>) met één van deze drie waarden.</p>
-  <dl><div><dt>"goed"</dt><dd>Goed antwoord, ook bij een gok</dd></div><div><dt>"fout"</dt><dd>Foute gok</dd></div><div><dt>"controle"</dt><dd>Elke controle, ook bij een goed antwoord</dd></div></dl>
+  <dl><div><dt>"goed"</dt><dd>Treffer bij controle of gok</dd></div><div><dt>"fout"</dt><dd>Alleen bij een foute gok</dd></div><div><dt>"controle"</dt><dd>Elke controle, ook bij een goed antwoord</dd></div></dl>
+  <p>Na een gemiste controle zoekt de agent verder. Bij een treffer tel je de controle en het goede antwoord op.</p>
   <p>Geef met <code>return</code> voor elke waarde een geheel getal (<code>int</code>) van −10 t/m 10 terug.</p>
   <details class="ai-hint"><summary>Hulp bij de syntax</summary><p>Deze editor ondersteunt eenvoudige Python. Gebruik <code>if</code>, <code>elif</code>, <code>else</code> en <code>return</code>. Zo werkt dat in een ander spel.</p><pre>def score(kleur):
     if kleur == "groen":
         return 2
     return 0</pre></details>
- </div>`:`<div class="ai-side"><h3>Jullie beloningsfunctie</h3>
- <p>Sleep een puntenblok naar elke regel. Je kunt ook eerst het blok en dan de regel aantikken.</p>
- <p>Gebruik hele getallen van <b>−10 t/m 10</b>. Vindt de agent het symbool bij een controle? Dan tellen de punten voor de controle én het goede antwoord.</p>
- <div id="ai-example" class="ai-tip"></div>
- <details class="ai-hint"><summary>Geef een hint</summary>Wat gebeurt er als één controle meer kost dan een foute gok?<details><summary>Geef een voorbeeld</summary>Begin met +5 voor goed, −2 voor fout en −1 per controle. Maak daarna alleen de controle duurder.</details></details></div></div>`;
- header(2,'Programmeer je eigen agent',py?'Schrijf zelf de Pythonfunctie <code>beloning(actie)</code>. Bepaal hoeveel punten de agent krijgt of verliest.':'Hoe beloon je snel én nauwkeurig zoeken?',
+ </div>`:`<div class="ai-side">
+ <h3>Wat leveren jouw punten op?</h3>
+ <div id="ai-example" aria-live="polite"></div>
+ ${hint('Begin met +5 voor goed, −2 voor een foute gok en −1 per controle. Kijk naar de som en verander alleen de punten per controle.','Wat gebeurt er als je voor elke controle punten krijgt? En als één controle meer kost dan een foute gok?')}
+ </div>`;
+ header(2,'Kies de punten voor je agent',py?'Schrijf en test <code>beloning(actie)</code>. Streef naar veel goede antwoorden met weinig controles.':'Je wilt veel goede antwoorden met weinig controles. Typ per regel een heel getal van −10 t/m 10 of sleep een puntenblok naar de regel.', 
  `<div class="ai-grid edit-grid ${py?'python-layout':''}"><div class="ai-box"><div class="ai-row"><h3>${py?'Python':'Blokcode'}</h3>${btn('ai-switch',py?'Naar blokken':'Naar Python','link')}</div>
- ${py?pyUI:blockUI}</div>${instructions}</div>
- <div role="alert" id="ai-error"></div>${py?'':team(1,'Leg je puntenkeuze uit. Laat een ander voorspellen of de agent gaat gokken.')}`,
+ ${py?pyUI:blockUI+btn('load-example','Gebruik oefenpunten','link')}</div>${instructions}</div>
+ <div role="alert" id="ai-error"></div>`,
  backTo,'Train en test',submit);
  const fields=Array.from(root.querySelectorAll('[data-value]'));
  const code=py?$('reward-code'):null;
@@ -3497,14 +3829,14 @@ function editor(origin=distinguish){
   $('ai-example').textContent='';
   code.removeAttribute('aria-invalid');
   const count=code.value.split('\n').length;
-  $('line-count').textContent=Array.from({length:Math.max(count,9)},(_,i)=>i+1).join('\n');
+  $('line-count').textContent=Array.from({length:Math.max(count,7)},(_,i)=>i+1).join('\n');
   $('line-count').scrollTop=code.scrollTop;
  }
  function tryPython(){
   clearPython();
   try{
    const r=readRewardProgram(code.value);
-   $('ai-example').textContent=keys.map((k,i)=>k+' '+sign(r[i])).join(' · ');
+   $('ai-example').innerHTML=previewPoints(r);
    return r;
   }catch(e){
    $('ai-error').textContent=e.message;
@@ -3518,7 +3850,7 @@ function editor(origin=distinguish){
   }
  }
  if(py){
-  code.value=notes.source||'';clearPython();
+  code.value=notes.source??'';clearPython();
   code.oninput=clearPython;
   code.onscroll=()=>{$('line-count').scrollTop=code.scrollTop};
   $('test-python').onclick=tryPython;
@@ -3550,7 +3882,7 @@ function editor(origin=distinguish){
  function refresh(){
   $('ai-error').textContent='';
   const r=read(),ok=r.every(Number.isFinite);
-  $('ai-example').innerHTML=ok?`Na twee controles goed? Dan krijgt de agent <b>${sign(r[0]+2*r[2])} punten</b>.`:'Positief is een beloning. Negatief is een straf. Bij 0 verandert de score niet.';
+  $('ai-example').innerHTML=ok?previewPoints(r):`<div class="points-instructions"><p><b>Goed</b> telt als de agent het symbool vindt door te controleren of te gokken.</p><p><b>Fout</b> telt alleen na een verkeerde gok. De ronde stopt.</p><p><b>Controle</b> telt elke keer, ook bij een treffer. Na een misser gaat de agent door.</p><p>Kies drie waarden om een rekenvoorbeeld te zien.</p></div>`;
  }
  fields.forEach((f,i)=>{
   f.oninput=()=>{values[i]=f.value;f.removeAttribute('aria-invalid');refresh()};
@@ -3575,11 +3907,22 @@ function editor(origin=distinguish){
  listen('ai-switch',()=>{
   if(py){
    notes.source=code.value;
-   if(!values.some(v=>v!=='')){
-    try{values=readRewardProgram(code.value).map(String)}catch{}
-   }
+   try{values=readRewardProgram(code.value).map(String)}catch{}
+  }else if(!notes.source&&read().every(Number.isFinite)){
+   const [g,b,c]=read();
+   notes.source=`def beloning(actie):\n    if actie == "goed":\n        return ${g}\n    if actie == "fout":\n        return ${b}\n    return ${c}`;
   }
   mode=py?'blocks':'python';editor(backTo);
+ });
+ listen('load-example',()=>{
+  if(py){
+   if(code.value.trim()&&!confirm('Wil je je huidige code vervangen door de oefenfunctie?'))return;
+   code.value='def beloning(actie):\n    if actie == "goed":\n        return 5\n    if actie == "fout":\n        return -2\n    return -1';
+   tryPython();
+  }else{
+   selectChip(null);
+   fields.forEach((f,i)=>{f.value=values[i]=String(practiceRewards[i]);f.removeAttribute('aria-invalid')});refresh();
+  }
  });
  if(!py)refresh();
  function submit(){
@@ -3589,12 +3932,12 @@ function editor(origin=distinguish){
   if(invalid>=0){$('ai-error').textContent='Vul bij ‘'+labels[invalid].toLowerCase()+'’ een heel getal van −10 t/m 10 in.';fields[invalid].setAttribute('aria-invalid','true');fields[invalid].focus();return}
   const submitted=r.map((v,i)=>labels[i]+' '+sign(v)).join(' · ')+(py?'\n\n'+code.value.trimEnd():'');
   if(run&&submitted===notes.gradedDesign&&!notes.regrade){results();return}
-  marks.ask('ai-design','De beloningsfunctie',submitted,['Je hebt bewust gekozen wat een goed antwoord en een foute gok opleveren.','Je kunt uitleggen waarom je deze punten per controle koos. Er zijn meerdere goede keuzes.'],()=>{
+  marks.ask('ai-design','De beloningsfunctie',submitted,['Je kunt uitleggen waarom je voor goed '+sign(r[0])+' en voor een foute gok '+sign(r[1])+' hebt gekozen.','Je kunt voorspellen of '+pointsText(r[2])+' per controle de agent aanmoedigt om te controleren of juist te gokken. Er zijn meerdere goede keuzes.'],()=>{
   notes.gradedDesign=submitted;notes.gradedMode=mode;notes.regrade=false;
 
-  if(run&&r.every((v,i)=>v===run.r[i])){results();return}
+  if(run&&r.every((v,i)=>v===run.r[i])){delete notes.exampleRun;results();return}
   marks.discard('ai-effect','ai-predict','ai-theory');
-  last=run;run=train(r);
+  last=run;run=train(r);delete notes.place;delete notes.exampleRun;
   if(last)notes.previous=notes.effect;
   notes.retained=last?{effect:true,predict:true,theory:true}:{};duel=null;
   results();});
@@ -3609,125 +3952,189 @@ function behavior(s){
  const [a,b]=run.q[s];
  return a>b?'controleren':'gokken';
 }
-// Het aantal controles vóór de eerste gok volgt uit de geleerde Q-waarden.
-// Als het juiste symbool eerder komt, stopt de ronde al bij die controle.
-function strategy(m,size){
- const final=play(m,size,size-1);
- const limit=final.checks;
- if(limit===size)return 'De agent controleert tot hij het juiste symbool vindt. Daardoor heeft hij alle antwoorden goed, ook als hij lang moet zoeken.';
- if(limit===size-1)return 'De agent controleert tot hij het symbool vindt of er één mogelijkheid overblijft. Dan is gokken zeker goed.';
- if(!limit)return 'De agent gokt meteen. Van de '+size+' mogelijkheden is er maar één goed. Hij zit dus alleen goed in de 30 rondes waarin het eerste symbool klopt.';
- return 'De agent controleert maximaal '+limit+' keer en gokt als hij het symbool dan nog niet heeft gevonden.';
-}
 function pointsText(x){return sign(x)+(Math.abs(x)===1?' punt':' punten')}
-function roundCard(name,model,pos){
- const out=play(model,8,pos),last=out.trace.at(-1),n=out.checks;
- const checks=n===0?'':n+(n===1?' controle':' controles');
- const describe=last.check?checks+'. De laatste controle is raak.':(n?checks+', dan een gok op plek '+(n+1)+'. ':'Direct een gok op plek 1. ')+(out.correct?'Goed gegokt.':'Fout gegokt.');
- const payoff=out.correct?model.r[0]:model.r[1];
- const sum=(n?n+' × ('+sign(model.r[2])+') '+(payoff<0?'− '+Math.abs(payoff):'+ '+payoff)+' = ':'')+pointsText(out.points);
- return `<article><h3>${name}</h3><div class="action-strip" aria-hidden="true">${Array.from({length:8},(_,i)=>{const a=out.trace[i];return '<span class="'+(a?(a.correct?'found':a.check?'checked':'missed'):i===pos?'unseen':'')+'">'+(a?a.check?'C':'G':i===pos?'★':'')+'</span>'}).join('')}</div>
- <p>${describe}</p><strong>${sum}</strong></article>`;
+// Vergelijk uitsluitend acties die beide agents in dezelfde ronde bereiken.
+function firstDifference(a,b){
+ return a.trace.findIndex((v,i)=>b.trace[i]&&v.check!==b.trace[i].check);
 }
-function exploreRound(other,label){
- popup(`<div class="trial-explorer"><h2 id="ai-question" tabindex="-1">Volg beide agents</h2><p>Kies de plek van het gedeelde symbool. Elke plek komt in de test 30 keer voor. De agents weten vooraf niet waar het staat.</p>
- <div role="group" aria-label="Plek van het gedeelde symbool" class="pick-place">${Array.from({length:8},(_,i)=>'<button type="button" aria-label="Plek '+(i+1)+'" id="place-'+i+'">'+(i+1)+'</button>').join('')}</div>
- <div id="round-traces" aria-live="polite"></div><div class="read-trace">C = controleren &nbsp; G = gokken &nbsp; ★ = gemist symbool</div>
- <div class="ai-nav">${btn('to-results','Terug naar de proef')}</div></div>`);
- function select(i){
-  notes.place=i;
-  for(let j=0;j<8;j++)$('place-'+j).setAttribute('aria-pressed',String(i===j));
-  $('round-traces').innerHTML=roundCard('Jullie agent',run,i)+roundCard(label,other,i);
- }
- for(let i=0;i<8;i++)listen('place-'+i,()=>select(i));
- select(notes.place??2);
- listen('to-results',()=>modal.close());
+function choiceWord(step){return step.check?'controleert':'gokt'}
+function traceStrip(out,pos,diff=-1){
+ return `<div class="action-strip" aria-hidden="true">${Array.from({length:8},(_,i)=>{
+  const a=out.trace[i],cls=a?(a.correct?'found':a.check?'checked':'missed'):i===pos?'unseen':'';
+  return `<span class="${cls} ${i===diff?'diverges':''}">${a?a.check?'C':'G':i===pos?'★':'·'}</span>`;
+ }).join('')}</div>`;
+}
+function roundDetails(out){
+ const n=out.checks,last=out.trace.at(-1),checks=n===1?'1 controle':n+' controles';
+ return (last.check?checks:n?checks+' en een gok':'Direct een gok')+' · '+(out.correct?'goed':'fout');
+}
+function roundCard(name,model,pos,diff){
+ const out=play(model,8,pos),n=out.checks,payoff=out.correct?model.r[0]:model.r[1];
+ const sum=(n?n+' × ('+sign(model.r[2])+') '+(payoff<0?'− '+Math.abs(payoff):'+ '+payoff)+' = ':'')+pointsText(out.points);
+ return `<article><h3>${name} · ${sign(model.r[2])} per controle</h3>${traceStrip(out,pos,diff)}
+ <p>${roundDetails(out)}</p><strong>${sum}</strong></article>`;
+}
+function payExplanation(a,b){
+ const last=m=>play(m,8,7);
+ const left=last(a),right=last(b),idx=firstDifference(left,right);
+ if(idx<0)return 'Beide agents maken bij alle acht plekken dezelfde keuzes. Het verschil in punten per controle is hier niet genoeg om hun gedrag te veranderen.';
+ const why=`Op stap ${idx+1} ${choiceWord(left.trace[idx])} jouw agent en ${choiceWord(right.trace[idx])} de andere agent.`;
+ if(idx===7)return why+' Er is dan nog één mogelijkheid, dus gokken is zeker goed. De extra controle telt nog wel mee voor de score. Deze laatste stap komt in 30 van de 240 rondes voor.';
+ return why+' Een gok beëindigt de ronde. Na een gemiste controle kan de agent doorzoeken.';
+}
+function explainAverages(rows,other){
+ const table=rows.map(([name,t],i)=>{
+  const model=i===0?run:other;
+  const counts=Array.from({length:8},(_,j)=>play(model,8,j).checks);
+  const total=counts.reduce((sum,c)=>sum+c,0);
+  return `<div class="mean-line"><b>${name}</b><div>(${counts.join(' + ')}) ÷ 8 ${Number.isInteger(100*total/8)?'=':'≈'} <strong>${num(t.checks)}</strong></div></div>`;
+ }).join('');
+ const both=rows.every(([,t])=>t.rate===100);
+ const why=both&&rows[0][1].checks!==rows[1][1].checks?
+  'Als alleen het laatste symbool over is, is een gok zeker goed. Eén agent gokt dan en de andere controleert ook dat symbool. Ze hebben allebei 240 antwoorden goed. Het verschil is één controle in 30 rondes, dus 30 ÷ 240 = 0,125 controle per ronde.':
+  'Een gok telt als nul controles, ook als hij goed is. Een controle telt altijd mee, ook als de agent daarmee het symbool vindt.';
+ popup(`<div class="read-guide averages"><h2 tabindex="-1" id="ai-question">Hoe bereken je het gemiddelde?</h2>
+  <p>Het juiste symbool staat 30 keer op elke plek. Hieronder zie je per agent hoeveel controles hij doet als het symbool op plek 1, 2, …, 8 staat. Elke plek telt even zwaar.</p>
+  ${table}<p>${why}</p><div class="ai-nav">${btn('average-close','Terug naar de proef')}</div></div>`);
+ listen('average-close',()=>modal.close());
 }
 function results(){
  page='results';
  const trial=test(run,8);
  const same=last&&last.r[0]===run.r[0]&&last.r[1]===run.r[1]&&last.r[2]!==run.r[2];
- // Een eerdere uitvoering met dezelfde twee eindbeloningen is de beste vergelijking.
- // Anders is de vergelijking een vaste bonus of aftrek voor iedere controle.
  const other=same?last:train([run.r[0],run.r[1],run.r[2]<0?5:-5]);
  const control=test(other,8),label=same?'Vorige agent':'Andere agent';
- const rows=[['Jullie agent',trial,run.r[2]],[label,control,other.r[2]]];
- const delta=run.r[2]>0&&trial.checks===4.5?'Elke controle levert punten op, zelfs als het symbool afvalt. '+strategy(run,8):trial.checks===0&&run.r[2]<0?'Door meteen te gokken bespaart de agent de kosten van alle controles. '+strategy(run,8):strategy(run,8);
- const tie=trial.checks===control.checks&&trial.rate===control.rate;
- const prompt=trial.rate===100&&control.rate===100&&!tie?'Hoe zoeken de agents anders? Op welke plek moet het juiste symbool staan om de agents een andere keuze te zien maken?':
- trial.rate===100&&run.r[1]>run.r[0]?'Waarom heeft jullie agent alles goed terwijl een foute gok meer oplevert dan een goed antwoord?':
- tie?'Waarom spelen de agents hetzelfde terwijl de punten per controle verschillen?':
- trial.rate===control.rate?'Hoe kunnen de agents even vaak goed zitten en toch anders zoeken?':
- trial.rate===100?'Hoe krijgt jullie agent alle antwoorden goed? Wat doet de andere agent anders?':
- trial.checks===0?'Waarom gokt jullie agent direct? Hoe pakt die keuze uit?':'Wat verklaart het verschil in zoekgedrag tussen de twee agents?';
+ const rows=[['Jouw agent',trial,run.r[2]],[label,control,other.r[2]]];
+ const diff=firstDifference(play(run,8,7),play(other,8,7));
+ const perfect=trial.rate===100&&control.rate===100;
+ const question=diff<0&&trial.checks===0?'Beide agents gokken meteen. Waarom verandert hun score in dezelfde ronde niet als je alleen de controlepunten verandert?':diff<0?'De acties zijn gelijk. Wat verandert er aan de score als de agents controleren? Gebruik een voorbeeld uit de proef.':
+  perfect?'Beide agents hebben alles goed. Bij welke stap kiezen ze anders en waarom? Gebruik de punten per controle.':
+  'Welke agent gokt eerder? Leg met de punten per controle en een testresultaat uit wat dat oplevert.';
  notes.comparison=label+' ('+sign(other.r[2])+' per controle) · '+num(control.rate)+'% goed, gemiddeld '+num(control.checks)+' controles.';
  header(2,'Hoe zoeken de twee agents?',
-  `Na 32.000 oefenrondes spelen beide agents dezelfde test met 8 symbolen per kaart. Alleen de punten per controle verschillen.`,
- `<div class="payouts"><span>Goed antwoord <b>${sign(run.r[0])}</b></span><span>Foute gok <b>${sign(run.r[1])}</b></span></div>
- ${comparison(rows)}
- <div class="experiment-nav">${btn('trace-open','Volg beide agents in één ronde','link')}${btn('ai-tweak','Punten aanpassen','link')}</div>
- ${note('effect',prompt)}`,
- editor,'Nakijken',()=>{
+  `Na 32.000 oefenrondes doen beide agents dezelfde test met 8 symbolen. Goed ${sign(run.r[0])}, foute gok ${sign(run.r[1])}. Alleen de punten per controle verschillen.`,
+ `${comparison(rows)}
+ <div class="live-trial">
+  <div class="trial-top"><strong>Kies wanneer het gedeelde symbool aan de beurt is</strong><span class="trial-assist">${btn('mean-open','Gemiddelden uitleggen','link')}${btn('guide-diff','Geef een hint','link')}</span></div>
+  <div class="trace-line"><span>Plek</span><div class="pick-place" role="group" aria-label="Plek van het gedeelde symbool">${Array.from({length:8},(_,i)=>`<button type="button" aria-label="Plek ${i+1}" id="place-${i}">${i+1}</button>`).join('')}</div><small>C = controle · G = gok</small></div>
+  <div id="inline-traces" aria-live="polite"></div>
+  <div class="trial-top"><span id="difference-text" role="status"></span>${btn('trace-open','Bekijk de som','link')}</div>
+ </div>
+ ${note('effect',question)}`,
+ editor,'Kijk je uitleg na',()=>{
   const cost=run.r[2],otherCost=other.r[2];
-  const rule=cost>0?'Jullie agent krijgt '+pointsText(cost)+' per controle.':cost===0?'Een controle is gratis voor jullie agent.':'Een controle kost jullie agent '+Math.abs(cost)+(cost===-1?' punt.':' punten.');
   marks.ask('ai-effect','Beloning en zoekgedrag',notes.effect,[
-    'Je koppelt de punten voor controleren aan het gedrag. '+rule+' Bij de andere agent is dat '+pointsText(otherCost)+'.',
-    'Je onderbouwt je uitleg met de proef. Jullie agent had '+trial.hits+' van 240 goed en deed gemiddeld '+num(trial.checks)+' controles per ronde.',
-    'Je verklaart hoe de keuzes van de agent tot dit resultaat leiden. '+delta
+    'Je vergelijkt de punten per controle. Jouw agent krijgt '+pointsText(cost)+' en de andere agent '+pointsText(otherCost)+' per controle.',
+    'Je noemt een resultaat. Jouw agent had '+trial.hits+' van 240 goed en gemiddeld '+num(trial.checks)+' controles. De andere had '+control.hits+' goed en gemiddeld '+num(control.checks)+' controles.',
+    payExplanation(run,other)
   ],predict);
  });
- listen('trace-open',()=>exploreRound(other,label));
+ const nav=root.querySelector('.ai-nav');nav.children[0].insertAdjacentHTML('afterend',btn('ai-tweak','Punten aanpassen','link'));
  listen('ai-tweak',()=>editor(results));
+ function display(pos,help=false){
+  notes.place=pos;
+  const a=play(run,8,pos),b=play(other,8,pos),first=firstDifference(a,b);
+  for(let j=0;j<8;j++)$('place-'+j).setAttribute('aria-pressed',String(j===pos));
+  $('inline-traces').innerHTML=[a,b].map((out,j)=>`<div class="trace-line"><span>${rows[j][0]}</span>${traceStrip(out,pos,first)}<small>${roundDetails(out)} · <b>${sign(out.points)} pt</b></small></div>`).join('');
+  const msg=first<0?(diff<0?'Dezelfde keuzes bij alle plekken. Vergelijk ook de punten.':'Tot hier kiezen ze hetzelfde. Probeer het symbool verder naar achteren.'):
+   `Stap ${first+1} · jouw agent ${choiceWord(a.trace[first])}, de andere ${choiceWord(b.trace[first])}.${first===7?' Er is nog maar één mogelijkheid.':''}`;
+  $('difference-text').textContent=help?(diff<0?'Let op de scores. Zonder controles telt het verschil in controlepunten niet mee.':'Kijk naar de omrande stap. '+msg):msg;
+ }
+ for(let i=0;i<8;i++)listen('place-'+i,()=>display(i));
+ listen('guide-diff',()=>display(7,true));
+ listen('mean-open',()=>explainAverages(rows,other));
+ display(Number.isInteger(notes.place)&&notes.place>=0&&notes.place<8?notes.place:0);
+ listen('trace-open',()=>{
+  const pos=notes.place,first=firstDifference(play(run,8,pos),play(other,8,pos));
+  popup(`<div class="trial-explorer"><h2 id="ai-question" tabindex="-1">Gedeeld symbool op plek ${pos+1}</h2><p>Elke plek komt 30 keer voor. De agents weten vooraf niet wanneer ze het juiste symbool tegenkomen.</p>
+   <div id="round-traces">${roundCard('Jouw agent',run,pos,first)}${roundCard(label,other,pos,first)}</div>
+   <div class="read-trace">C = controleren · G = gokken · ★ = gemist symbool</div>
+   <p>${first<0?'In deze ronde maken beide agents dezelfde keuzes.':first===7?'Bij de laatste mogelijkheid is een gok zeker goed. De extra controle telt alleen mee voor de agent die controleert.':'Een gok stopt de ronde. Een gemiste controle levert alleen de punten per controle op.'}</p>
+   <div class="ai-nav">${btn('to-results','Terug naar de proef')}</div></div>`);
+  listen('to-results',()=>modal.close());
+ });
 }
-
 function predict(){
  page='predict';
- header(3,'Wat verandert er bij drie symbolen?','Jullie agent speelde net met acht symbolen per kaart. We geven hem nu drie symbolen en houden de beloningen gelijk.',
- `<div class="ai-surface"><div class="ai-art ai-predict"><div>${disc([0,5,3])}<b>S = 3</b></div><div>${disc([0,5,3,7,10,1,6,9])}<b>S = 8</b></div></div></div>
- ${note('predict','Hoe zal jullie agent het met drie symbolen doen? Leg je voorspelling uit.')}`,
- results,'Test beide spellen',()=>marks.ask('ai-predict','Jullie voorspelling',notes.predict,[
-  'Je voorspelt hoe het aantal controles of het percentage goede antwoorden verandert.',
+ const base=test(run,8);
+ header(3,'Wat verwacht je bij drie symbolen?','Je kijkt nu alleen naar jouw agent. De punten blijven hetzelfde. Alleen het aantal symbolen per kaart verandert.',
+ `<div class="ai-surface"><div class="ai-art ai-predict"><div>${disc([0,5,3,7,10,1,6,9])}<b>8 symbolen · test</b></div><div>${disc([0,5,3])}<b>3 symbolen · straks</b></div></div></div>
+ <p class="concept-callout">Bij acht symbolen had je agent <b>${num(base.rate)}% goed</b> en controleerde hij gemiddeld <b>${num(base.checks)} keer</b> per ronde.</p>
+ ${note('predict','Voorspel of je agent vaker, even vaak of minder vaak controleert bij drie symbolen. Wat verwacht je van het percentage goed? Leg uit.')}
+ ${hint('Als je meteen gokt, wat is dan je kans bij drie symbolen? En bij acht?','Denk ook aan een agent die doorzoekt. Hoeveel symbolen zou die op zijn langst moeten controleren?')}`,
+ results,'Kijk je voorspelling na',()=>marks.ask('ai-predict','Je voorspelling',notes.predict,[
+  'Je voorspelt wat er met het aantal controles of het percentage goede antwoorden gebeurt.',
   'Je legt uit waarom je dat verwacht. Ook een voorspelling die anders uitpakt, kan goed onderbouwd zijn.'
  ],theory));
 }
 function theoryText(){
  const a=test(run,3),b=test(run,8);
- if(a.rate===100&&b.rate===100&&b.checks===4.5)return 'De agent controleert tot hij het juiste symbool vindt. Bij drie symbolen kan dat op plek 1, 2 of 3 zijn. Dat kost gemiddeld 2 controles. Bij acht symbolen is het gemiddelde 4,5. In beide spellen vindt hij het juiste symbool altijd.';
- if(a.rate===100&&b.rate===100)return 'Als er één symbool over is, kan de agent zonder risico gokken. Hij heeft in beide spellen alles goed. Bij acht symbolen moet hij gemiddeld vaker controleren om dat punt te bereiken.';
- if(a.checks===0&&b.checks===0)return 'De agent gokt in beide spellen direct. Er is maar één goed symbool. De kans op een goede gok daalt dus van 1 op 3 naar 1 op 8.';
- if(b.checks===0)return 'Met 8 symbolen gokt de agent meteen. Er is dan maar 1 kans op 8 dat hij goed zit. Met 3 symbolen begint hij met controleren en kan hij mogelijkheden wegstrepen.';
- return 'Met meer symbolen zijn er meer mogelijkheden. Door te controleren kan de agent mogelijkheden uitsluiten. Gokt hij met nog meerdere symbolen over, dan is er maar één goed. Let daarom op zowel het aantal controles als het percentage goed.';
+ if(a.rate===100&&b.rate===100&&b.checks===4.5)return 'De agent controleert tot hij het symbool vindt, zelfs bij de laatste mogelijkheid. De juiste plek ligt bij drie symbolen gemiddeld op 2 en bij acht op 4,5. Daarom heeft hij in beide tests alles goed, met meer controles bij acht symbolen.';
+ if(a.rate===100&&b.rate===100)return 'De agent controleert tot hij het symbool vindt of er nog maar één over is. Dan is een gok zeker goed. Daarom heeft hij in beide tests alles goed. Bij acht symbolen zijn er meer mogelijkheden om weg te strepen.';
+ if(a.checks===0&&b.checks===0)return 'De agent gokt in beide spellen direct. Er is maar één goed symbool. De kans op een goede gok is bij drie symbolen 1 op 3 en bij acht symbolen 1 op 8.';
+ if(b.checks===0)return 'Bij acht symbolen gokt de agent meteen, met 1 kans op 8. Bij drie symbolen controleert hij eerst en kan hij meer mogelijkheden proberen.';
+ if(a.checks===0)return 'Bij drie symbolen gokt de agent meteen. Bij acht controleert hij eerst. Als een controle mis is, mag hij verder zoeken. Een gok beëindigt de ronde.';
+ const explain=s=>{
+  const t=play(run,s,s-1),k=t.trace.at(-1).k;
+  return 'Bij '+s+' symbolen controleert de agent maximaal '+t.checks+' keer. '+(t.trace.at(-1).check?'Hij vindt het symbool altijd.':'Als hij het dan nog niet heeft gevonden, heeft zijn gok 1 kans op '+k+'.');
+ };
+ return explain(3)+' '+explain(8);
 }
 function theory(){
  page='theory';
  const a=test(run,3),b=test(run,8);
- header(3,'Klopt jullie voorspelling?','Dit zijn de resultaten van dezelfde agent met dezelfde beloningen.',
+ header(3,'Klopt je voorspelling?','Vergelijk beide rijen. Je agent speelt per spel 240 rondes met precies dezelfde punten.',
  `${comparison([['3 symbolen',a],['8 symbolen',b]])}
- ${notes.predict?.trim()?'<p class="ai-quote"><b>Jullie voorspelling</b> · '+escape(notes.predict)+'</p>':''}
- ${note('theory','Welke invloed heeft het aantal symbolen op jullie agent? Leg het uit met de resultaten.')}`,
- predict,'Bekijk de verklaring',()=>marks.ask('ai-theory','Drie en acht symbolen',notes.theory,[
+ ${notes.predict?.trim()?'<p class="ai-quote"><b>Je voorspelling</b> · '+escape(notes.predict)+'</p>':''}
+ ${note('theory','Wat blijft gelijk en wat verandert? Noem de uitkomsten van beide tests en leg uit hoe dat komt.')}
+ ${hint('Lees eerst de kolom met de goede antwoorden. Kijk daarna hoe vaak je agent gemiddeld controleert.','Stel dat het symbool als laatste aan de beurt is. Hoeveel andere symbolen zijn er dan al langsgekomen bij drie en bij acht?')}`,
+ predict,'Kijk je verklaring na',()=>marks.ask('ai-theory','Drie en acht symbolen',notes.theory,[
   'Je benoemt wat gelijk blijft en wat verandert als er minder symbolen zijn.',
-  'Je gebruikt de testresultaten. Bij 3 en 8 symbolen is het percentage goed respectievelijk '+num(a.rate)+'% en '+num(b.rate)+'%. Gemiddeld aantal controles is '+num(a.checks)+' en '+num(b.checks)+'.',
+  'Je gebruikt de resultaten. Bij 3 symbolen had je agent '+num(a.rate)+'% goed en gemiddeld '+num(a.checks)+' controles. Bij 8 was dat '+num(b.rate)+'% en '+num(b.checks)+' controles.',
   'Je verklaart het resultaat. '+theoryText()
- ],conclusion));
+ ],teamStart));
+}
+function compactResult(){
+ if(!run)return '';
+ const metric=s=>{const t=test(run,s);return `<div><b>${s} symbolen</b> · ${num(t.rate)}% goed · gemiddeld ${num(t.checks)} controles</div>`};
+ return `<div class="personal-result"><b>Jouw agent</b> · goed ${sign(run.r[0])} · foute gok ${sign(run.r[1])} · controle ${sign(run.r[2])}${metric(3)}${metric(8)}</div>`;
+}
+function teamStart(){
+ if(window.workshopSync&&!window.workshopSync.allowEnd())return;
+ if(!run){run=train(practiceRewards);notes.exampleRun=true}
+ page='team';
+ const lead=window.workshopSync?.leaderName();
+ header(4,lead?'Bespreek nu samen jullie agents':'Bespreek de resultaten samen','',
+  phasePanel('',true,'',notes.exampleRun?'Op dit scherm is nog geen eigen agent getraind. Gebruik samen de voorbeeldagent met de oefenpunten.':lead?`Kijk samen op het scherm van <b>${escape(lead)}</b>. Jullie spelen straks tegen de agent van ${escape(lead)}.`:'Kijk samen naar dit scherm. Jullie spelen straks tegen de agent die hier is getraind.',
+   ['Vertel om de beurt hoeveel punten je voor een controle koos en waarom.',lead?'Vergelijk jullie resultaten bij drie en acht symbolen. Welke agent controleert het vaakst? Welke heeft de meeste antwoorden goed?':'Vergelijk de twee agents uit de test. Bij welke stap doen ze iets anders? Of maken ze steeds dezelfde keuze?','Bekijk op het volgende scherm de test met drie en acht symbolen. Eén leerling legt uit wat er verandert. De anderen stellen vragen.'],
+   'De agent op dit scherm krijgt '+pointsText(run.r[0])+' voor goed, '+pointsText(run.r[1])+' voor een foute gok en '+pointsText(run.r[2])+' per controle.'),
+  theory,'Bekijk de resultaten samen',conclusion);
 }
 function conclusion(){
- if(window.workshopSync && !window.workshopSync.allowEnd())return;
+ if(window.workshopSync&&!window.workshopSync.allowEnd())return;
+ if(!run)return teamStart();
  page='conclusion';
- header(3,'Wat heeft jullie agent geleerd?','Bespreek wat jullie al hadden verklaard en wat je nog wilt aanvullen.',
- `<div class="ai-box ai-summary"><h3>Wat ligt vast?</h3><p>Elk kaartpaar deelt één symbool. De agent kan controleren of gokken. In elke ronde bepaalt het spel willekeurig welk symbool eerst aan de beurt is. Jullie kiezen de punten vooraf.</p>
- <h3>Wat leert de agent?</h3><p>Hij leert welke keuze gemiddeld de meeste punten oplevert bij elk aantal mogelijkheden. Bij 3 symbolen begint hij met <b>${behavior(3)}</b>, bij 8 met <b>${behavior(8)}</b>.</p>
- <h3>Wat verklaart het verschil?</h3><p>${theoryText()}</p>
- <p><b>3 symbolen</b> · ${num(test(run,3).rate)}% goed en gemiddeld ${num(test(run,3).checks)} controles.<br><b>8 symbolen</b> · ${num(test(run,8).rate)}% goed en gemiddeld ${num(test(run,8).checks)} controles.</p></div>
- ${notes.theory?.trim()?'<p class="ai-quote"><b>Jullie theorie</b> · '+escape(notes.theory)+'</p>':''}
- <details class="ai-hint"><summary>Hoe werkt de proef?</summary>Per oefenronde zijn er 1 tot 8 mogelijkheden. Soms probeert hij een willekeurige actie. Na elke actie past hij zijn schatting aan op basis van de punten nu en de verwachte punten daarna. Dit heet Q-learning. In de test gebruikt hij die schattingen zonder ze te veranderen. Het juiste symbool staat in de test even vaak op elke plek. Bij acht symbolen is dat 30 keer per plek.</details>
- <div class="ai-row"><b class="grade-total">Zelfbeoordeling · ${marks.totals()}</b>${btn('summary-teacher','Nabespreken · 4 min','link')}${btn('ai-save','Bewaar antwoorden en punten','link')}${btn('ai-retrain','Opnieuw programmeren','link')}</div>`,
- theory,'Speel tegen je agent',arena);
+ const a=test(run,3),b=test(run,8);
+ const opening=behavior(3)===behavior(8)?'Bij drie én acht symbolen begint deze agent met <b>'+behavior(3)+'</b>.':
+  'Bij drie symbolen begint deze agent met <b>'+behavior(3)+'</b>. Bij acht begint hij met <b>'+behavior(8)+'</b>.';
+ const final=s=>{
+  const out=play(run,s,s-1);
+  return `<div class="decision-line"><b>${s} symbolen</b><div>${out.trace.map(t=>`<span class="${t.check?'checking':'guessing'}">${t.check?'C':'G'}</span>`).join('')}</div><span>${roundDetails(out)}</span></div>`;
+ };
+ header(4,'Hoe zoekt de agent op dit scherm?',
+  `${opening} Wat doet hij daarna? Bekijk samen een ronde waarin het gedeelde symbool als laatste komt.`,
+  `<div class="decision-demo">${final(3)}${final(8)}<div class="read-trace">C = controleren · G = gokken · Een gok beëindigt de ronde.</div></div>
+  ${comparison([['3 symbolen',a],['8 symbolen',b]])}
+  <p class="concept-callout">${theoryText()}</p>
+  <p class="talk-prompt"><b>Bespreek samen</b> · Welke punten zouden jullie veranderen om deze agent ${a.checks===0&&b.checks===0?'vaker te laten controleren':'eerder te laten gokken'}? Waarom?</p>
+  <details class="lesson-hint"><summary>Hoe heeft deze agent geleerd?</summary><p>Jullie hebben de punten gekozen. De agent heeft voor elk aantal mogelijkheden geleerd welke actie naar verwachting de meeste punten oplevert. Hij oefende 32.000 rondes met één tot acht mogelijkheden. Hij probeerde soms een willekeurige actie en paste zijn schattingen aan op basis van de punten nu en de verwachte punten later. Dit heet Q-learning. Tijdens de test leert hij niet verder.</p></details>
+  <div class="ai-row"><b class="grade-total">Zelfbeoordeling · ${marks.totals()}</b>${btn('summary-teacher','Nabespreken','link')}${btn('ai-save','Bewaar antwoorden en punten','link')}${btn('ai-retrain','Punten aanpassen','link')}</div>`,
+  teamStart,'Speel tegen deze agent',arena);
  listen('summary-teacher',()=>classBoard.open(true));listen('ai-save',save);listen('ai-retrain',()=>editor(conclusion));
 }
 function save(){
  const score=s=>{const t=test(run,s);return s+' symbolen: '+num(t.rate)+'% goed, gemiddeld '+num(t.checks)+' controles.'};
- const lines=['Dobble | Workshop',aiDirect?'':students.join(', '),'','Informatica','Wat ligt vast en wat leert de agent?',...['Punten voor een foute gok','Gemiddelde opbrengst per keuze','Mogelijke acties'].map((l,i)=>l+' · '+(notes.sort?.[i]===1?'Leert hij':'Ligt vast')),'',...labels.map((l,i)=>l+': '+sign(run.r[i])),'',score(3),score(8),notes.comparison,'','Zoekgedrag',notes.effect||'','Voorspelling',notes.predict||'','Onze theorie',notes.theory||''];
+ const lines=['Dobble | Workshop',aiDirect?'':students.join(', '),'','Informatica','Wat ligt vast en wat leert de agent?',...['Punten voor een foute gok','Gemiddelde opbrengst per keuze','Mogelijke acties'].map((l,i)=>l+' · '+(notes.sort?.[i]===1?'Leert hij':'Ligt vast')),'',...labels.map((l,i)=>l+': '+sign(run.r[i])),'',score(3),score(8),notes.comparison,'','Zoekgedrag',notes.effect||'','Voorspelling',notes.predict||'','Mijn verklaring',notes.theory||''];
  if(last&&notes.previous)lines.push('','Vorige agent bij 8 symbolen',last.r.map(sign).join(' / '),num(test(last,8).rate)+'% goed, gemiddeld '+num(test(last,8).checks)+' controles.',notes.previous||'');
  lines.push(...marks.report());
  if(duel?.played)lines.push('','Duel met '+duel.s+' symbolen',duel.us+' - '+duel.bot);
@@ -3737,7 +4144,7 @@ function save(){
 function arena(){
  page='arena';duel=null;
  header(4,'Jullie tegen de agent','Wie vindt als eerste het gedeelde symbool? Speel vijf rondes en wissel na elke ronde van speler.',
- `<div class="ai-surface ai-ready">${bot(90)}<h3>Kies het aantal symbolen</h3><div class="ai-choices">${btn('ai-three','3 symbolen','second')}${btn('ai-eight','8 symbolen','second')}</div></div>
+ `<div class="ai-surface ai-ready">${bot(90)}<h3>Kies samen het aantal symbolen</h3><div class="ai-choices">${btn('ai-three','3 symbolen','second')}${btn('ai-eight','8 symbolen','second')}</div></div>
  <p class="ai-team">Klik op het gedeelde symbool op de rechterkaart. Eén poging per ronde. Bij twee fouten krijgt niemand een punt.</p>
  <details class="ai-hint"><summary>Hoe snel is de agent?</summary>Jullie getrainde agent maakt zelf de keuzes. Om mee te kunnen spelen ziet iedereen eerst 0,7 seconde de kaarten. Daarna kost elke controle 0,55 seconde en een gok 0,2 seconde. De punten bij het trainen bepalen zijn gedrag. In het duel telt alleen wie het eerst goed antwoordt.</details>`,
  conclusion,'Start het duel',()=>{duel={us:0,bot:0,played:0,s:size,deck:shuffle(makeDeck(size-1))};ready()});
@@ -3747,7 +4154,8 @@ function arena(){
 }
 function ready(){
  const d=duel;
- const who=aiDirect||!students.length?'':displayName(d.played%students.length);
+ const roster=window.workshopSync?.names()||(aiDirect?[]:students);
+ const who=roster.length?roster[d.played%roster.length]:'';
  header(4,`Ronde ${d.played+1} van 5`,who?escape(who)+', klik rechts op het gedeelde symbool.':'Klik rechts op het gedeelde symbool.',
  `<div class="ai-score"><span>Jullie <b>${d.us}</b></span><span>${bot(38)} Agent <b>${d.bot}</b></span></div>
  <div class="ai-game" id="ai-game"></div><div id="ai-round" role="status"></div>`,arena,null,null);
@@ -3802,8 +4210,8 @@ function finish(){
  page='finish';const d=duel;pause();
  header(4,d.us===d.bot?'Gelijkspel!':d.us>d.bot?'Jullie hebben gewonnen!':'De agent heeft gewonnen!','Vijf rondes met '+d.s+' symbolen per kaart.',
  `<div class="ai-surface ai-ready">${bot(84)}<div class="ai-score"><span>Jullie <b>${d.us}</b></span><span>Agent <b>${d.bot}</b></span></div><p>De agent begon met ${behavior(d.s)}. Welke beloning zouden jullie nu aanpassen?</p></div>
- <div class="ai-row"><b class="grade-total">Zelfbeoordeling · ${marks.totals()}</b>${btn('summary-teacher','Nabespreken · 4 min','link')}${btn('ai-save','Bewaar antwoorden en punten','link')}${btn('ai-edit','Agent aanpassen','link')}${btn('ai-again','Nog een duel','link')}</div>`,
- conclusion,'Terug naar start',()=>{reset();aiDirect=false;show(welcome);start.focus()});
+ <div class="ai-row"><b class="grade-total">Zelfbeoordeling · ${marks.totals()}</b>${btn('summary-teacher','Nabespreken','link')}${btn('ai-save','Bewaar antwoorden en punten','link')}${btn('ai-edit','Agent aanpassen','link')}${btn('ai-again','Nog een duel','link')}</div>`,
+ conclusion,window.workshopSync?'Terug naar de bespreking':'Terug naar start',()=>{if(window.workshopSync){conclusion();return}reset();aiDirect=false;show(welcome);start.focus()});
  listen('summary-teacher',()=>classBoard.open(true));listen('ai-save',save);listen('ai-edit',()=>editor(finish));listen('ai-again',arena);
 }
 listen('only-ai',()=>{returningToNames=false;reset();aiDirect=true;show(pythonScreen);$('python-title').focus()});
@@ -3824,11 +4232,20 @@ function revise(key){
   if(page==='conclusion')conclusion();
   else $('ai-title').focus({preventScroll:true});
  };
- return {enter,disc,revise,
+ const routes={intro,example,discover,distinguish,editor,results,predict,theory,team:teamStart,conclusion,arena,finish};
+ return {enter,disc,revise,teamStart,compactResult,guide,
  snapshot:()=>({mode,run,last,values,notes,page,remaining:timeLeft(),duel}),
- restore:s=>{if(!s)return;({mode,run,last,values,notes,page,remaining,duel}=s);question=false;previous=bGet('step3-3');goBack.hidden=true;show(root);resume();
-  ({intro:discover,discover,distinguish,editor,results,predict,theory,conclusion,arena,finish}[page]||editor)();},
- jump:i=>{mode=canProgramPython?'python':'blocks';previous=planning;question=false;if(!run)run=train([5,-2,-1]);show(root);resume();[discover,distinguish,editor,results,predict,theory,conclusion,arena][i]()},
+ restore:s=>{if(!s)return;({mode,run,last,values,notes,page,remaining,duel}=s);previous=bGet('step3-3');goBack.hidden=true;
+  if(!show(root))return;
+  resume();(routes[page]||intro)();},
+ jump:(id,forceMode=false)=>{
+  if(!mode||forceMode)mode=canProgramPython?'python':'blocks';
+  previous=previous||planning;
+  const name=typeof id==='number'?['discover','distinguish','editor','results','predict','theory','conclusion','arena'][id]:id;
+  if(!run&&['results','predict','theory','team','conclusion','arena'].includes(name)){run=train(practiceRewards);notes.exampleRun=true}
+  if(!show(root))return;
+  resume();(routes[name]||intro)();
+ },
  conclusion,
  suspend:()=>{
    notes.wasRunning=runningSince!==null;pause();stopRound();goBack.hidden=false;
@@ -3937,7 +4354,7 @@ const marks=(()=>{
   }
  }
  const route={unique:'step1b',groups:'step1a','card-b':'step2-3','card-c':'step2-5','group-size':'step2-7',total3:'count-three','proof-0':'step3-1','proof-1':'step3-2','proof-2':'step3-3'};
- function browse(mathOnly=false){
+ function browse(mathOnly=false,readOnly=false){
   const order=[...Object.keys(route),'ai-choices','ai-design','ai-effect','ai-predict','ai-theory'];
   const list=order.filter(k=>records.has(k)&&(!mathOnly||route[k]));
   if(!list.length)return;
@@ -3946,6 +4363,7 @@ const marks=(()=>{
    const key=list[i],r=records.get(key);
    dialog.innerHTML=`<div class="review-strip"><button class="ai-link" id="mark-prev" ${i?'':'disabled'}>← Vorige</button><span>Antwoord ${i+1} van ${list.length}</span><button class="ai-link" id="mark-next" ${i===list.length-1?'disabled':''}>Volgende →</button></div>`+layout(r,true)+
    '<div class="ai-nav"><button class="ai-link" id="mark-back">Sluiten</button><button class="ai-main" id="mark-edit">Antwoord aanpassen</button></div>';
+   if(readOnly||(window.workshopSync&&((route[key]&&!bGet('ai').hidden)||(key.startsWith('proof-')&&!window.workshopSync.canEditProof()))))bGet('mark-edit').hidden=true;
    bGet('mark-prev').onclick=()=>{if(i>0){i--;paint()}};
    bGet('mark-next').onclick=()=>{if(i<list.length-1){i++;paint()}};
    bGet('mark-back').onclick=()=>dialog.close();
@@ -4151,19 +4569,119 @@ const classBoard=(()=>{
  return {open,footer,read,newSession};
 })();
 
+// Dezelfde werkvormen in de vrije demo en de gesynchroniseerde les.
+function workIcon(together=false){
+ const person=x=>`<circle cx="${x}" cy="8" r="3.3"/><path d="M${x-6} 20v-1a6 6 0 0 1 12 0v1"/>`;
+ return `<svg width="26" height="24" viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true">${together?person(9)+person(23):person(16)}</svg>`;
+}
+function workMode(together){
+ return `<span class="mode-label ${together?'together':''}">${workIcon(together)}${together?'Samen':'Zelf'}</span>`;
+}
+function soloNote(next){
+ const device=window.workshopSync?'Werk op je eigen computer.':aiDirect?'Werk eerst zelf.':'Deel je een laptop? Schrijf eerst zelf je antwoord op en vul om de beurt iets in.';
+ return device+' '+next;
+}
+function phasePanel(id,together,title,question,steps,close){
+ const screen=together?'Op één scherm':window.workshopSync?'Eigen scherm':'Eerst zelf';
+ return `<div class="handoff ${together?'with-team':''}">
+   <div class="handoff-art" aria-hidden="true"><div class="laptop">${workIcon(together)}</div><b>${screen}</b></div>
+   <div class="handoff-text">${id?`<h2 tabindex="-1" id="${id}">${title}</h2>`:''}<p class="handoff-question">${question}</p>
+   <ol>${steps.map(step=>`<li><div>${step}</div></li>`).join('')}</ol></div>
+  </div><p class="handoff-bottom">${close}</p>`;
+}
+const mathGuide=document.createElement('dialog');
+mathGuide.id='math-guide';mathGuide.className='rules-dialog';mathGuide.setAttribute('aria-labelledby','guide-heading');
+document.body.append(mathGuide);
+function initMathHints(){
+ const {group:g,outsiderStart:x,link1:y,link2:z}=step2State;
+ const symbol=id=>`<span class="inline-glyph" role="img" aria-label="${s2Name(id)}">${s2Glyph(id)}</span>`;
+ const showPair=bGet('show-pair');
+ function unmask(on){
+  showPair.setAttribute('aria-pressed',String(on));
+  showPair.textContent=on?'Dek de andere symbolen weer af':'Bekijk de oorspronkelijke kaarten B en C';
+  bGet('s2-board-1').replaceChildren(s2GroupBox({unmask:on}));
+ }
+ unmask(false);showPair.onclick=()=>unmask(showPair.getAttribute('aria-pressed')!=='true');
+ const options=bGet('trial-symbols'),explanation=bGet('trial-explanation');
+ const candidates=[x,y,z],labels=['de startkaart','kaart B','kaart C'],seen=new Set();
+ const focus=(board,id,targets,cls)=>{
+  for(const name of targets)board.querySelector(`[data-card="${name}"] [data-symbol="${id}"]`)?.classList.add(cls);
+ };
+ options.innerHTML=candidates.map((id,i)=>`<button type="button" class="key-row" aria-pressed="false"><span>${s2Glyph(id)}</span><span>Probeer ${s2Name(id)} op A</span></button>`).join('');
+ explanation.textContent='Klik op een symbool om de twee overeenkomsten te zien.';
+ [...options.children].forEach((button,i)=>button.onclick=()=>{
+  const id=candidates[i],board=bGet('s2-board-6'),targets=['Kaart A',['Startkaart','Kaart B','Kaart C'][i]];
+  board.replaceChildren(s2GroupBox({showOutsider:true,revealB:true,revealC:true,warningA:true,trial:id}));
+  for(const key of [g,id])focus(board,key,targets,'clash');
+  seen.add(i);
+  [...options.children].forEach((el,j)=>el.setAttribute('aria-pressed',String(i===j)));
+  button.lastElementChild.textContent='Twee symbolen gedeeld met '+labels[i];
+  explanation.innerHTML=`A deelt dan ${symbol(g)} én ${symbol(id)} met ${labels[i]}. Er mag maar één overeenkomst zijn. ${seen.size===3?'<b>Alle drie vallen af. A past er dus niet bij.</b>':'Probeer ook de andere symbolen.'}`;
+ });
+ // Een hint geeft eerst een kijkopdracht. De volgende stap markeert de betreffende symbolen.
+ const guides=[
+  ['step2-3-form','Vergelijk de startkaart met B',
+    [`Welk symbool zie je al op beide kaarten? Zoek ${symbol(g)}. Wat zou er gebeuren als je ${symbol(x)} toevoegt aan B?`,
+     `Kijk naar de gemarkeerde symbolen op de startkaart. Hoeveel daarvan zou B dan óók hebben? Controleer dit met spelregel 2.`],0],
+  ['step2-5-form','Wat kan C nog gebruiken?',
+    [`Bekijk de buitenstaander. Welk symbool deelt deze kaart met de startkaart? En welk met B?`,
+     `C heeft ${symbol(g)} al gemeen met de startkaart én met B. Streep daarom ${symbol(x)} en ${symbol(y)} op de buitenstaander weg. Wat blijft er over?`],1],
+  ['s27-form','Tel de bruikbare symbolen',
+    ['Kijk naar de buitenstaander. Welk symbool is al gedeeld met de startkaart?','Elke kaart in de groep heeft een eigen symbool van de buitenstaander nodig. Tel hoeveel symbolen er nog beschikbaar zijn als je het gemarkeerde symbool weglaat.'],2],
+  ['count-form','Vergeet de startkaart niet',
+    ['Elk symbool op de startkaart hoort bij één groep. Hoeveel kaarten kon je per groep kwijt?','Vermenigvuldig het aantal groepen met het maximale aantal kaarten per groep. Welke kaart heb je nog niet meegeteld?'],3],
+  ['s3-form-1','Van drie symbolen naar S',
+    ['Kijk naar de startkaart in het voorbeeld. Hoe bepaalden jullie welke groep bij een kaart hoort?','Stel dat de startkaart vijf symbolen heeft. Hoeveel groepen kun je dan maken? Vervang nu vijf door S.'],3],
+  ['s3-form-2','Gebruik de buitenstaander',
+    ['De buitenstaander deelt al één symbool met de startkaart. Welke symbolen konden B en C nog gebruiken?','Ga van drie naar S symbolen. Hoeveel blijven er over na het wegstrepen? Bedenk waarom twee kaarten in de groep niet hetzelfde overgebleven symbool mogen gebruiken.'],2],
+  ['s3-form-3','Tel eerst de groepen',
+    ['Bedenk waar de 3, de 2 en de 1 vandaan komen in 3 × 2 + 1.','Vervang het aantal groepen en de grens per groep door jullie formules. Moet je de startkaart ook met het aantal groepen vermenigvuldigen?'],3]
+ ];
+ for(const [formId,title,hints,kind] of guides){
+  const row=bGet(formId).querySelector('.s2-actions,.s27-actions,.s3-submit-row');
+  row.querySelector('[data-guide]')?.remove();
+  const btn=document.createElement('button');btn.type='button';btn.className='guide-button';btn.dataset.guide=formId;btn.textContent='Geef een hint';row.prepend(btn);
+  btn.onclick=()=>{
+   function paint(n){
+    mathGuide.innerHTML=`<h2 tabindex="-1" id="guide-heading">${title}</h2>
+     <div class="guide-visual"></div><p class="guide-copy"><b>Hint ${n+1} van 2</b>${hints[n]}</p>
+     <div class="ai-nav"><button type="button" class="ai-link" id="hint-close">Terug naar de opgave</button><button type="button" class="ai-main" id="hint-next">${n?'Vorige hint':'Volgende hint'}</button></div>`;
+    const host=mathGuide.querySelector('.guide-visual');
+    host.append(s2CreateCard(step1Base,'Startkaart'));
+    if(kind===3){
+     const groups=document.createElement('div');groups.className='guide-groups';
+     groups.innerHTML=step1Base.map(id=>`<span>${symbol(id)} Groep</span>`).join('');host.append(groups);
+    }else{
+     host.append(s2CreateCard([x,y,z],'Buitenstaander'),s2CreateCard([g,kind===0?'?':y,'?'],'Kaart B'));
+     if(kind>0)host.append(s2CreateCard([g,kind===2?z:'?','?'],'Kaart C'));
+     focus(host,g,['Startkaart','Kaart B','Kaart C'],'group-glyph');
+     if(n){
+      focus(host,x,['Startkaart','Buitenstaander'],'clash');
+      if(kind===1)focus(host,y,['Buitenstaander','Kaart B'],'clash');
+     }
+    }
+    bGet('hint-close').onclick=()=>mathGuide.close();
+    bGet('hint-next').onclick=()=>paint(1-n);
+    if(!mathGuide.open)mathGuide.showModal();
+    bGet('guide-heading').focus({preventScroll:true});
+   }
+   paint(0);
+  };
+ }
+}
 const maths=(()=>{
  const bar=bGet('mathbar'),clock=bGet('math-clock'),tip=bGet('math-focus'),help=bGet('math-help');
  const goals=[
   'Je legt uit waarom drie symbolen per kaart het probleem overzichtelijker maken.',
-  'Je bewijst hoeveel kaarten een spel met S symbolen per kaart maximaal kan hebben.'
+  'Je bewijst een bovengrens voor het aantal kaarten bij S symbolen per kaart.'
  ];
  bGet('sample-s').innerHTML='<div>'+aiLesson.disc([0,5,3])+'<b>S = 3</b></div><div>'+aiLesson.disc([0,5,3,7,10,1,6,9])+'<b>S = 8</b></div>';
- let left=1200000,since=null,paused=false,active=false;
+ let left=1800000,since=null,paused=false,active=false;
  function ms(){return Math.max(0,left-(since===null?0:Date.now()-since))}
  function paint(){
   const t=Math.ceil(ms()/1000);
-  clock.textContent=t?((since===null?'▶ ':'Ⅱ ')+String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0')):'Tijd om af te ronden';
-  clock.title=clock.ariaLabel=t?(since===null?'Hervat de lesklok':'Pauzeer de lesklok'):'20 minuten voorbij. Je kunt verder werken.';
+  clock.textContent=t?((since===null?'▶ ':'II ')+String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0')):'Tijd om af te ronden';
+  clock.title=clock.ariaLabel=t?(since===null?'Hervat de lesklok':'Pauzeer de lesklok'):'30 minuten voorbij. Je kunt verder werken.';
   clock.disabled=!t;
  }
  function sync(){left=ms();since=active&&!paused?Date.now():null;paint()}
@@ -4171,7 +4689,7 @@ const maths=(()=>{
  syncRules();
  setInterval(()=>{if(active)paint()},500);
  function reset(){
-  since=null;left=1200000;active=paused=false;resetChallenge();
+  since=null;left=1800000;active=paused=false;resetChallenge();
   bGet('count-form').reset();bGet('count-form').hidden=false;bGet('count-proof').hidden=true;refreshCount();
  }
  function visit(screen){
@@ -4184,15 +4702,25 @@ const maths=(()=>{
    jump.disabled=i>=n;
    jump.onclick=()=>{
     if(i>=n)return;
-    const dest=[research,step1b,step2Screens[0]][i];
+    const dest=[bGet('personal'),step1b,step2Screens[0]][i];
     show(dest);dest.querySelector('h2').focus({preventScroll:true})
    };
    const item=bGet('math-'+i);item.classList.toggle('passed',i<=n);
    if(i===n)item.setAttribute('aria-current','step');else item.removeAttribute('aria-current');
   }
   if(screen.id==='step3-3')bGet('math-grade').textContent='Wiskunde · '+marks.totals(true);
-  if(screen.id==='teamwork')bGet('team-change').textContent=window.workshopSync?'Vergelijk jullie antwoorden en schrijf samen ??n bewijs op het groepsscherm.':(displayName(1)||'De tweede leerling')+' neemt het toetsenbord over. '+(displayName(0)||'De eerste leerling')+' legt uit. '+(students.length>2?(displayName(2)||'De derde leerling')+' controleert het bewijs. ':'')+'Schrijf nu samen één bewijs.';
-  tip.textContent=goals[n===3?1:0];syncRules();
+  const together=n===3;
+  bGet('math-mode').innerHTML=workMode(together);
+  bar.querySelector('.now-goal').hidden=['personal','teamwork'].includes(screen.id);
+  if(screen.id==='personal')bGet('math-solo-panel').innerHTML=phasePanel('personal-title',false,'Wiskunde doe je eerst zelf',
+    'Hoeveel kaarten passen in één spel met drie symbolen per kaart?',
+    ['Zoek tussen tien kaarten een paar dat de spelregels overtreedt.','Sorteer daarna vier kaarten en onderzoek hoe groot één groep kan zijn.','Tel alle kaarten mee, ook de startkaart. Kijk je antwoorden na.'],
+    soloNote('Daarna maken jullie samen een bewijs met de letter S.'));
+  if(screen.id==='teamwork')bGet('math-group-panel').innerHTML=phasePanel('teamwork-title',true,'Maak nu samen het bewijs',
+    'Begin met het voorbeeld met drie symbolen. Vertel om de beurt hoe je hebt geteld.',
+    ['Leg uit waarom elke kaart behalve de startkaart in precies één groep past.','Laat zien waarom een derde kaart in die groep niet past.','Vervang 3 door S. Eén leerling typt, de anderen leggen uit en controleren. Wissel na elke stap.'],
+    'Vergelijk jullie antwoorden en schrijf samen één bewijs op het groepsscherm.');
+  tip.textContent=[goals[0],'Je legt uit waarom elke andere kaart in precies één groep past.','Je laat zien hoeveel kaarten er per groep passen bij drie symbolen.',goals[1]][n];syncRules();
  }
  return {reset,visit,finish(){paused=true;sync()}};
 })();
@@ -4205,7 +4733,10 @@ if(typeof MutationObserver!=='undefined'){
   const page=stage.querySelector(':scope > section:not([hidden])');
   if(!page||!stage.getClientRects().length)return;
   const css=getComputedStyle(stage);
-  const height=window.innerHeight-parseFloat(css.paddingTop)-parseFloat(css.paddingBottom)-4;
+  const footer=document.querySelector('#demo-nav,#online-status');
+  const reserve=footer?Math.ceil(footer.getBoundingClientRect().height)+(footer.id==='online-status'?14:4):0;
+  document.documentElement.style.setProperty('--bottom-space',reserve+'px');
+  const height=window.innerHeight-reserve-parseFloat(css.paddingTop)-parseFloat(css.paddingBottom)-4;
   const width=stage.clientWidth-parseFloat(css.paddingLeft)-parseFloat(css.paddingRight)-3;
   const base=page===welcome?1:Math.min(1.24,Math.max(1,Math.min(width/1220,height/830)));
   function measure(zoom){
@@ -4214,7 +4745,7 @@ if(typeof MutationObserver!=='undefined'){
    return box.height<=height+1&&Math.max(box.width,page.scrollWidth*zoom)<=width+3;
   }
   if(!measure(base)){
-   let low=.74,high=base;
+   let low=.84,high=base;
    // Reflow before reducing size. Preserve the largest scale that fits.
    for(let i=0;i<7;i++){
     const mid=(low+high)/2;
@@ -4237,5 +4768,5 @@ if(typeof MutationObserver!=='undefined'){
  document.fonts.ready.then(schedule);schedule();
 }
 </script>
-<script src="demo.js"></script></body>
+<script src="demo.js?v=37"></script></body>
 </html>

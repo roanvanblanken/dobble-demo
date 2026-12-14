@@ -1,9 +1,9 @@
-# Dobble v36 · vrije demo
+# Dobble · Vrije demo
 
-https://roanvanblanken.github.io/dobble-demo/
+Open **index.html** in een browser. De demo werkt lokaal zonder installatie, groepscode of verbinding met de schoolopslag. Gebruik de balk onderaan om naar een scherm te springen en de Python-editor te bekijken. Je kunt ook direct naar informatica gaan.
 
-Dezelfde lesinhoud als de nieuwe workshop, zonder proxy, groepslogin of wachtpunten. Via de balk onderaan is ieder wiskunde- en informaticascherm bereikbaar. Verder-knoppen in de opdrachten werken zonder een juist of ingeleverd antwoord. De directe informaticasnelkoppeling blijft beschikbaar. Schakel in de demobalk tussen blokken en Python.
+De normale knoppen tonen de instructies en het nakijkmodel. Je kunt lege opgaven overslaan of zelf een scherm kiezen. Als je zonder training naar de resultaten springt, gebruikt de demo de oefenpunten (+5, −2, −1).
 
-**Docentdemo** opent het aparte dashboard met drie voorbeeldleerlingen, antwoorden, modellen en zelfbeoordelingen. Je kunt beoordelingen en feedback wijzigen. De wijzigingen blijven uitsluitend lokaal in de browser en zijn niet verbonden met leerlingen of schoolopslag.
+Op één laptop kan iedereen eerst zelf nadenken en de antwoorden op papier noteren. De demo bewaart op het scherm één invoer per vraag. De leerlingversie in de map **dobble-workshop** heeft aparte leerlingaccounts en twee gezamenlijke onderdelen.
 
-Serveeer deze map met een statische webserver. Er zijn geen externe bibliotheken of buildstappen nodig.
+**Docentdemo** opent het dashboard met voorbeeldgegevens van drie leerlingen. Aangepaste beoordelingen en feedback blijven lokaal in de browser.

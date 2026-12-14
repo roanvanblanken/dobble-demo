@@ -1,16 +1,53 @@
 (()=>{
  const $=id=>document.getElementById(id);
- // The demo deliberately allows every lesson screen without completing answers.
+ // De vrije demo toont dezelfde stappen. De onderste balk blijft onafhankelijk van de lesroute.
  let seed=361;const original=Math.random;Math.random=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};
  try{maths.reset();setStep1Scenario();resetS1b();resetStep2();resetStep3()}finally{Math.random=original}
  students=['Alex','Bo','Charlie'];canProgramPython=false;
- const routes=[['welcome','Start'],['informatics','Informatica-achtergrond'],['python','Python-ervaring'],['dobble-question','Ken je Dobble?'],['workshop','Spelregels'],['planning','Planning'],['research','Vereenvoudigen'],['personal','Zelfstandig werken'],['step1b','Kaarten groeperen'],['step1a','Aantal groepen'],...[1,2,3,4,5,6,7].map(n=>['step2-'+n,'Onderzoeken '+n]),['count-three','Totaal bij S = 3'],['teamwork','Samenwerken'],...[1,2,3].map(n=>['step3-'+n,'Algemeen bewijs '+n]),...['Oefenen','Vast of geleerd?','Agent programmeren','Trainingsresultaten','Voorspellen','Theorie toetsen','Samen bespreken','Duel'].map((s,i)=>['ai:'+i,s])];
- const bar=document.createElement('nav');bar.id='demo-nav';bar.setAttribute('aria-label','Demonavigatie');bar.innerHTML='<strong>DEMO</strong><label for="demo-screen">Ga naar</label><select id="demo-screen">'+routes.map(([id,title])=>`<option value="${id}">${title}</option>`).join('')+'</select><label><input id="demo-python" type="checkbox"> Python</label><a href="docent/">Docentdemo ↗</a>';document.body.append(bar);
- function jump(id){document.querySelectorAll('dialog[open]').forEach(d=>d.close());if(id.startsWith('ai:'))aiLesson.jump(Number(id.split(':')[1]));else show($(id));$('demo-screen').value=id}
- $('demo-screen').onchange=e=>jump(e.target.value);$('demo-python').onchange=e=>{canProgramPython=e.target.checked;if(!$('ai').hidden)aiLesson.jump(2)};
- $('open-teacher').onclick=()=>location.href='docent/';
- const pairs={'personal-next':'step1b','s1b-continue':'step1a','step1a-continue':'step2-1','step2-1-continue':'step2-2','step2-2-continue':'step2-3','step2-3-continue':'step2-4','step2-4-continue':'step2-5','step2-5-continue':'step2-6','step2-6-continue':'step2-7','step2-7-continue':'count-three','count-next':'teamwork','team-next':'step3-1','step3-1-continue':'step3-2','step3-2-continue':'step3-3','step3-3-continue':'ai:0','game-continue':'workshop'};
- document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(pairs[b.id]){e.preventDefault();e.stopImmediatePropagation();jump(pairs[b.id]);return}if(b.id==='ai-next'){const pages=['discover','distinguish','editor','results','predict','theory','conclusion','arena'];const current=pages.indexOf(aiLesson.snapshot().page);if(current<0||current>=7)return;if(current===2){const fields=[...document.querySelectorAll('[data-value]')];if(($('reward-code')?.value.trim())||(fields.length===3&&fields.every(f=>f.value.trim()&&Number.isInteger(Number(f.value))&&Math.abs(Number(f.value))<=10)))return}e.preventDefault();e.stopImmediatePropagation();jump('ai:'+(current+1));}},true);
- const unlock=()=>{for(const id of Object.keys(pairs))if($(id)){$(id).disabled=false;$(id).hidden=false}if($('ai-next'))$('ai-next').disabled=false};
+ const aiPages=[
+  ['intro','Zelf · Informatica'],['example','Voorbeeld met punten'],['discover','Controleren of gokken?'],
+  ['distinguish','Wat leert de agent?'],['editor','Punten kiezen'],['results','Twee agents vergelijken'],
+  ['predict','Voorspelling'],['theory','Drie en acht symbolen'],['team','Samen · Informatica'],
+  ['conclusion','Samen bespreken'],['arena','Duel']
+ ];
+ const aiIds={intro:'intro',example:'example',discover:0,distinguish:1,editor:2,results:3,predict:4,theory:5,team:'team',conclusion:6,arena:7};
+ const aiKey=name=>'ai:'+aiIds[name];
+ const routes=[
+  ['welcome','Start'],['next','Namen'],['informatics','Informatica-achtergrond'],['python','Python-ervaring'],['dobble-question','Ken je Dobble?'],
+  ['workshop','Spelvoorwaarden'],['planning','Planning'],['personal','Zelf · Wiskunde'],['research','Tien kaarten'],
+  ['step1b','Kaarten groeperen'],['step1a','Aantal groepen'],...[1,2,3,4,5,6,7].map(n=>['step2-'+n,'Onderzoeken '+n]),
+  ['count-three','Totaal bij S = 3'],['teamwork','Samen · Wiskunde'],...[1,2,3].map(n=>['step3-'+n,'Algemeen bewijs '+n]),
+  ...aiPages.map(([id,text])=>[aiKey(id),text])
+ ];
+ const bar=document.createElement('nav');bar.id='demo-nav';bar.setAttribute('aria-label','Demonavigatie');
+ bar.innerHTML='<strong>DEMO</strong><label for="demo-screen">Ga naar</label><select id="demo-screen">'+routes.map(([id,title])=>`<option value="${id}">${title}</option>`).join('')+'</select><label><input id="demo-python" type="checkbox"> Python</label><a href="docent/index.html">Docentdemo →</a>';document.body.append(bar);
+ function jump(id){
+  document.querySelectorAll('dialog[open]').forEach(d=>d.close());
+  if(id.startsWith('ai:'))aiLesson.jump(aiPages.find(([name])=>aiKey(name)===id)[0]);
+  else{if(!$('ai').hidden)aiLesson.suspend();show($(id))}
+ }
+ $('demo-screen').onchange=e=>jump(e.target.value);
+ $('demo-python').onchange=e=>{canProgramPython=e.target.checked;if(!$('ai').hidden)aiLesson.jump('editor',true)};
+ $('open-teacher').onclick=()=>location.href='docent/index.html';
+ document.addEventListener('dobble:screen',({detail})=>{
+  const id=detail==='ai'?aiKey($('ai').dataset.page):detail;
+  if(routes.some(([key])=>key===id))$('demo-screen').value=id;
+  if(detail==='ai')$('demo-python').checked=aiLesson.snapshot().mode==='python';
+ });
+ // De normale knoppen behouden hun feedback en nakijkmodel. Alleen een lege demo-opgave mag je overslaan.
+ const free=['s1b-continue','step1a-continue','step2-3-continue','step2-5-continue','step2-7-continue','count-next','step3-1-continue','step3-2-continue','step3-3-continue'];
+ const unlock=()=>{
+  for(const id of free)if($(id).disabled)$(id).disabled=false;
+  const n=$('ai-next');
+  if(n?.disabled&&!n.hidden)n.disabled=false;
+ };
  new MutationObserver(unlock).observe(document.querySelector('main'),{subtree:true,childList:true,attributes:true,attributeFilter:['disabled','hidden']});unlock();
+ document.addEventListener('click',e=>{
+  if(!e.target.closest('#ai-next'))return;
+  const {page,notes}=aiLesson.snapshot();
+  const skip=page==='distinguish'&&(notes.draftSort||notes.sort||[]).filter(v=>v!=null).length<3
+   ||page==='editor'&&(!$('reward-code')&&!Array.from(document.querySelectorAll('[data-value]')).some(x=>x.value.trim())||$('reward-code')&&!$('reward-code').value.trim())
+   ||['results','predict','theory'].includes(page)&&!$('ai').querySelector('[data-note]')?.value.trim();
+  if(skip){e.preventDefault();e.stopImmediatePropagation();aiLesson.jump(aiPages[aiPages.findIndex(([id])=>id===page)+1][0])}
+ },true);
 })();
